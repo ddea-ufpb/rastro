@@ -1,0 +1,32 @@
+{
+ "regra": "40 entidades entre as que o parser não classifica (regras_natureza.py), em ordem de chave; random.Random(20261127).sample de até 15 do estrato com_candidato (melhor candidato com similaridade >= 0.25) e o resto do estrato sem_candidato.",
+ "semente": 20261127,
+ "limiar": 0.25,
+ "k_candidatos": 5,
+ "estratos": {
+  "populacao": {
+   "com_candidato": 39,
+   "sem_candidato": 98
+  },
+  "amostra": {
+   "com_candidato": 15,
+   "sem_candidato": 25
+  }
+ },
+ "corpus": {
+  "arquivo": "../coleta-favorecidos/corpus.jsonl",
+  "sha256": "ff021e6374a4b51b9ff4aa9420f3dc52804b1d1e85a1f929973adba1523d5b34",
+  "coletado_em": "2026-11-22",
+  "entidades": 2353
+ },
+ "categorias": [
+  "prefeitura",
+  "autarquia",
+  "hospital",
+  "osc",
+  "consorcio",
+  "empresa",
+  "orgao_estadual",
+  "outro"
+ ]
+}

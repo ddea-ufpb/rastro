@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-11-27)
 
 Milestone: v0.1 Trabalho 2
 Phase: 2 of 4 (Gabarito de 40 itens)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-11-27 — Phase 1 complete (PR #9), transitioned to Phase 2
+Plan: 02-01 created + audited, awaiting approval
+Status: PLAN created + audited, ready for APPLY
+Last activity: 2026-11-27 — Audit .paul/phases/02-gabarito/02-01-AUDIT.md
 
 Progress:
 - Milestone: [██░░░░░░░░] 25%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -41,6 +41,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 2026-11-27: categorias de natureza `prefeitura`, `autarquia`, `hospital`, `osc`, `consorcio`, `empresa`, `orgao_estadual`, `outro`.
 - 2026-11-27: modelo local via Ollama no Windows (WSL tem ~1 GB de RAM e só `qwen2.5:0.5b`).
 - 2026-11-27: Phase 1 — campos `cnpj`, `cnpj_raiz`, `razao_social`, `natureza`, `uf`, `municipio_nome`, `registros_favorecido[]`, `quantidade_registros`, `valor_total_centavos`; dinheiro em centavos inteiros.
+- 2026-11-27: "mesma entidade" = mesmo ente (prefeitura, Estado, mantenedora) no mesmo município; sorteio do gabarito estratificado com semente fixa. Motivo: no sentido estrito quase não há positivo na PB.
+- 2026-11-27: E2 na branch `trabalho2/etapa2-joao-rafael`, pasta `modulos/ingestao/enriquecimento-favorecidos/`.
+- 2026-11-27: Enterprise audit em 02-01-PLAN.md. Aplicados 2 must-have (planilha à prova de Excel, sha256 do gabarito no PR), 2 strongly-recommended (planilha vazia commitada antes, sem coluna de similaridade). Adiados 2. Verdict: conditionally acceptable.
 - 2026-11-27: Enterprise audit em 01-01-PLAN.md. Aplicados 2 must-have (portão LGPD, regeneração em checkout limpo), 3 strongly-recommended. Adiados 2. Verdict: conditionally acceptable.
 
 ### Deferred Issues
@@ -59,9 +62,9 @@ Feature branches merged: none (merge é do grupo)
 ## Session Continuity
 
 Last session: 2026-11-27
-Stopped at: Phase 1 complete, ready to plan Phase 2
-Next action: /paul:plan for Phase 2
-Resume file: .paul/ROADMAP.md
+Stopped at: Plan 02-01 created
+Next action: Review and approve plan, then run /paul:audit (or /paul:apply) .paul/phases/02-gabarito/02-01-PLAN.md
+Resume file: .paul/phases/02-gabarito/02-01-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*

@@ -23,3 +23,9 @@ at = "2026-11-27T13:15:00-03:00"
 action = "transition"
 phase = 1
 at = "2026-11-27T13:15:00-03:00"
+
+[[entry]]
+action = "plan"
+phase = 2
+plan = "02-01"
+at = "2026-11-27T13:45:00-03:00"

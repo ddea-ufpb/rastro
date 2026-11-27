@@ -17,11 +17,13 @@ phases = 4
 [phase]
 number = 2
 name = "Gabarito de 40 itens"
-status = "not_started"
+status = "planning"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "PLAN"
+plan = "02-01"
+plan_path = "phases/02-gabarito/02-01-PLAN.md"
 
 [satellite]
 groom = true
