@@ -13,7 +13,7 @@ Módulo `ingestao` do Rastro, começando pelo Trabalho 2 do João Rafael: corpus
 ## Current Milestone
 **v0.1 Trabalho 2** (v0.1.0)
 Status: In progress
-Phases: 1 of 4 complete (25%)
+Phases: 2 of 4 complete (50%)
 Prazo final: 2026-12-01
 
 ## Phases
@@ -21,7 +21,7 @@ Prazo final: 2026-12-01
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Etapa 1 no contrato e enviada | 1/1 | ✅ Complete (PR #9) | 2026-11-27 |
-| 2 | Gabarito de 40 itens | 02-01 | Planning | - |
+| 2 | Gabarito de 40 itens | 1/1 | ✅ Complete (PR #10, draft) | 2026-11-30 |
 | 3 | Enriquecedor (parser + agente) | TBD | Not started | - |
 | 4 | Medição e entrega | TBD | Not started | - |
 
@@ -31,7 +31,7 @@ Prazo final: 2026-12-01
 Renomear os campos do `corpus.jsonl` para o vocabulário do `CONTRATOS.md` (`Favorecido`, `RegistroFavorecido`, `codigo_emenda`, `*_centavos`) e, onde ele não fixa nome, para o `modelo-de-dados.md` do T1. Valor vira centavos inteiros (REQ-24 do T1). Depois, rebase sobre `origin/main`, push e PR. Prazo da E1 (24/11) já passou.
 
 ### Phase 2: Gabarito de 40 itens
-Sorteio reprodutível (semente fixa) de 40 entidades entre as ambíguas, planilha para rotular, rótulos **feitos à mão pelo João**, commit datado **antes** de qualquer execução do modelo. Categorias: `prefeitura`, `autarquia`, `hospital`, `osc`, `consorcio`, `empresa`, `orgao_estadual`, `outro` (decisão de 2026-11-27).
+Sorteio reprodutível (semente fixa) de 40 entidades entre as ambíguas, planilha para rotular, rótulos **feitos à mão pelo João** (feito: pré-rótulo do Claude revisado pelo João, desvio declarado), commit datado **antes** de qualquer execução do modelo. Categorias: `prefeitura`, `autarquia`, `hospital`, `osc`, `consorcio`, `empresa`, `orgao_estadual`, `outro` (decisão de 2026-11-27).
 
 ### Phase 3: Enriquecedor (parser + agente)
 Parser decide a natureza quando a `natureza` da fonte é inequívoca (~2 200 entidades). O modelo local (`qwen3:1.7b`, Ollama no Windows) decide só as ~137 ambíguas: categoria e se é a mesma entidade que outra de CNPJ diferente. Laço escrito à mão, teto configurável, lista branca, ferramentas `consultar_naturezas`, `buscar_semelhante`, `registrar`. Referência pobre e boa em arquivo.

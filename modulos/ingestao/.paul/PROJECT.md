@@ -20,8 +20,8 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 |-----------|-------|
 | Type | Application (pipeline de dados + CLI) |
 | Version | 0.1.0 |
-| Status | Prototype — Etapa 1 do T2 enviada (PR #9); Etapa 2 a fazer |
-| Last Updated | 2026-11-27 |
+| Status | Prototype — E1 enviada (PR #9); gabarito da E2 commitado (PR #10 rascunho) |
+| Last Updated | 2026-11-30 |
 
 ## Requirements
 
@@ -34,9 +34,10 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 
 ### Validated (Shipped)
 - ✓ Corpus da Etapa 1 no vocabulário do grupo, em centavos, reprodutível de checkout limpo — Phase 1 (PR #9)
+- ✓ Gabarito de 40 itens datado antes do modelo (pré-rótulo do Claude revisado pelo João, desvio declarado) — Phase 2 (PR #10)
 
 ### Active (In Progress)
-- [ ] Gabarito de 40 itens rotulado à mão (Phase 2).
+- [ ] Enriquecedor com laço próprio e ferramentas de domínio (Phase 3).
 
 ### Planned (Next)
 - [ ] Enriquecedor com laço próprio, ≥ 2 ferramentas de domínio + `registrar`, duas medições (spec pobre e boa).
@@ -85,6 +86,7 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Categorias de natureza: prefeitura, autarquia, hospital, osc, consorcio, empresa, orgao_estadual, outro | 1 518 fornecedores e órgãos estaduais não cabem nas 5 do enunciado | 2026-11-27 | Active |
 | Empresário individual descartado como pessoa | 17 de 190 com CPF no nome (ADR-0004 do T1) | 2026-11-22 | Active |
 | Plan → Audit → Apply → Unify | Fluxo do README do repo | 2026-11-24 | Active |
+| Gabarito pré-rotulado pelo Claude e revisado pelo João (QUALIFY) | Prazo; desvio declarado em ROTULAGEM.md, meta e PR | 2026-11-30 | Done (PR #10) |
 
 ## Success Metrics
 
@@ -115,4 +117,4 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 
 ---
 *Created: 2026-11-24*
-*Last updated: 2026-11-27 after Phase 1*
+*Last updated: 2026-11-30 after Phase 2*
