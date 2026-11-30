@@ -1,5 +1,7 @@
 # Critérios de rotulagem do gabarito
 
+> **Desvio declarado (2026-11-29).** Os rótulos deste gabarito **não** foram feitos só à mão. Por falta de tempo, João Rafael pediu ao Claude (Opus 5.5, no Claude Code) um pré-rótulo das 40 linhas, com nota por linha, seguindo os critérios abaixo. João revisou linha a linha e mudou ou confirmou as escolhas de julgamento (ex.: #13 e #19). O modelo avaliado na Etapa 2 (`qwen3:1.7b`, local) não foi executado antes deste commit. Consequência: o gabarito mede a concordância do modelo local com um rótulo LLM + revisão humana, não com um rótulo humano puro. O texto do parágrafo seguinte descreve o plano original.
+
 Escrito em 2026-11-27, **antes** de rotular e antes de qualquer execução do modelo. O gabarito é rotulado à mão por João Rafael, sem ver saída de modelo. Nenhum LLM sugere, preenche ou confere rótulo.
 
 ## O que está sendo rotulado

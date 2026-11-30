@@ -136,7 +136,7 @@ def consolidar():
         for g in saida:
             f.write(json.dumps(g, ensure_ascii=False) + '\n')
     meta = json.loads(META.read_text(encoding='utf-8'))
-    meta['rotulado_por'] = 'João Rafael (à mão)'
+    meta['rotulado_por'] = 'pré-rótulo por Claude (Opus 5.5) em 2026-11-29, revisado linha a linha por João Rafael; ver ROTULAGEM.md'
     meta['contagem'] = {'por_categoria': {c: sum(g['natureza_rastro'] == c for g in saida) for c in CATEGORIAS},
                         'mesma_entidade_positivos': sum(g['mesma_entidade_que'] is not None for g in saida)}
     meta['gabarito_sha256'] = sha256(GABARITO)

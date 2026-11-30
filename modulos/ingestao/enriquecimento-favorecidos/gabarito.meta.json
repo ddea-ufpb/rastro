@@ -28,5 +28,20 @@
   "empresa",
   "orgao_estadual",
   "outro"
- ]
+ ],
+ "rotulado_por": "pré-rótulo por Claude (Opus 5.5) em 2026-11-29, revisado linha a linha por João Rafael; ver ROTULAGEM.md",
+ "contagem": {
+  "por_categoria": {
+   "prefeitura": 2,
+   "autarquia": 0,
+   "hospital": 2,
+   "osc": 31,
+   "consorcio": 0,
+   "empresa": 0,
+   "orgao_estadual": 4,
+   "outro": 1
+  },
+  "mesma_entidade_positivos": 6
+ },
+ "gabarito_sha256": "8eed947fef16cd6fa3a52dbaa2f8f6a19880aef2c89fdc450ecbed72162f5e81"
 }
