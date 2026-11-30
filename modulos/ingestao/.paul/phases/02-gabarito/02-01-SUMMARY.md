@@ -124,7 +124,6 @@ rótulos de 73d33dc == rótulos de f3bd471        → True (só nota mudou: iten
 - O gabarito é desbalanceado: 31 de 40 são `osc`. Responder sempre `osc` já dá 77,5%. A Fase 4 precisa comparar com esse baseline e reportar por categoria. `autarquia`, `consorcio` e `empresa` não têm nenhum item.
 - A mesma entidade tem só 6 positivos, todos de secretaria ou fundo com o ente. Não há nenhum caso de hospital com mantenedora.
 - A #26 (APMI São Mamede = `hospital`) não foi verificada fora da planilha.
-- O PR #10 aponta o sha256 antigo no corpo. Precisa ser atualizado para `d38f3a5d…`.
 
 **Blockers:**
 - Nenhum. A entrega final é em 01/12.

@@ -55,7 +55,6 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Blockers/Concerns
 - Phase 2: gabarito não é rótulo humano puro (desvio declarado); justificar no relatório e no P4.
-- Phase 2: corpo do PR #10 cita o sha256 antigo (8eed947f…); atualizar para d38f3a5d….
 - `CONTRATOS.md` é rascunho (PR #5): `*_centavos` ainda [decidir]; pedido feito no PR #9.
 
 ### Git State
