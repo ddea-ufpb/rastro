@@ -99,8 +99,9 @@ def ler_planilha():
         texto = dados.decode('utf-8-sig')
     except UnicodeDecodeError:  # salva pelo Excel em ANSI
         texto = dados.decode('cp1252')
-    dialeto = csv.Sniffer().sniff(texto.splitlines()[0], delimiters=';,')
-    return list(csv.DictReader(io.StringIO(texto), dialect=dialeto))
+    # só o separador vem do Sniffer: ele devolve doublequote=False e quebraria aspas "" (padrão do Excel) nas notas
+    sep = csv.Sniffer().sniff(texto.splitlines()[0], delimiters=';,').delimiter
+    return list(csv.DictReader(io.StringIO(texto), delimiter=sep))
 
 
 def consolidar():
