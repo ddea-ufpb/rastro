@@ -1,0 +1,37 @@
+{
+  "coletado_em": "2026-12-01",
+  "baixado_em": "2026-12-01T23:07:44+00:00",
+  "url": "https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO",
+  "url_final": "https://dadosabertos-download.cgu.gov.br/PortalDaTransparencia/saida/emendas-parlamentares/EmendasParlamentares.zip",
+  "cabecalhos": {
+    "ETag": "\"1c692c1b8b994cb2655c38c003899f2b-6\"",
+    "Last-Modified": "Fri, 27 Nov 2026 03:14:28 GMT",
+    "Content-Length": "47336819"
+  },
+  "zip_sha256": "a2eb647de6da5bbd60e29d5af26a18a5843194caddc8dd64c7071629a9874769",
+  "licenca": "Dados abertos do Portal da Transparência (CGU), publicados por obrigação legal (LAI, Lei 12.527/2011); acesso sem cadastro; citar a fonte — https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares",
+  "url_municipios": "https://servicodados.ibge.gov.br/api/v1/localidades/estados/25/municipios",
+  "licenca_municipios": "API de localidades do IBGE, pública, sem chave",
+  "municipios": "municipios-pb-ibge-2026-12-01.json",
+  "intervalo_entre_requisicoes_s": 2,
+  "arquivos": {
+    "emendas-pb": {
+      "arquivo": "emendas-pb-2026-12-01.csv",
+      "origem_no_zip": "EmendasParlamentares.csv",
+      "linhas_no_zip": 94981,
+      "linhas_da_pb": 2790
+    },
+    "convenios-pb": {
+      "arquivo": "convenios-pb-2026-12-01.csv",
+      "origem_no_zip": "EmendasParlamentares_Convenios.csv",
+      "linhas_no_zip": 85865,
+      "linhas_da_pb": 2424
+    },
+    "planos-te-pb": {
+      "arquivo": "planos-te-pb-2026-12-01.csv",
+      "origem_no_zip": "EmendasParlamentares_PlanodeTrabalhoTransferenciasEspeciais.csv",
+      "linhas_no_zip": 58990,
+      "linhas_da_pb": 1974
+    }
+  }
+}
