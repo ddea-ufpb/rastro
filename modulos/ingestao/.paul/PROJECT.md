@@ -20,8 +20,8 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 |-----------|-------|
 | Type | Application (pipeline de dados + CLI) |
 | Version | 0.1.0 |
-| Status | Prototype — E1 enviada (PR #9); gabarito da E2 commitado (PR #10 rascunho) |
-| Last Updated | 2026-11-30 |
+| Status | Prototype — E1 enviada (PR #9); gabarito e enriquecedor da E2 no PR #10 (rascunho) |
+| Last Updated | 2026-12-02 |
 
 ## Requirements
 
@@ -35,13 +35,13 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 ### Validated (Shipped)
 - ✓ Corpus da Etapa 1 no vocabulário do grupo, em centavos, reprodutível de checkout limpo — Phase 1 (PR #9)
 - ✓ Gabarito de 40 itens datado antes do modelo (pré-rótulo do Claude revisado pelo João, desvio declarado) — Phase 2 (PR #10)
+- ✓ Enriquecedor com laço próprio (teto, lista branca, aborto), 3 ferramentas, specs pobre/boa em arquivo, 32 testes sem rede, fumaça real 3/3 no contrato — Phase 3 (`e2d1ba7`)
 
 ### Active (In Progress)
-- [ ] Enriquecedor com laço próprio e ferramentas de domínio (Phase 3).
+- [ ] Duas medições (spec pobre e boa) nos 40 do gabarito, com baseline "sempre osc" e resultado por categoria (Phase 4).
 
 ### Planned (Next)
-- [ ] Enriquecedor com laço próprio, ≥ 2 ferramentas de domínio + `registrar`, duas medições (spec pobre e boa).
-- [ ] Entrega: `dados.jsonl`, `ESQUEMA.md`, `carregar.py`, relatório (até 01/12).
+- [ ] Entrega: `dados.jsonl`, `ESQUEMA.md`, `carregar.py`, relatório (prazo de 01/12 já passou).
 
 ### Out of Scope
 - Fusão de CNPJs diferentes — nome parecido vira sugestão, nunca soma (ADR-0001 do T1).
@@ -87,6 +87,8 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Empresário individual descartado como pessoa | 17 de 190 com CPF no nome (ADR-0004 do T1) | 2026-11-22 | Active |
 | Plan → Audit → Apply → Unify | Fluxo do README do repo | 2026-11-24 | Active |
 | Gabarito pré-rotulado pelo Claude e revisado pelo João (QUALIFY) | Prazo; desvio declarado em ROTULAGEM.md, meta e PR | 2026-11-30 | Done (PR #10) |
+| `id` da saída do enriquecedor = CNPJ; junção com o gabarito pela `chave` | AC-5 do 03-01 | 2026-12-02 | Active |
+| Spec boa congelada depois da fumaça (sem ajuste por item) | Boundary do 03-01; a fumaça não é medição | 2026-12-02 | Active |
 
 ## Success Metrics
 
@@ -95,7 +97,7 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Itens no corpus | ≥ 150 | 2 353 | On track |
 | Reexecução do coletor gera arquivo idêntico | sim | sim (sha256) | Achieved |
 | Campos com nomes do CONTRATOS.md / T1 | 100% | 100% | Achieved |
-| Gabarito em commit antes da 1ª execução | sim | - | Not started |
+| Gabarito em commit antes da 1ª execução | sim | sim (`f3bd471`/`73d33dc` antes de `e2d1ba7`) | Achieved |
 | Medições com as 5 medidas | 2 | 0 | Not started |
 
 ## Tech Stack / Tools
@@ -117,4 +119,4 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 
 ---
 *Created: 2026-11-24*
-*Last updated: 2026-11-30 after Phase 2*
+*Last updated: 2026-12-02 after Phase 3*

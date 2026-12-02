@@ -11,26 +11,26 @@ about: "rastro-ingestao"
 See: .paul/PROJECT.md (updated 2026-11-30)
 
 **Core value:** Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por CNPJ) e a linha de origem, e nada é descartado sem motivo.
-**Current focus:** Fase 3 — Enriquecedor (parser + agente)
+**Current focus:** Fase 4 — Medição e entrega
 
 ## Current Position
 
 Milestone: v0.1 Trabalho 2
-Phase: 3 of 4 (Enriquecedor (parser + agente)) — Applying
-Plan: 03-01 executado (3/3 tasks), aguardando UNIFY
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-02 — APPLY 03-01: 32 testes OK sem rede; fumaça com qwen3:1.7b, 3/3 resolvidos
+Phase: 4 of 4 (Medição e entrega)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-02 — Phase 3 complete (03-01 unificado, `e2d1ba7`), transitioned to Phase 4
 
 Progress:
-- Milestone: [█████░░░░░] 50%
-- Phase 3: [████████░░] 80%
+- Milestone: [███████░░░] 75%
+- Phase 4: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [Applied, awaiting UNIFY]
+  ○        ○        ○     [Ready for first PLAN of Phase 4]
 ```
 
 ## Accumulated Context
@@ -61,16 +61,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - `CONTRATOS.md` é rascunho (PR #5): `*_centavos` ainda [decidir]; pedido feito no PR #9.
 
 ### Git State
-Last commit: `feat(02-gabarito)` (ver `git log` da branch)
+Last commit: `feat(03-enriquecedor)` (ver `git log` da branch); código em `e2d1ba7`
 Branch: trabalho2/etapa2-joao-rafael (PR #10, draft, base trabalho2/joao-rafael); E1 em trabalho2/joao-rafael (PR #9)
 Feature branches merged: none (merge é do grupo)
 
 ## Session Continuity
 
 Last session: 2026-12-02
-Stopped at: APPLY 03-01 concluído; UNIFY pendente
-Next action: /paul:unify .paul/phases/03-enriquecedor/03-01-PLAN.md
-Resume file: .paul/phases/03-enriquecedor/03-01-PLAN.md
+Stopped at: Phase 3 complete, ready to plan Phase 4
+Next action: /paul:plan (Phase 4: medições pobre × boa nos 40 do gabarito + entrega)
+Resume file: .paul/phases/03-enriquecedor/03-01-SUMMARY.md
 Resume context:
 - Prazo final do T2 era 01/12/2026 (já passou em 02/12)
 - Ollama do WSL parado e desabilitado; Ollama do Windows 0.40.18 com qwen3:1.7b em :11434 (subir o app se reiniciar)

@@ -13,7 +13,7 @@ Módulo `ingestao` do Rastro, começando pelo Trabalho 2 do João Rafael: corpus
 ## Current Milestone
 **v0.1 Trabalho 2** (v0.1.0)
 Status: In progress
-Phases: 2 of 4 complete (50%)
+Phases: 3 of 4 complete (75%)
 Prazo final: 2026-12-01
 
 ## Phases
@@ -22,8 +22,8 @@ Prazo final: 2026-12-01
 |-------|------|-------|--------|-----------|
 | 1 | Etapa 1 no contrato e enviada | 1/1 | ✅ Complete (PR #9) | 2026-11-27 |
 | 2 | Gabarito de 40 itens | 1/1 | ✅ Complete (PR #10, draft) | 2026-11-30 |
-| 3 | Enriquecedor (parser + agente) | 03-01 | Planning | - |
-| 4 | Medição e entrega | TBD | Not started | - |
+| 3 | Enriquecedor (parser + agente) | 1/1 | ✅ Complete (`e2d1ba7`) | 2026-12-02 |
+| 4 | Medição e entrega | TBD | 🔵 Next | - |
 
 ## Phase Details
 
