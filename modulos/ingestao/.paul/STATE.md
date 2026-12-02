@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Milestone: v0.1 Trabalho 2
-Phase: 3 of 4 (Enriquecedor (parser + agente))
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-11-30 — Phase 2 complete (02-01-SUMMARY), transitioned to Phase 3
+Phase: 3 of 4 (Enriquecedor (parser + agente)) — Applying
+Plan: 03-01 executado (3/3 tasks), aguardando UNIFY
+Status: APPLY complete, ready for UNIFY
+Last activity: 2026-12-02 — APPLY 03-01: 32 testes OK sem rede; fumaça com qwen3:1.7b, 3/3 resolvidos
 
 Progress:
 - Milestone: [█████░░░░░] 50%
-- Phase 3: [░░░░░░░░░░] 0%
+- Phase 3: [████████░░] 80%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Loop 02-01 fechado — ready for next PLAN]
+  ✓        ✓        ○     [Applied, awaiting UNIFY]
 ```
 
 ## Accumulated Context
@@ -46,8 +46,11 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 2026-11-27: Enterprise audit em 02-01-PLAN.md. Aplicados 2 must-have (planilha à prova de Excel, sha256 do gabarito no PR), 2 strongly-recommended (planilha vazia commitada antes, sem coluna de similaridade). Adiados 2. Verdict: conditionally acceptable.
 - 2026-11-27: Enterprise audit em 01-01-PLAN.md. Aplicados 2 must-have (portão LGPD, regeneração em checkout limpo), 3 strongly-recommended. Adiados 2. Verdict: conditionally acceptable.
 
+- 2026-11-30: Enterprise audit em 03-01-PLAN.md. Aplicados 4 must-have (semântica de buscar_semelhante, passo com várias tool_calls, recusa de sobrescrever, teste de vazamento do gabarito), 5 strongly-recommended (aborto com status, num_ctx, seed, traco.jsonl, sha256 do código). Adiados 4. Verdict: conditionally acceptable.
 - 2026-11-30 (QUALIFY): gabarito pré-rotulado pelo Claude e revisado linha a linha pelo João (desvio do plano 02-01 e do tutorial §5.4, por prazo). Declarado em ROTULAGEM.md, gabarito.meta.json, commit f3bd471 e PR #10. João manteve #13 e #19 como `prefeitura` (secretaria e fundo municipais). Limitação: mede concordância com LLM + revisão, não com rótulo humano puro.
 - 2026-11-30: gabarito final sha256 d38f3a5d…60a2 (73d33dc; corrigiu notas com aspas, rótulos iguais); osc 31/40 → métrica precisa de baseline "sempre osc" (77,5%) e resultado por categoria.
+
+- 2026-12-02 (APPLY 03-01): fumaça com spec boa resolveu 3/3 no contrato, mas classificou 3 associações como prefeitura/outro (esperado osc). Não é medição; spec boa não ajustada (boundary). Tempo ~90–175 s/item em CPU (sem GPU, 7,8 GB RAM).
 
 ### Deferred Issues
 - `assert` de um nome por CNPJ some com `python -O` (audit 01-01; rever na ingestão definitiva).
@@ -64,10 +67,15 @@ Feature branches merged: none (merge é do grupo)
 
 ## Session Continuity
 
-Last session: 2026-11-30
-Stopped at: Phase 2 complete, ready to plan Phase 3
-Next action: /paul:plan para a Phase 3 (enriquecedor)
-Resume file: .paul/ROADMAP.md
+Last session: 2026-12-02
+Stopped at: APPLY 03-01 concluído; UNIFY pendente
+Next action: /paul:unify .paul/phases/03-enriquecedor/03-01-PLAN.md
+Resume file: .paul/phases/03-enriquecedor/03-01-PLAN.md
+Resume context:
+- Prazo final do T2 era 01/12/2026 (já passou em 02/12)
+- Ollama do WSL parado e desabilitado; Ollama do Windows 0.40.18 com qwen3:1.7b em :11434 (subir o app se reiniciar)
+- Medição de 40 itens deve levar ~1–2 h por spec em CPU
+- Gabarito congelado d38f3a5d…60a2; declaração de pré-rótulo não muda
 
 ---
 *STATE.md — Updated after every significant action*

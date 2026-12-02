@@ -17,11 +17,13 @@ phases = 4
 [phase]
 number = 3
 name = "Enriquecedor (parser + agente)"
-status = "not_started"
+status = "in_progress"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "APPLY"
+plan = "03-01"
+plan_path = "phases/03-enriquecedor/03-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 2
 total_phases = 4
-last_activity = "2026-11-30T11:45:00-03:00"
+last_activity = "2026-12-02T10:25:00-03:00"
