@@ -17,3 +17,6 @@ coverage/
 .pytest_cache/
 .coverage
 /data/
+
+# Segredos da implantação (gerados localmente, ver implantacao/README.md)
+implantacao/segredos/
