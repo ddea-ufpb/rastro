@@ -18,6 +18,9 @@ jobs:
     name: python
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # Ryuk (limpeza do testcontainers) fixado por digest: testcontainers/ryuk:0.8.1
+      TESTCONTAINERS_RYUK_CONTAINER_IMAGE: testcontainers/ryuk@sha256:bf3f74a47dee0acda89aba4b2fc9c7fdcf994a084db02a2d06566f07baae022e
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -92,3 +95,31 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+  # Sobe o sistema inteiro como na implantação e roda o teste de fumaça.
+  compose:
+    name: compose
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Segredos efêmeros
+        run: |
+          implantacao/gerar-segredos.sh
+          for f in implantacao/segredos/*; do echo "::add-mask::$(cat "$f")"; done
+
+      - name: Subir (build)
+        run: docker compose up -d --wait --build
+
+      - name: Teste de fumaça
+        run: implantacao/smoke.sh
+
+      - name: Subir de novo (migração idempotente)
+        run: docker compose up -d --wait && implantacao/smoke.sh
+
+      - name: Derrubar
+        if: always()
+        run: docker compose down -v
