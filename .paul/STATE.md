@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-24)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 6 (Fundação) — Planning
-Plan: 01-02 created + audited, awaiting approval
-Status: PLAN created, ready for APPLY
-Last activity: 2026-12-03 — PR #7 mesclado (com fix de CI p/ T2); audit 01-02
+Phase: 1 of 6 (Fundação) — In Progress
+Plan: 01-02 complete (PR #11 mesclado); próximo 01-03
+Status: Loop complete, ready for next PLAN
+Last activity: 2026-12-03 — UNIFY 01-02 (79 testes, 5 quebras pegas, CI verde, PR #11)
 
 Progress:
 - Milestone: [░░░░░░░░░░] 0%
-- Phase 1: [███░░░░░░░] 33%
+- Phase 1: [██████░░░░] 67%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
 ```
 
 ## Accumulated Context
@@ -42,6 +42,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Recorte: PB todos os anos (fases 2–5), Brasil 2025 na fase 6. Módulo `saida` mantido.
 - Enterprise plan audit habilitado.
 - 2026-11-24: Banco = um schema PostgreSQL por módulo (cada módulo migra o seu); contrato de leitura por views + papel rastro_leitura. Migrações Alembic (SQL explícito) + testes via testcontainers.
+- 2026-12-03: 01-02 — downgrade preserva papéis e schema (alembic_version); lote nasce em_andamento; triggers deixam status desconhecido p/ o CHECK.
 - 2026-12-03: Audit 01-02 — 3 must-have + 6 strongly-recommended aplicados, 2 deferidos. Verdict: conditionally acceptable → pronto p/ APPLY.
 - 2026-12-03: PR #7 mesclado (29a94a1). CI restrito a código de produto (app/, src/ e tests/ dos módulos); pastas de trabalhos da disciplina em modulos/<m>/ ficam fora.
 - 2026-11-24: Audit 01-01 — 3 must-have + 7 strongly-recommended aplicados, 2 deferidos (proteção da main → 01-03). Verdict: conditionally acceptable → pronto p/ APPLY.
@@ -51,6 +52,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 |-------|--------|--------|---------|
 | StarletteDeprecationWarning (httpx no TestClient) | 01-01 | S | Quando FastAPI trocar o cliente |
 | Dependabot/Renovate para actions por SHA | 01-01 audit | S | 01-03 |
+| Ryuk (testcontainers) sem digest | 01-02 audit | S | 01-03 |
+| lock_timeout/statement_timeout nas migrações | 01-02 audit | S | 01-03 |
+| Quem migra em produção (CREATEROLE, dono ≠ superusuário) | 01-02 | S | 01-03 |
 
 ### Blockers/Concerns
 - `CONTRATOS.md` (FI-02) só como rascunho no PR #5 (draft) — pré-requisito dos inits por módulo.
@@ -60,10 +64,10 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ## Session Continuity
 
-Last session: 2026-11-24
-Stopped at: Plan 01-02 created
-Next action: /paul:apply .paul/phases/01-fundacao/01-02-PLAN.md
-Resume file: .paul/phases/01-fundacao/01-02-PLAN.md
+Last session: 2026-12-03
+Stopped at: 01-02 unificado
+Next action: /paul:plan (01-03: Compose + deploy gated + proteção da main)
+Resume file: .paul/phases/01-fundacao/01-02-SUMMARY.md
 
 ---
 *STATE.md — Updated after every significant action*

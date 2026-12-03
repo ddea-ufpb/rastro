@@ -20,7 +20,7 @@ Phases: 0 of 6 complete
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Fundação | 3 | In progress (1/3) | - |
+| 1 | Fundação | 3 | In progress (2/3) | - |
 | 2 | Ingestão PB | TBD | Not started | - |
 | 3 | Núcleo | TBD | Not started | - |
 | 4 | Consulta | TBD | Not started | - |
@@ -42,7 +42,7 @@ Phases: 0 of 6 complete
 
 **Plans:**
 - [x] 01-01: Scaffold do monorepo + CI que falha quando deve (PR #7)
-- [ ] 01-02: Schema PostgreSQL com restrições + migrações + testes de restrição
+- [x] 01-02: Schema PostgreSQL com restrições + migrações + testes de restrição (PR #11)
 - [ ] 01-03: Docker Compose + deploy gated por CI + proteção da `main`
 
 ### Phase 2: Ingestão PB
