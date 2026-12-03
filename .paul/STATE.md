@@ -62,6 +62,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 Last merge: 7e00e95 (PR #12) na main; fechamento em branch fase1/fechamento (PR, ruleset ativo)
 
 ### Blockers/Concerns
+- Fase 2 bloqueada pelas respostas do grupo: `.paul/perguntas-para-alunos.md` (prioridade 1: G-01..03, G-06, I-01, I-02, I-07, I-08, I-10..12, I-16).
 - `CONTRATOS.md` (FI-02) só como rascunho no PR #5 (draft) — pré-requisito dos inits por módulo.
 - Spec João Rafael (mesclada via PR #6) cita `modulos/ingestao/coleta-favorecidos/` inexistente no remoto.
 - PRs abertos #3, #4, #5, #9 precisam de rebase na main para ganhar o check `compose` (ruleset).
