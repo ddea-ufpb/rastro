@@ -30,7 +30,7 @@ Três especificações individuais do Trabalho 1, todas arc42 enxuto (C4, MADR, 
 | Spec | Autor | Conteúdo | Destaques |
 |------|-------|----------|-----------|
 | `especificacoes/joao-vitor/` | João Vitor Chaves | 19 telas (P01–P11, D01, S01–S05, O01–O02), 112 REQ, 10 ADRs, OpenAPI (20 ops) + AsyncAPI + CLI + modelo de dados, `verificar.py` (rastreabilidade) | Mapa explícito para os 4 módulos e envelope por módulo; assinaturas e alertas |
-| `especificacoes/joao-rafael/` *(PR #6, ainda não mesclado)* | João Rafael | 15 telas (P01–P10, S01–S03, O01–O02), 88 REQ, 10 ADRs, OpenAPI (17 ops) + CLI + `email-alerta.md` + `fonte-portal.md` + modelo de dados, `verificar.py` (OK) | **Quem recebeu**: favorecido só por CNPJ, nome parecido vira sugestão revisável que nunca soma; descarte de pessoa física **e empresário individual** antes de persistir (17/190 MEIs com CPF no nome); descartes visíveis por município; volumes reais PB (31 840 pagamentos, 19 647 PJ, 2 353 CNPJs; CNPJ em `EmendasParlamentares_PorFavorecido.csv`) |
+| `especificacoes/joao-rafael/` | João Rafael | 15 telas (P01–P10, S01–S03, O01–O02), 88 REQ, 10 ADRs, OpenAPI (17 ops) + CLI + `email-alerta.md` + `fonte-portal.md` + modelo de dados, `verificar.py` (OK) | **Quem recebeu**: favorecido só por CNPJ, nome parecido vira sugestão revisável que nunca soma; descarte de pessoa física **e empresário individual** antes de persistir (17/190 MEIs com CPF no nome); descartes visíveis por município; volumes reais PB (31 840 pagamentos, 19 647 PJ, 2 353 CNPJs; CNPJ em `EmendasParlamentares_PorFavorecido.csv`) |
 | `especificacoes/sarah-araujo/` | Sarah Araújo | 15 telas (A01–A15), 82 REQ, 9 ADRs, OpenAPI, `rotas-html.md`, `carga.md`, `fonte-portal.md`, modelo de dados | Fonte validada contra o arquivo real (T1): formato, ETag, 49% das linhas sem município único, restos a pagar, objeto do convênio |
 
 ## Requirements
@@ -123,6 +123,7 @@ None yet.
 | Docker Compose | Ambiente reproduzível; deploy só com CI verde | Active |
 | Recorte: PB todos os anos primeiro, Brasil 2025 depois (fase 6) | Validado na T1; ETL e testes rápidos antes de escalar | Active |
 | Módulo `saida` mantido | README exige os 4 módulos; canal (chave anônima × e-mail) em aberto | Active |
+| Um schema PostgreSQL por módulo; leitura entre módulos só por views + papel `rastro_leitura`; Alembic (SQL explícito) por módulo, testes com testcontainers | Persistência própria por módulo (README) com fronteira imposta pelo banco | Active |
 | uv workspace: `modulos/<m>/` = pacote `rastro_<m>`, `app/` compõe FastAPI, `web/` = Next; import-linter impõe independência | README: cada módulo independente e testável sozinho | Active |
 
 ### Consenso reforçado pela spec do João Rafael (2026-11-24)
@@ -179,7 +180,7 @@ None yet.
 | Repository | github.com/ddea-ufpb/rastro |
 | Spec João Vitor | `especificacoes/joao-vitor/README.md` |
 | Spec Sarah | `especificacoes/sarah-araujo/README.md` |
-| Spec João Rafael | `especificacoes/joao-rafael/README.md` (PR #6) |
+| Spec João Rafael | `especificacoes/joao-rafael/README.md` |
 
 ---
 *PROJECT.md — Updated when requirements or context change*

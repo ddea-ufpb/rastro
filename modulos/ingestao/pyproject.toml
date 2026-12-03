@@ -3,10 +3,18 @@ name = "rastro-ingestao"
 version = "0.0.0"
 description = "Rastro — módulo ingestao: Baixa, valida e normaliza os lotes oficiais; guarda proveniência por registro; publica o lote de forma atômica."
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "alembic>=1.20",
+    "psycopg[binary]>=3.3",
+    "sqlalchemy>=2.1",
+]
 
 [dependency-groups]
-dev = ["pytest>=8", "pytest-cov>=5"]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "testcontainers[postgres]>=4.15",
+]
 
 [build-system]
 requires = ["hatchling"]

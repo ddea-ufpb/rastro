@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-11-24)
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 6 (Fundação) — In progress
-Plan: 01-01 complete (1 de 3 na fase)
-Status: Ready for next PLAN (01-02)
-Last activity: 2026-11-24 — UNIFY 01-01; SUMMARY criado; PR #7 verde
+Phase: 1 of 6 (Fundação) — Planning
+Plan: 01-02 created + audited, awaiting approval
+Status: PLAN created, ready for APPLY
+Last activity: 2026-12-03 — PR #7 mesclado (com fix de CI p/ T2); audit 01-02
 
 Progress:
 - Milestone: [░░░░░░░░░░] 0%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete - ready for next PLAN]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -41,6 +41,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - Layout: uv workspace (`modulos/<m>/` = `rastro_<m>`, `app/`, `web/`); import-linter impõe independência.
 - Recorte: PB todos os anos (fases 2–5), Brasil 2025 na fase 6. Módulo `saida` mantido.
 - Enterprise plan audit habilitado.
+- 2026-11-24: Banco = um schema PostgreSQL por módulo (cada módulo migra o seu); contrato de leitura por views + papel rastro_leitura. Migrações Alembic (SQL explícito) + testes via testcontainers.
+- 2026-12-03: Audit 01-02 — 3 must-have + 6 strongly-recommended aplicados, 2 deferidos. Verdict: conditionally acceptable → pronto p/ APPLY.
+- 2026-12-03: PR #7 mesclado (29a94a1). CI restrito a código de produto (app/, src/ e tests/ dos módulos); pastas de trabalhos da disciplina em modulos/<m>/ ficam fora.
 - 2026-11-24: Audit 01-01 — 3 must-have + 7 strongly-recommended aplicados, 2 deferidos (proteção da main → 01-03). Verdict: conditionally acceptable → pronto p/ APPLY.
 
 ### Deferred Issues
@@ -51,16 +54,16 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 ### Blockers/Concerns
 - `CONTRATOS.md` (FI-02) só como rascunho no PR #5 (draft) — pré-requisito dos inits por módulo.
-- Spec João Rafael (PR #6) não mesclada; cita `modulos/ingestao/coleta-favorecidos/` inexistente no remoto.
+- Spec João Rafael (mesclada via PR #6) cita `modulos/ingestao/coleta-favorecidos/` inexistente no remoto.
 - Proteção da `main` ausente até 01-03: CI falha mas não bloqueia merge.
-- Docker não disponível no ambiente local (WSL) — necessário para 01-02/01-03.
+- PR #9 (T2 João Rafael) aberto: adiciona pastas em modulos/ingestao/; CI já preparado (combinação testada verde).
 
 ## Session Continuity
 
 Last session: 2026-11-24
-Stopped at: Loop 01-01 fechado
-Next action: /paul:plan para 01-02 (schema PostgreSQL + migrações)
-Resume file: .paul/phases/01-fundacao/01-01-SUMMARY.md
+Stopped at: Plan 01-02 created
+Next action: /paul:apply .paul/phases/01-fundacao/01-02-PLAN.md
+Resume file: .paul/phases/01-fundacao/01-02-PLAN.md
 
 ---
 *STATE.md — Updated after every significant action*
