@@ -23,6 +23,22 @@ members = ["modulos/*", "app"]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+# Lint e formato cobrem o código de produto: app/ e src/ + tests/ de cada módulo.
+# Pastas de trabalhos da disciplina dentro de modulos/<m>/ (scripts soltos, com
+# convenções próprias) ficam fora, e os testes delas rodam do jeito que cada uma documenta.
+# Lista explícita: no ruff, `*` também casa com `/` (modulos/*/tests pegaria
+# modulos/ingestao/<trabalho>/tests).
+include = [
+    "app/**/*.py",
+    "modulos/ingestao/src/**/*.py",
+    "modulos/ingestao/tests/**/*.py",
+    "modulos/nucleo/src/**/*.py",
+    "modulos/nucleo/tests/**/*.py",
+    "modulos/consulta/src/**/*.py",
+    "modulos/consulta/tests/**/*.py",
+    "modulos/saida/src/**/*.py",
+    "modulos/saida/tests/**/*.py",
+]
 extend-exclude = ["web", "especificacoes"]
 
 [tool.ruff.lint]

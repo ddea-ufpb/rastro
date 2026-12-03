@@ -115,7 +115,7 @@ roda os testes num ambiente que só contém ele mesmo.
 # Python (uv ≥ 0.11, Python 3.12)
 uv sync --all-packages
 uv run ruff check . && uv run ruff format --check . && uv run lint-imports
-uv run --exact --package rastro-ingestao pytest modulos/ingestao   # um módulo, isolado
+uv run --exact --package rastro-ingestao pytest modulos/ingestao/tests  # um módulo, isolado
 uv run pytest app
 uv run uvicorn rastro_app.main:app --reload                         # GET /health
 

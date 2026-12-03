@@ -52,7 +52,7 @@ jobs:
           for m in ingestao nucleo consulta saida; do
             echo "::group::rastro-$m"
             uv run --locked --exact --package "rastro-$m" \
-              pytest "modulos/$m" --cov="rastro_$m" --cov-branch --cov-fail-under=80 || status=1
+              pytest "modulos/$m/tests" --cov="rastro_$m" --cov-branch --cov-fail-under=80 || status=1
             echo "::endgroup::"
           done
           exit $status
