@@ -11,26 +11,26 @@ about: "rastro"
 See: .paul/PROJECT.md (updated 2026-11-24)
 
 **Core value:** Moradores conseguem saber o que foi destinado à cidade deles por emendas parlamentares federais e em que pé está, em linguagem simples e com a fonte de cada dado.
-**Current focus:** v0.1 — Phase 1 Fundação
+**Current focus:** v0.1 — Phase 2 Ingestão PB
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 1 of 6 (Fundação) — Executing
-Plan: 01-03 applied (PR #12), aguardando merge
-Status: APPLY complete, ready for UNIFY
-Last activity: 2026-12-03 — APPLY 01-03; ruleset main-protegida ativo (id 28687717)
+Phase: 2 of 6 (Ingestão PB) — Not started
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-12-03 — Phase 1 complete (PRs #7, #11, #12), transitioned to Phase 2
 
 Progress:
-- Milestone: [░░░░░░░░░░] 0%
-- Phase 1: [██████░░░░] 67%
+- Milestone: [██░░░░░░░░] 17% (1 de 6 fases)
+- Phase 2: [░░░░░░░░░░] 0%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [Applied, ready for UNIFY]
+  ○        ○        ○     [Ready for next PLAN]
 ```
 
 ## Accumulated Context
@@ -53,10 +53,13 @@ PLAN ──▶ APPLY ──▶ UNIFY
 | Issue | Origin | Effort | Revisit |
 |-------|--------|--------|---------|
 | StarletteDeprecationWarning (httpx no TestClient) | 01-01 | S | Quando FastAPI trocar o cliente |
-| Dependabot/Renovate para actions por SHA | 01-01 audit | S | 01-03 |
-| Ryuk (testcontainers) sem digest | 01-02 audit | S | 01-03 |
-| lock_timeout/statement_timeout nas migrações | 01-02 audit | S | 01-03 |
-| Quem migra em produção (CREATEROLE, dono ≠ superusuário) | 01-02 | S | 01-03 |
+| Atestação de proveniência (SLSA) das imagens | 01-03 audit | S | Com o host |
+| Backup do volume do banco | 01-03 audit | M | Fase 2 (1ª carga real) |
+| Visibilidade dos pacotes GHCR (hoje privados) | 01-03 | S | Com o host |
+| Logging da CLI de migração (Alembic silencioso) | 01-03 | S | Fase 2 |
+
+### Git State
+Last merge: 7e00e95 (PR #12) na main; fechamento em branch fase1/fechamento (PR, ruleset ativo)
 
 ### Blockers/Concerns
 - `CONTRATOS.md` (FI-02) só como rascunho no PR #5 (draft) — pré-requisito dos inits por módulo.
@@ -67,9 +70,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 ## Session Continuity
 
 Last session: 2026-12-03
-Stopped at: 01-03 APPLY feito; PR #12 aguardando merge
-Next action: merge PR #12 → /paul:unify .paul/phases/01-fundacao/01-03-PLAN.md → transição da Fase 1
-Resume file: .paul/phases/01-fundacao/01-03-PLAN.md
+Stopped at: Phase 1 complete, ready to plan Phase 2
+Next action: /paul:plan para a Fase 2 (Ingestão PB; pesquisa do arquivo real antes)
+Resume file: .paul/ROADMAP.md
 
 ---
 *STATE.md — Updated after every significant action*

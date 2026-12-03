@@ -14,13 +14,13 @@ Acompanhamento das emendas parlamentares federais destinadas a um município, co
 
 **v0.1 Initial Release** (v0.1.0)
 Status: In progress
-Phases: 0 of 6 complete
+Phases: 1 of 6 complete
 
 ## Phases
 
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
-| 1 | Fundação | 3 | In progress (2/3) | - |
+| 1 | Fundação | 3/3 | ✅ Complete | 2026-12-03 |
 | 2 | Ingestão PB | TBD | Not started | - |
 | 3 | Núcleo | TBD | Not started | - |
 | 4 | Consulta | TBD | Not started | - |
@@ -43,7 +43,7 @@ Phases: 0 of 6 complete
 **Plans:**
 - [x] 01-01: Scaffold do monorepo + CI que falha quando deve (PR #7)
 - [x] 01-02: Schema PostgreSQL com restrições + migrações + testes de restrição (PR #11)
-- [ ] 01-03: Docker Compose + deploy gated por CI + proteção da `main`
+- [x] 01-03: Docker Compose + deploy gated por CI + proteção da `main` (PR #12)
 
 ### Phase 2: Ingestão PB
 
@@ -75,4 +75,4 @@ Phases: 0 of 6 complete
 
 ---
 *Roadmap created: 2026-11-24*
-*Last updated: 2026-11-24*
+*Last updated: 2026-12-03*

@@ -20,8 +20,8 @@ Moradores conseguem saber o que foi destinado à cidade deles por emendas parlam
 |-----------|-------|
 | Type | Application |
 | Version | 0.0.0 |
-| Status | Initializing (nenhuma linha de aplicação escrita) |
-| Last Updated | 2026-11-24 |
+| Status | Fase 1 (Fundação) completa; Fase 2 (Ingestão PB) a planejar |
+| Last Updated | 2026-12-03 |
 
 ## Inputs (especificações)
 
@@ -44,14 +44,17 @@ Três especificações individuais do Trabalho 1, todas arc42 enxuto (C4, MADR, 
 - **Transparência da origem**: tela de origem dos dados/lotes e da tabela de tradução, citação da emenda.
 
 ### Validated (Shipped)
-None yet.
+- ✓ CI que falha quando deve (9 categorias provadas; módulos isolados; cobertura ≥ 80%) — Phase 1
+- ✓ Banco com as restrições de dados no schema (lote publicado imutável, vigente único, proveniência NOT NULL, leitura só pela view) — Phase 1
+- ✓ Deploy só com CI verde (imagens GHCR pelo SHA testado) e `main` protegida por ruleset — Phase 1
+- ✓ Nenhum processo da aplicação com superusuário do banco — Phase 1
 
 ### Active (In Progress)
 None yet.
 
 ### Planned (Next)
-- Fase 1 (Fundação, comum à turma): scaffold com CI que falha quando deve, banco com as restrições de dados no schema, deploy que só publica com CI verde.
-- Fases seguintes por módulo: a definir em `/paul:plan`.
+- Fase 2 (Ingestão PB): baixar, validar, normalizar e publicar o lote; serviço `carga` no Compose (papel `rastro_carga_app`); colunas de valor de `emenda` após pesquisa no arquivo real.
+- Hospedagem (com o professor): passo de deploy no host dentro de `publicar.yml`.
 
 ### Out of Scope
 - Emendas estaduais e municipais — fonte e estrutura diferentes, não cabem no prazo.
@@ -113,6 +116,10 @@ None yet.
 | Previsto e recebido na cidade em blocos separados, sem somar | JV ADR-0010, SA ADR-0008 | 2026-11-24 | Active |
 | Nenhum ranking de parlamentares | Brief; JV REQ-71, SA ADR-0004 | 2026-11-24 | Active |
 | Enterprise plan audit habilitado | README define o ciclo Plan → Audit → Apply → Unify | 2026-11-24 | Active |
+| Regras do lote publicado no PostgreSQL (CHECK, índice parcial, triggers com `FOR SHARE`), testadas por SQLSTATE | Atribuição protegida por estrutura, não por código | 2026-12-03 | Active |
+| Um login por serviço (`rastro_migrador`, `rastro_api`, `rastro_carga_app`), nenhum superusuário; segredos só por arquivo | Superusuário contornaria as regras do schema | 2026-12-03 | Active |
+| Deploy = imagem GHCR `sha-<commit>` só após CI verde na main; host depois | Hospedagem a definir com o professor | 2026-12-03 | Active |
+| Ruleset `main-protegida`: PR + checks python/web/compose, branch atualizado, sem bypass, sem aprovação obrigatória | Merge sem CI aconteceu no PR #11 | 2026-12-03 | Active |
 
 ### Decisões de stack (2026-11-24, /paul:plan)
 
@@ -167,7 +174,7 @@ None yet.
 | Banco | PostgreSQL 16 | |
 | Front-end | Next.js + TypeScript + shadcn/ui (pnpm, Node 24) | |
 | Carga | Processo Python próprio (contêiner `carga` no Compose) | Detalhe na fase 2 |
-| Deploy | Docker Compose | Host a definir |
+| Deploy | Docker Compose; imagens em GHCR (`rastro-api`, `rastro-web`) | Host a definir |
 | Contratos | OpenAPI 3.1 (+ AsyncAPI 3.0 se `saida` tiver eventos) | Validado no CI |
 | Testes | pytest, ruff, Schemathesis/teste de contrato, Locust ou script httpx, axe | |
 | CI | GitHub Actions | Merge bloqueado com CI vermelho |
@@ -185,3 +192,4 @@ None yet.
 ---
 *PROJECT.md — Updated when requirements or context change*
 *Created: 2026-11-24*
+*Last updated: 2026-12-03 after Phase 1*
