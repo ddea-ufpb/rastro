@@ -103,6 +103,45 @@ linhas, todas `resolvido`, 7 188 s (≈ 2 h, 2,3 s por item), 4,0 passos por ite
 educacao 34, outra 18. O peso de `infraestrutura` repete o erro sistemático da seção 7.
 `carregar.py` gravou as 3 090 linhas; 592 com `revisar = 0`.
 
+**Segundo modelo (opcional do §5.4).** Repeti a execução 2 com `qwen3:4b-instruct-2507-q4_K_M`
+(ID `0edcdef34593`, 2,5 GB, sem raciocínio, como o 1.7b) e, para separar os dois ganhos, também a
+execução 1. Tudo na GPU, em `execucoes/modelo2/`.
+
+| Acurácia no gabarito oficial | `qwen3:1.7b` | `qwen3:4b-instruct-2507` |
+| :-- | --: | --: |
+| Spec pobre | 15/40 = 37,5% | 34/40 = 85,0% |
+| Spec boa | 26/40 = 65,0% | 35/40 = 87,5% |
+
+| Medida (spec boa) | `qwen3:1.7b` (GPU) | `qwen3:4b-instruct-2507` | `qwen3:4b` (thinking) |
+| :-- | --: | --: | --: |
+| Formato válido | 40/40 | 40/40 | 40/40 |
+| Acurácia | 65,0% | 87,5% | 77,5% |
+| Tempo total | 100,7 s | 168 s | 2 411 s |
+| Passos por item | 4,03 | 3,0 | 2,5 |
+| Não resolvidos | 0 | 0 | 2 |
+
+- **A especificação vale muito para o modelo pequeno e pouco para o maior.** No 1.7b a spec boa
+  soma 27,5 pontos; no 4b, 2,5. Trocar o modelo soma 47,5 pontos com a spec pobre e 22,5 com a
+  boa. As regras de desempate compensam parte do que falta ao modelo pequeno, mas não tudo.
+- **O 4b lê a referência mesmo na spec pobre:** chamou `consultar_categorias` primeiro nos 40 itens
+  das duas specs, sem que a descrição pobre mandasse. O 1.7b, na pobre, nunca chamou.
+- **O erro sistemático do 1.7b some no 4b:** esporte, cultura e lazer passa de 0/8 para 7/8. Dos 5
+  erros do 4b na spec boa, 3 são rótulos que a Sarah reviu na seção 7 (patrulha, equipamento,
+  ar-condicionado do SUAS), e neles o 4b deu a resposta revista. Com o gabarito revisto: 37/40
+  (92,5%), contra 29/40 do 1.7b.
+- **A confiança muda de sentido com o modelo.** O 4b declara `alta` em 37 dos 40 itens e erra 4
+  deles (89% de acerto); o 1.7b declarou `alta` em 5 e acertou os 5. A regra `revisar = 0` da seção
+  8 continua valendo, mas o quanto ela filtra depende do modelo e precisa ser medido de novo a cada
+  troca.
+- **Raciocinar piorou.** A tag `qwen3:4b` do Ollama hoje é a variante *Thinking-2507*: ignora
+  `think: false` e escreve o raciocínio no texto da resposta (855 tokens para uma frase, contra 50
+  da instruct). Ficou 14 vezes mais lenta que a instruct, gastou passos em texto e estourou o teto
+  em 2 itens (ginásio e campo de futebol, `nao_resolvido` com motivo, preservados na saída). Lição
+  de reprodutibilidade: a tag curta `qwen3:4b` muda de modelo com o tempo; a tag completa não.
+
+O `dados.jsonl` entregue continua sendo o do 1.7b. Refazer com o 4b instruct levaria cerca de
+3 090 × 4,2 s ≈ 3,6 h na GPU.
+
 ## 7. Erros comentados
 
 Os 14 erros da execução 2 **também estão errados na execução 1**: a especificação boa só
@@ -194,6 +233,7 @@ mesclado; a tabela e a coluna `revisar` já estão no `ESQUEMA.md` e no `carrega
 | GPU | Intel UHD (integrada) e NVIDIA RTX 4050 Laptop (6 GB). **Execuções 1 e 2: só CPU** (Docker sem runtime NVIDIA). Repetição da execução 2 e `dados.jsonl`: GPU, depois de instalar o NVIDIA Container Toolkit 1.20.2 (`--gpus all`); na CPU, os 3 090 itens levariam cerca de 36 h |
 | Ollama | 0.12.6 (imagem `ollama/ollama:0.12.6`) |
 | Modelo | `qwen3:1.7b` (Q4_K_M, 1,4 GB), raciocínio desligado (`think: false`) |
+| Segundo modelo | `qwen3:4b-instruct-2507-q4_K_M` (2,5 GB); também `qwen3:4b` (variante thinking, ID `359d7dd4bcda`), só para comparação |
 
 ## 10. Como rodar
 
@@ -205,6 +245,9 @@ docker exec ollama ollama pull qwen3:1.7b
 python3 agente.py --spec pobre --itens gabarito --saida execucoes/exec1-pobre.jsonl
 python3 agente.py --spec boa --itens gabarito --saida execucoes/exec2-boa.jsonl
 python3 medir.py execucoes/exec1-pobre.jsonl execucoes/exec2-boa.jsonl --saida execucoes/medidas
+M=qwen3:4b-instruct-2507-q4_K_M                                    # segundo modelo (opcional)
+python3 agente.py --spec pobre --itens gabarito --modelo $M --saida execucoes/modelo2/exec1-pobre-qwen3-4b-instruct.jsonl
+python3 agente.py --spec boa --itens gabarito --modelo $M --saida execucoes/modelo2/exec2-boa-qwen3-4b-instruct.jsonl
 python3 agente.py --spec boa --itens corpus --saida dados.jsonl
 python3 carregar.py dados.jsonl --banco rastro.db
 ```
