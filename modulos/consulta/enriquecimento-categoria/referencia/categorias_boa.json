@@ -1,0 +1,26 @@
+{
+  "versao": "boa-1",
+  "categorias": [
+    {"categoria": "saude", "descricao": "Hospital, UBS, posto, SAMU, ambulância, equipamento ou material hospitalar, custeio da atenção básica ou de média e alta complexidade (PAP, MAC, PAB)."},
+    {"categoria": "educacao", "descricao": "Escola, creche, AEE, transporte escolar, equipamento ou material para ensino."},
+    {"categoria": "infraestrutura", "descricao": "Obra física de uso geral: pavimentação, calçamento, asfalto, estrada vicinal, passagem molhada, ponte, drenagem, praça, mercado público, cemitério, iluminação pública, energia solar em prédio público, prédio da prefeitura."},
+    {"categoria": "agua_e_saneamento", "descricao": "Abastecimento de água, poço, cisterna, adutora, dessalinizador, esgoto, carro-pipa."},
+    {"categoria": "agricultura", "descricao": "Máquina ou implemento agrícola (trator, patrulha mecanizada, grade, arado), apoio à produção rural, feira do produtor."},
+    {"categoria": "assistencia_social", "descricao": "CRAS, CREAS, centro de convivência, abrigo, apoio a idosos, crianças ou pessoas em vulnerabilidade."},
+    {"categoria": "esporte_cultura_lazer", "descricao": "Quadra, ginásio, campo, academia ao ar livre, festa, evento, São João, instrumento musical, centro cultural."},
+    {"categoria": "gestao_e_custeio", "descricao": "Custeio geral da prefeitura sem área dita, folha, material de expediente, veículo ou equipamento para a administração, 'gestão municipal', 'serviços urbanos' sem obra."},
+    {"categoria": "outra", "descricao": "Finalidade clara que não cabe em nenhuma das anteriores (ex.: defesa civil, segurança, meio ambiente, turismo sem obra)."},
+    {"categoria": "sem_informacao", "descricao": "O texto não diz para que é o dinheiro: só justificativa, número, código de despesa ou natureza contábil (ex.: '4490.51 OBRAS E INSTALAÇÕES')."}
+  ],
+  "regras_de_desempate": [
+    "R1. Classifique pelo QUE o dinheiro compra ou constrói, não por quem executa: 'Reforma da escola' é educacao, mesmo que a obra seja de engenharia.",
+    "R2. Obra num equipamento de uma área vai para a área do equipamento: reforma de hospital = saude; construção de quadra = esporte_cultura_lazer; reforma de mercado público = infraestrutura.",
+    "R3. Pavimentação, calçamento, estrada e drenagem são infraestrutura, mesmo em zona rural ou com 'acesso turístico' no texto.",
+    "R4. Poço, cisterna e abastecimento são agua_e_saneamento, mesmo que sirvam à produção rural.",
+    "R5. Veículo ou máquina: a área de quem usa. Ambulância = saude; ônibus escolar = educacao; trator ou patrulha mecanizada = agricultura; caminhão basculante, caçamba ou retroescavadeira sem área dita = infraestrutura.",
+    "R6. Se o objeto cita mais de uma área, escolha a área da PRIMEIRA ação citada. Se o texto só lista naturezas de despesa ou códigos, é sem_informacao.",
+    "R7. Siglas de custeio da saúde (PAP, MAC, PAB, atenção primária, média e alta complexidade) são saude.",
+    "R8. Não use a função oficial 'Encargos especiais': ela só diz que é transferência especial ('Pix') e não indica área. Use a função oficial apenas como desempate quando o texto for genérico.",
+    "R9. Quando o texto não permite decidir com segurança, registre a melhor categoria com confianca 'baixa' em vez de inventar certeza."
+  ]
+}
