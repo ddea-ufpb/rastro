@@ -150,15 +150,40 @@ mexida.
 
 ## 8. Uma decisão que muda (C4)
 
-**No `CONTRATOS.md` §5, a linha da Sarah passa a ter a regra de exibição: a tela só filtra e conta
-por categoria as linhas com `revisar = 0`, isto é, `status = resolvido` e `confianca = alta`.**
-Motivo medido: com confiança `alta` o modelo acertou 5 de 5; com `media`, errou 14 de 35 (40%; 11 de 35 com os rótulos revistos da seção 7). Sem
-a regra, a busca por "esporte e lazer" na tela de um município esconderia quase todos os ginásios e
-campos, porque o modelo os põe em infraestrutura. O preço também é medido: só 5 de 40 (12,5%)
-passam no filtro no gabarito (592 de 3 090, 19%, no corpus), então a tela mostra "categoria não verificada" na maioria das emendas, com o texto
-oficial do objeto (ADR-0009). Também mudaria o `PLAN` do módulo `consulta`: a busca por função
-continua sendo pela função oficial; a categoria do morador é um filtro adicional, nunca a única
-forma de achar uma emenda.
+**Linha que eu mudaria:** `.paul/PROJECT.md`, seção *Core Features*, item do módulo `consulta`
+(linha 42 no `main` de 07/12/2026).
+
+Hoje:
+
+> - **Consulta por município** (`consulta`): API versionada e telas de busca por município,
+>   parlamentar e função; detalhe da emenda; agregações; previsto e recebido mostrados separados,
+>   sem somar.
+
+Passaria a:
+
+> - **Consulta por município** (`consulta`): API versionada e telas de busca por município,
+>   parlamentar e função oficial; **filtro adicional pela categoria do morador
+>   (`CategoriaObjeto`), que só filtra e conta linhas com `revisar = 0` (`status = resolvido` e
+>   `confianca = alta`); nas outras a tela mostra "categoria não verificada" e o texto oficial do
+>   objeto**; detalhe da emenda; agregações; previsto e recebido mostrados separados, sem somar.
+
+**Por que, pelo que medi:**
+
+- Com confiança `alta` o modelo acertou 5 de 5; com `media`, errou 14 de 35 (40%; 11 de 35 com os
+  rótulos revistos da seção 7). A confiança declarada separa bem o que pode ir para a tela.
+- Sem a regra, o filtro "esporte, cultura e lazer" esconderia quase todos os ginásios, campos e
+  teatros, porque o modelo os põe em `infraestrutura` (7 de 8 no gabarito; 68% do corpus caiu em
+  `infraestrutura`).
+- A busca continua pela função oficial, que vem da fonte e não erra; a categoria do morador é filtro
+  adicional, nunca a única forma de achar uma emenda.
+
+**O preço, também medido:** só 5 de 40 itens do gabarito (12,5%) e 592 de 3 090 do corpus (19%)
+passam no filtro. Na maioria das emendas a tela mostra o texto oficial do objeto, que é o que a minha
+ADR-0009 do Trabalho 1 já previa
+(`especificacoes/sarah-araujo/arquitetura/adr/0009-mostrar-a-finalidade-pelo-objeto-do-convenio.md`).
+
+A mesma regra vale para a linha da Sarah no `CONTRATOS.md` §5, quando o rascunho do PR #5 for
+mesclado; a tabela e a coluna `revisar` já estão no `ESQUEMA.md` e no `carregar.py`.
 
 ## 9. Máquina e modelo
 
