@@ -1,8 +1,5 @@
 # Relatório · Trabalho 2 · Sarah · módulo `consulta`
 
-> **Rascunho.** As seções 6 a 8 só podem ser escritas depois da rotulagem do gabarito (commit
-> próprio) e das duas execuções.
-
 ## 1. Recorte e fonte
 
 Emendas federais destinadas a municípios da PB, uma linha por **objeto declarado** (convênio ou
@@ -62,32 +59,106 @@ Testes do laço com modelo falso: `test_agente.py`.
 Sarah seguindo `ROTULAGEM.md`, em commit anterior à primeira execução. O `agente.py` se recusa a
 rodar se `gabarito.jsonl` não estiver commitado e igual ao HEAD.
 
-Commit do gabarito: **[preencher com o hash]**.
+Commit do gabarito: `4b61894` (06/12/2026). As execuções começaram depois dele.
+
+Distribuição dos rótulos: infraestrutura 17, esporte_cultura_lazer 8, saude 6, gestao_e_custeio 3,
+agua_e_saneamento 2, e 1 cada de assistencia_social, outra, educacao e agricultura.
 
 ## 6. Medições
 
-**[preencher depois das execuções]** `python3 medir.py execucoes/exec1-pobre.jsonl execucoes/exec2-boa.jsonl --saida execucoes/medidas`
+`python3 medir.py execucoes/exec1-pobre.jsonl execucoes/exec2-boa.jsonl --saida execucoes/medidas`
+(matriz de confusão, confiança × acerto e lista de erros em `execucoes/medidas.md`).
 
 | Medida | Execução 1 (pobre) | Execução 2 (boa) |
 | :-- | --: | --: |
-| Formato válido | | |
-| Acurácia | | |
-| Tempo total | | |
-| Passos por item | | |
-| Não resolvidos | | |
+| Formato válido | 40/40 | 40/40 |
+| Acurácia | 15/40 = 37,5% | 26/40 = 65,0% |
+| Tempo total (CPU) | 660 s | 1 678 s |
+| Passos por item | 3,0 (máx. 3) | 4,08 (máx. 5) |
+| Não resolvidos | 0 | 0 |
 
-Matriz de confusão: `execucoes/medidas.md`.
+**O que a especificação mudou no comportamento** (coluna `chamadas` das saídas):
+
+- Pobre: nos 40 itens o modelo fez `consultar_funcao_oficial` → texto → `registrar`. **Nunca
+  consultou as categorias.** A justificativa copia a função oficial ("pertence à categoria
+  Agricultura… ação FOMENTO AO SETOR AGROPECUÁRIO"), e quando ela é "Encargos especiais" o modelo
+  responde `outra` — é daí que vêm os acertos baixos nos planos de transferência especial.
+- Boa: em 37 dos 40 itens a sequência foi exatamente `consultar_categorias` →
+  `consultar_funcao_oficial` → `buscar_semelhante` → `registrar`. A descrição "PRIMEIRO" de
+  `consultar_categorias` funcionou; as descrições "use SÓ quando…" das outras duas **não**: o modelo
+  chama todas as ferramentas em todo item, como ritual. O ganho de 37,5% para 65% vem de ler a
+  lista de categorias, não de usar as ferramentas na hora certa.
+
+**Confiança declarada** (execução 2): o modelo nunca usou `baixa`. Com `alta`: 5 itens, 5 acertos.
+Com `media`: 35 itens, 21 acertos e 14 erros.
+
+**Reprodutibilidade.** Repeti a execução 2 na GPU (`execucoes/gpu/`): mesma acurácia (65,0%),
+4,03 passos por item, 100,7 s no total, e **1 dos 40 itens com categoria diferente** da execução na
+CPU, mesmo com `temperature: 0` e `seed: 42`.
+
+**Corpus inteiro** (`dados.jsonl`, spec boa, GPU, log em `execucoes/gpu/dados-corpus.log`): 3 090
+linhas, todas `resolvido`, 7 188 s (≈ 2 h, 2,3 s por item), 4,0 passos por item. Confiança: `alta`
+592, `media` 2 496, `baixa` 2. Categorias: infraestrutura 2 113 (68%), saude 324, gestao_e_custeio
+174, esporte_cultura_lazer 157, agricultura 133, agua_e_saneamento 70, assistencia_social 67,
+educacao 34, outra 18. O peso de `infraestrutura` repete o erro sistemático da seção 7.
+`carregar.py` gravou as 3 090 linhas; 592 com `revisar = 0`.
 
 ## 7. Erros comentados
 
-**[preencher]** Três erros com o texto do item e por que o modelo errou; um erro que persistiu
-nas duas execuções.
+Os 14 erros da execução 2 **também estão errados na execução 1**: a especificação boa só
+consertou itens que a pobre errava, não criou erros novos. Três deles são erro do gabarito, não do
+modelo (ver abaixo); os 11 restantes são do modelo.
+
+1. **"Reforma de Ginásio Poliesportivo"** — gabarito `esporte_cultura_lazer`, modelo
+   `infraestrutura`. Justificativa do modelo: "obra física de uso geral, como uma quadra ou
+   ginásio, que é classificada como infraestrutura". É o contrário da regra R2, que ele tinha
+   acabado de ler. O verbo da obra ("reforma", "construção") pesa mais que o equipamento: 7 dos 8
+   itens de esporte, cultura e lazer do gabarito (campo, estádio, ginásio, teatro, praça de
+   eventos, portal turístico, palacete) viraram `infraestrutura`. É o erro sistemático do modelo e
+   **persistiu nas duas execuções** (na pobre, como `outra`).
+2. **"Organização e realização do Festival da Lagosta 2025, no município de Pitimbu…"** —
+   gabarito `esporte_cultura_lazer`, modelo `saude`. A justificativa fala em "atrações culturais e
+   equipamentos para o evento" e conclui `saude`: o texto do raciocínio e a categoria escolhida não
+   batem. Na pobre, `outra`. Um modelo de 1,7 B não sustenta a coerência entre o que escreve e o que
+   registra.
+3. **"Contrapartida Maquinário Agrícola e Creche"** — gabarito `agricultura`, modelo `outra`, com
+   confiança `media`. Justificativa: "Texto não diz para que é o dinheiro". O texto diz, e cita duas
+   áreas; a R6 manda ficar com a primeira (`agricultura`). Se o modelo achava que não dava para
+   decidir, a R9 pedia confiança `baixa`, e ele não a usou em nenhum dos 40 itens. Neste item também
+   respondeu uma vez em texto em vez de chamar `registrar`, e o laço precisou de um passo a mais.
+   Na pobre, `outra` também.
+
+**Rótulos do gabarito revistos pela Sarah depois de medir.** O `gabarito.jsonl` **não foi
+alterado**: mudar rótulo depois de ver a resposta do modelo invalidaria a medição.
+
+| Item | Gabarito | Rótulo revisto | Execução 1 | Execução 2 |
+| :-- | :-- | :-- | :-- | :-- |
+| "Aquisicao de Patrulha Mecanizada" | `outra` | `agricultura` (R5) | `agricultura` | `agricultura` |
+| "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE" (função oficial Saúde) | `gestao_e_custeio` | `saude` (R8) | `saude` | `saude` |
+| "Construção da Secretaria Municipal de Educação" | `educacao` | `infraestrutura` (prédio da prefeitura) | `outra` | `infraestrutura` |
+| Ar-condicionado "para as unidades socioassistenciais do SUAS" | `gestao_e_custeio` | `assistencia_social` (R2) | `outra` | `saude` |
+
+Com os rótulos revistos, a execução 1 iria a 17/40 (42,5%) e a execução 2 a 29/40 (72,5%). Os
+números oficiais continuam 37,5% e 65%. A diferença mostra que rotular 40 itens à mão também erra, e
+que a coluna `nota` do gabarito (ficou vazia) teria ajudado a pegar isso antes.
+
+O caso da Secretaria de Educação também expõe uma ambiguidade da referência: a R2 manda classificar
+pelo equipamento, e a descrição de `infraestrutura` cita "prédio da prefeitura". A Sarah decidiu que
+prédio administrativo é `infraestrutura`, mesmo sendo de uma secretaria de educação ou saúde. A
+próxima versão de `categorias_boa.json` precisa dizer isso na R2; a versão medida (`boa-1`) não foi
+mexida.
 
 ## 8. Uma decisão que muda (C4)
 
-**[preencher com o que a medição mostrar]** Candidata: no `CONTRATOS.md` §5, a linha da Sarah, e
-a regra de exibição "a tela só filtra por categoria com `revisar = 0`" — a depender de a confiança
-declarada separar acerto de erro (tabela "confiança × acerto" do `medidas.md`).
+**No `CONTRATOS.md` §5, a linha da Sarah passa a ter a regra de exibição: a tela só filtra e conta
+por categoria as linhas com `revisar = 0`, isto é, `status = resolvido` e `confianca = alta`.**
+Motivo medido: com confiança `alta` o modelo acertou 5 de 5; com `media`, errou 14 de 35 (40%; 11 de 35 com os rótulos revistos da seção 7). Sem
+a regra, a busca por "esporte e lazer" na tela de um município esconderia quase todos os ginásios e
+campos, porque o modelo os põe em infraestrutura. O preço também é medido: só 5 de 40 (12,5%)
+passam no filtro no gabarito (592 de 3 090, 19%, no corpus), então a tela mostra "categoria não verificada" na maioria das emendas, com o texto
+oficial do objeto (ADR-0009). Também mudaria o `PLAN` do módulo `consulta`: a busca por função
+continua sendo pela função oficial; a categoria do morador é um filtro adicional, nunca a única
+forma de achar uma emenda.
 
 ## 9. Máquina e modelo
 
@@ -95,7 +166,7 @@ declarada separar acerto de erro (tabela "confiança × acerto" do `medidas.md`)
 | :-- | :-- |
 | Processador | Intel Core i5-12450H (12ª geração), 12 threads |
 | RAM | 15 GiB |
-| GPU | Intel UHD (integrada) e NVIDIA RTX 4050 Mobile, **não usada**: o Ollama roda em Docker sem runtime NVIDIA, só CPU |
+| GPU | Intel UHD (integrada) e NVIDIA RTX 4050 Laptop (6 GB). **Execuções 1 e 2: só CPU** (Docker sem runtime NVIDIA). Repetição da execução 2 e `dados.jsonl`: GPU, depois de instalar o NVIDIA Container Toolkit 1.20.2 (`--gpus all`); na CPU, os 3 090 itens levariam cerca de 36 h |
 | Ollama | 0.12.6 (imagem `ollama/ollama:0.12.6`) |
 | Modelo | `qwen3:1.7b` (Q4_K_M, 1,4 GB), raciocínio desligado (`think: false`) |
 
@@ -104,7 +175,7 @@ declarada separar acerto de erro (tabela "confiança × acerto" do `medidas.md`)
 ```bash
 cd modulos/consulta/coleta-emendas && python3 coletor.py          # Etapa 1, a partir do bruto
 cd ../enriquecimento-categoria
-docker start ollama                                               # ou: docker run -d --name ollama --restart unless-stopped -p 127.0.0.1:11434:11434 ollama/ollama:0.12.6
+docker start ollama                                               # ou: docker run -d --name ollama --restart unless-stopped [--gpus all] -p 127.0.0.1:11434:11434 ollama/ollama:0.12.6
 docker exec ollama ollama pull qwen3:1.7b
 python3 agente.py --spec pobre --itens gabarito --saida execucoes/exec1-pobre.jsonl
 python3 agente.py --spec boa --itens gabarito --saida execucoes/exec2-boa.jsonl
