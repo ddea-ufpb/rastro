@@ -10,3 +10,13 @@ __pycache__/
 dist/
 build/
 coverage/
+
+# Fase 1
+.next/
+.ruff_cache/
+.pytest_cache/
+.coverage
+/data/
+
+# Segredos da implantação (gerados localmente, ver implantacao/README.md)
+implantacao/segredos/

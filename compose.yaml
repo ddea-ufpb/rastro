@@ -1,0 +1,94 @@
+# Rastro — ambiente completo: banco, migração, API e web.
+# Antes de subir, gere os segredos (implantacao/README.md). Nada aqui tem senha.
+
+name: rastro
+
+# Contêineres da aplicação: sem root, sistema de arquivos só leitura, sem capabilities.
+x-endurecido: &endurecido
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp"]
+
+x-api: &api
+  <<: *endurecido
+  image: ${RASTRO_IMAGEM_API:-rastro-api:local}
+  build:
+    context: .
+    dockerfile: app/Dockerfile
+
+services:
+  db:
+    # postgres:16.16-alpine
+    image: postgres@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
+    environment:
+      POSTGRES_DB: rastro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/senha_postgres
+    secrets: [senha_postgres, senha_migrador, senha_api, senha_carga]
+    volumes:
+      - dados_db:/var/lib/postgresql/data
+      - ./implantacao/postgres:/docker-entrypoint-initdb.d:ro
+    security_opt: ["no-new-privileges:true"]
+    # Por TCP: durante o initdb o Postgres só escuta no socket, então "pronto" aqui
+    # significa que os papéis já foram criados.
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "rastro"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrar:
+    <<: *api
+    command:
+      - sh
+      - -c
+      - >-
+        export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_migrador:$$(cat /run/secrets/senha_migrador)@db:5432/rastro"
+        && exec python -m rastro_ingestao.bd upgrade
+    secrets: [senha_migrador]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *api
+    command:
+      - sh
+      - -c
+      - >-
+        export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_api:$$(cat /run/secrets/senha_api)@db:5432/rastro"
+        && exec uvicorn rastro_app.main:app --host 0.0.0.0 --port 8000
+    secrets: [senha_api]
+    ports: ["127.0.0.1:${RASTRO_PORTA_API:-8000}:8000"]
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  web:
+    <<: *endurecido
+    image: ${RASTRO_IMAGEM_WEB:-rastro-web:local}
+    build:
+      context: web
+    tmpfs: ["/tmp", "/app/.next/cache:uid=1000,gid=1000"]
+    ports: ["127.0.0.1:${RASTRO_PORTA_WEB:-3000}:3000"]
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+secrets:
+  senha_postgres:
+    file: ./implantacao/segredos/senha_postgres
+  senha_migrador:
+    file: ./implantacao/segredos/senha_migrador
+  senha_api:
+    file: ./implantacao/segredos/senha_api
+  senha_carga:
+    file: ./implantacao/segredos/senha_carga
+
+volumes:
+  dados_db:
