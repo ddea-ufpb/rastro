@@ -149,5 +149,32 @@ class TestIsolamento(unittest.TestCase):
         self.assertNotIn('urllib', t)
 
 
+class TestMedicaoConfere(unittest.TestCase):
+    """O MEDICAO.md não conta número que os medidas.json versionados não sustentam."""
+
+    def test_numeros_e_erros_do_medicao(self):
+        texto = (AQUI / 'MEDICAO.md').read_text(encoding='utf-8')
+        m = {s: json.loads((AQUI / f'execucoes/gabarito-{s}/medidas.json').read_text(encoding='utf-8'))
+             for s in ('pobre', 'boa')}
+        for s, x in m.items():
+            for chave in ('acuracia_natureza', 'acuracia_mesma_entidade'):
+                a = x[chave]
+                self.assertIn(f'{a["acertos"]}/{a["total"]} = {medir.pct(a["acertos"], a["total"])}', texto, (s, chave))
+            nr = x['nao_resolvidos']
+            self.assertIn(f'{nr["total"]}/{x["n"]}, todos por `teto_de_passos`', texto, s)
+            self.assertEqual(set(nr['por_motivo']), {'teto_de_passos'}, s)
+            self.assertIn(f'{x["formato_valido"]["itens"]}/{x["n"]}', texto, s)
+            self.assertIn(f'{x["tempo_total_s"]:.0f} s', texto, s)
+        n = m['boa']['n']
+        self.assertIn(f'sempre `osc`: {m["boa"]["baseline_sempre_osc"]["acertos"]}/{n} = '
+                      f'{medir.pct(m["boa"]["baseline_sempre_osc"]["acertos"], n)}', texto)
+        self.assertIn(f'sempre vazio: {m["boa"]["baseline_mesma_vazio"]["acertos"]}/{n} = '
+                      f'{medir.pct(m["boa"]["baseline_mesma_vazio"]["acertos"], n)}', texto)
+        escolhidos, persistente = medir.escolher_erros(m['boa'], m['pobre'])
+        for _, chave in escolhidos:
+            self.assertIn(f'(`{chave}`)', texto)
+        self.assertIn(f'## 7. Erro persistente (`{persistente}`)', texto)
+
+
 if __name__ == '__main__':
     unittest.main()

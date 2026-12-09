@@ -17,9 +17,9 @@ See: .paul/PROJECT.md (updated 2026-11-30)
 
 Milestone: v0.1 Trabalho 2
 Phase: 4 of 4 (Medição e entrega) — Applying
-Plan: 04-01 em APPLY (Task 1 pronta; Task 2 bloqueada por RAM) (04-02 = entrega, depois)
-Status: APPLY pausado
-Last activity: 2026-12-02 — medir.py + testes prontos; execução pobre abortada por falta de RAM (8/40)
+Plan: 04-01 APPLY concluído, aguardando UNIFY (04-02 = entrega, depois)
+Status: APPLY concluído
+Last activity: 2026-12-08 — execuções pobre/boa/fumaca-repeticao + MEDICAO.md
 
 Progress:
 - Milestone: [███████░░░] 75%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ◐        ○     [APPLY em andamento, pausado]
+  ✓        ✓        ○     [APPLY concluído, pronto para UNIFY]
 ```
 
 ## Accumulated Context
@@ -74,8 +74,8 @@ Feature branches merged: none (merge é do grupo)
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: APPLY 04-01, Task 2 executada 2026-12-08 (21:42–23:05): gabarito-pobre, gabarito-boa (40/40, concluida) e fumaca-repeticao (3/3) com Ollama 0.40.21, timeout 300, max_passos 6, sha256 = arquivos atuais; medidas.json em pobre/boa. Execuções SEM commit.
-Next action: commit das execuções (pobre, boa, fumaca-repeticao, abortada-1) + medir.py/test_medir.py, com consentimento do João; depois Task 3 MEDICAO.md
+Stopped at: APPLY 04-01 concluído 2026-12-08: execuções em 88a1111; MEDICAO.md (11 seções) + TestMedicaoConfere (47 testes OK); gates CPF e :latest limpos. Resultado: boa > pobre em tudo, ambas abaixo dos baselines (natureza 40,0% × 77,5%; mesma 47,5% × 85,0%).
+Next action: /paul:unify .paul/phases/04-medicao-entrega/04-01-PLAN.md; depois plan 04-02 (entrega + C4)
 Resume file: .paul/phases/04-medicao-entrega/04-01-PLAN.md
 Resume context:
 - Merge da main (8c9318e) já no remoto (PR #9); checks compose/python/web verdes
