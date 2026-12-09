@@ -1,0 +1,77 @@
+# .paul/ledger.toml — Session history for cost/time attribution
+# Append-only. BASE extracts for usage analytics cross-reference.
+
+[[entry]]
+action = "plan"
+phase = 1
+plan = "01-01"
+at = "2026-11-27T12:00:00-03:00"
+
+[[entry]]
+action = "apply"
+phase = 1
+plan = "01-01"
+at = "2026-11-27T13:00:00-03:00"
+
+[[entry]]
+action = "unify"
+phase = 1
+plan = "01-01"
+at = "2026-11-27T13:15:00-03:00"
+
+[[entry]]
+action = "transition"
+phase = 1
+at = "2026-11-27T13:15:00-03:00"
+
+[[entry]]
+action = "plan"
+phase = 2
+plan = "02-01"
+at = "2026-11-27T13:45:00-03:00"
+
+[[entry]]
+action = "apply"
+phase = 2
+plan = "02-01"
+at = "2026-11-30T11:17:00-03:00"
+
+[[entry]]
+action = "unify"
+phase = 2
+plan = "02-01"
+at = "2026-11-30T11:45:00-03:00"
+
+[[entry]]
+action = "transition"
+phase = 2
+at = "2026-11-30T11:45:00-03:00"
+
+[[entry]]
+action = "plan"
+phase = 3
+plan = "03-01"
+at = "2026-11-30T12:10:00-03:00"
+
+[[entry]]
+action = "apply"
+phase = 3
+plan = "03-01"
+at = "2026-12-02T10:25:00-03:00"
+
+[[entry]]
+action = "unify"
+phase = 3
+plan = "03-01"
+at = "2026-12-02T10:40:00-03:00"
+
+[[entry]]
+action = "transition"
+phase = 3
+at = "2026-12-02T10:40:00-03:00"
+
+[[entry]]
+action = "plan"
+phase = 4
+plan = "04-01"
+at = "2026-12-02T11:05:00-03:00"

@@ -1,0 +1,34 @@
+name = "rastro-ingestao"
+version = "0.1.0"
+status = "active"
+path = "modulos/ingestao"
+tags = []
+
+[paul]
+version = "1.4"
+source = "https://chrisai.cv/skool"
+
+[milestone]
+name = "v0.1 Trabalho 2"
+version = "0.1.0"
+status = "in_progress"
+phases = 4
+
+[phase]
+number = 4
+name = "Medição e entrega"
+status = "planning"
+plans_completed = 0
+
+[loop]
+position = "PLAN"
+plan = "04-01"
+plan_path = "phases/04-medicao-entrega/04-01-PLAN.md"
+
+[satellite]
+groom = true
+
+[stats]
+total_plans = 3
+total_phases = 4
+last_activity = "2026-12-02T11:05:00-03:00"
