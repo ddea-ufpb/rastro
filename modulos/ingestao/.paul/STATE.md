@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Milestone: v0.1 Trabalho 2
-Phase: 4 of 4 (Medição e entrega)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-12-02 — Phase 3 complete (03-01 unificado, `e2d1ba7`), transitioned to Phase 4
+Phase: 4 of 4 (Medição e entrega) — Applying
+Plan: 04-01 em APPLY (Task 1 pronta; Task 2 bloqueada por RAM) (04-02 = entrega, depois)
+Status: APPLY pausado
+Last activity: 2026-12-02 — medir.py + testes prontos; execução pobre abortada por falta de RAM (8/40)
 
 Progress:
 - Milestone: [███████░░░] 75%
@@ -30,7 +30,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ○        ○        ○     [Ready for first PLAN of Phase 4]
+  ✓        ◐        ○     [APPLY em andamento, pausado]
 ```
 
 ## Accumulated Context
@@ -52,30 +52,36 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 - 2026-12-02 (APPLY 03-01): fumaça com spec boa resolveu 3/3 no contrato, mas classificou 3 associações como prefeitura/outro (esperado osc). Não é medição; spec boa não ajustada (boundary). Tempo ~90–175 s/item em CPU (sem GPU, 7,8 GB RAM).
 
+- 2026-12-02: Trabalho 2 numa branch só (pedido do João): `trabalho2/joao-rafael` avançada por fast-forward até `a564452`; PR #9 cobre E1+E2; PR #10 ficou "merged" automaticamente (base absorveu os commits); branch `trabalho2/etapa2-joao-rafael` apagada.
+- 2026-12-02: tutorial do T2 lido do docx (OneDrive). Cinco medidas do §5.4 = formato válido, acurácia, tempo total, passos por item, itens não resolvidos. Fase 4 dividida em 04-01 (medição) e 04-02 (entrega + C4).
+- 2026-12-02: Enterprise audit em 04-01-PLAN.md. Aplicados 3 must-have (não resolvido conta erro em mesma entidade, sha256 do gabarito conferido no medir, abortada nunca sobrescrita), 6 strongly-recommended (timeout 300, escolha de erros por regra, fumaça repetida, acurácia por confiança, metas comparáveis, pct único). Adiados 4. Verdict: conditionally acceptable.
+
 ### Deferred Issues
 - `assert` de um nome por CNPJ some com `python -O` (audit 01-01; rever na ingestão definitiva).
 - `municipio_ibge` não produzido (ADR-0010; ingestão definitiva).
 
 ### Blockers/Concerns
+- APPLY 04-01: RAM insuficiente (0,6 GB livres de 7,8). Docker Desktop religa o WSL após `wsl --shutdown`; fechar Docker Desktop antes de rodar.
 - Phase 2: gabarito não é rótulo humano puro (desvio declarado); justificar no relatório e no P4.
 - `CONTRATOS.md` é rascunho (PR #5): `*_centavos` ainda [decidir]; pedido feito no PR #9.
 
 ### Git State
 Last commit: `feat(03-enriquecedor)` (ver `git log` da branch); código em `e2d1ba7`
-Branch: trabalho2/etapa2-joao-rafael (PR #10, draft, base trabalho2/joao-rafael); E1 em trabalho2/joao-rafael (PR #9)
+Branch: trabalho2/joao-rafael (PR #9, E1+E2, base main); PR #10 fechado como merged, branch etapa2 apagada
 Feature branches merged: none (merge é do grupo)
+2026-12-08: `main` (2462dc7, Fase 1 do produto) mesclada na branch em 8c9318e, sem conflito, para o PR #9 ganhar o check `compose` (pergunta G-05). Etapa 2 intocada; 46 testes OK; ruff check/format OK. Push feito em 2026-12-08 (a564452..8c9318e); checks compose/python/web verdes no PR #9.
 
 ## Session Continuity
 
-Last session: 2026-12-02
-Stopped at: Phase 3 complete, ready to plan Phase 4
-Next action: /paul:plan (Phase 4: medições pobre × boa nos 40 do gabarito + entrega)
-Resume file: .paul/phases/03-enriquecedor/03-01-SUMMARY.md
+Last session: 2026-12-08
+Stopped at: APPLY 04-01, Task 2 executada 2026-12-08 (21:42–23:05): gabarito-pobre, gabarito-boa (40/40, concluida) e fumaca-repeticao (3/3) com Ollama 0.40.21, timeout 300, max_passos 6, sha256 = arquivos atuais; medidas.json em pobre/boa. Execuções SEM commit.
+Next action: commit das execuções (pobre, boa, fumaca-repeticao, abortada-1) + medir.py/test_medir.py, com consentimento do João; depois Task 3 MEDICAO.md
+Resume file: .paul/phases/04-medicao-entrega/04-01-PLAN.md
 Resume context:
-- Prazo final do T2 era 01/12/2026 (já passou em 02/12)
-- Ollama do WSL parado e desabilitado; Ollama do Windows 0.40.18 com qwen3:1.7b em :11434 (subir o app se reiniciar)
-- Medição de 40 itens deve levar ~1–2 h por spec em CPU
-- Gabarito congelado d38f3a5d…60a2; declaração de pré-rótulo não muda
+- Merge da main (8c9318e) já no remoto (PR #9); checks compose/python/web verdes
+- medir.py + test_medir.py prontos (46 testes OK), sem commit
+- Rodar fora do Claude Code ou com CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1; nunca --sobrescrever
+- Ollama do Windows atualizado 0.40.18 → 0.40.21 em 2026-12-08 (antes das execuções): pobre e boa na mesma versão (AC ok); fumaca-repeticao × fumaca/ (0.40.18) e abortada-1 em versões diferentes → declarar no MEDICAO.md. qwen3:1.7b digest 8f68893c…; gabarito congelado d38f3a5d…60a2
 
 ---
 *STATE.md — Updated after every significant action*

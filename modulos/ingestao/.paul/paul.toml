@@ -17,11 +17,13 @@ phases = 4
 [phase]
 number = 4
 name = "Medição e entrega"
-status = "not_started"
+status = "planning"
 plans_completed = 0
 
 [loop]
-position = "IDLE"
+position = "PLAN"
+plan = "04-01"
+plan_path = "phases/04-medicao-entrega/04-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -29,4 +31,4 @@ groom = true
 [stats]
 total_plans = 3
 total_phases = 4
-last_activity = "2026-12-02T10:40:00-03:00"
+last_activity = "2026-12-02T11:05:00-03:00"
