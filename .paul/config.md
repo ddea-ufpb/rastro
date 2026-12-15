@@ -24,7 +24,7 @@ sonarqube:
 
 ```yaml
 enterprise_plan_audit:
-  enabled: true
+  enabled: false  # desde 2026-12-15, até o lançamento do MVP (v0.1); o 02-01 foi auditado
 ```
 
 ## Preferences

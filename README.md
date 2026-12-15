@@ -3,11 +3,23 @@
 Acompanhamento das emendas parlamentares federais destinadas a um município, com o estado de
 execução traduzido para linguagem que o morador entende.
 
-> **Status:** Fase 1 (Fundação) em andamento, com o plano 01-01 concluído: scaffold do monorepo e CI
-> que falha quando deve. Ainda não há funcionalidade de domínio. Andamento detalhado em
+> **Status:** Fase 1 (Fundação) concluída. Fase 2 (Ingestão PB) em andamento: a importação do arquivo
+> da CGU a partir de um ZIP local. Ainda não há API nem telas de consulta. Andamento detalhado em
 > [`.paul/STATE.md`](.paul/STATE.md) e [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
+
+## Acesso
+
+| Ambiente | Web | API |
+|---|---|---|
+| Local, com Docker Compose | <http://127.0.0.1:3000/> | <http://127.0.0.1:8000/health> |
+| Público | *ainda não existe* | *ainda não existe* |
+
+O deploy atual publica as imagens `ghcr.io/ddea-ufpb/rastro-api` e `rastro-web` (por enquanto
+privadas) depois que o CI passa na `main`, mas nenhum servidor as executa. A hospedagem ainda vai ser
+escolhida pelo grupo, a partir das [opções de hospedagem](.paul/hospedagem-para-alunos.md), e a URL
+pública entra nesta tabela quando existir. Para subir o ambiente local, veja [Como rodar](#como-rodar).
 
 ---
 
@@ -50,10 +62,10 @@ concorrente, desempenho medido e testes — os cinco, sozinho.
 
 | # | Módulo | Responsável | O que faz |
 |---|---|---|---|
-| 1 | `ingestao` | *a definir* | Baixa, valida e normaliza os lotes oficiais; guarda proveniência por registro; publica o lote de forma atômica |
-| 2 | `nucleo` | *a definir* | Calcula a diferença entre lotes e o estado de execução consolidado de cada emenda |
-| 3 | `consulta` | *a definir* | API e busca por município, parlamentar e função; agregações; contrato versionado |
-| 4 | `saida` | *a definir* | Assinaturas por filtro e limiar; disparo de alerta com entrega única por assinante |
+| 1 | `ingestao` | João Rafael | Baixa, valida e normaliza os lotes oficiais; guarda proveniência por registro; publica o lote de forma atômica |
+| 2 | `nucleo` | João Vitor Chaves | Calcula a diferença entre lotes e o estado de execução consolidado de cada emenda |
+| 3 | `consulta` | Sarah Araújo | API e busca por município, parlamentar e função; agregações; contrato versionado |
+| 4 | `saida` | compartilhado | Assinaturas por filtro e limiar; disparo de alerta com entrega única por assinante |
 
 **Contrato principal:** o lote publicado. A ingestão publica; núcleo, consulta e saída leem — e
 nenhum deles sabe como o CSV da origem é lido.
@@ -102,7 +114,9 @@ rastro/
 ├── web/                    # painel Next.js
 ├── especificacoes/         # Trabalho 1: telas e arquitetura de cada integrante
 ├── .paul/                  # PAUL do sistema: PROJECT, ROADMAP, STATE, planos por fase
-├── .github/workflows/ci.yml
+├── compose.yaml            # banco, migração, API e web
+├── implantacao/            # segredos, papéis do banco, teste de fumaça e guia de operação
+├── .github/workflows/      # ci.yml e publicar.yml (imagens no GHCR)
 └── CONTRATOS.md            # FI-02 (rascunho no PR #5)
 ```
 
@@ -110,6 +124,19 @@ Os módulos não importam uns aos outros: o import-linter quebra o CI se isso ac
 roda os testes num ambiente que só contém ele mesmo.
 
 ## Como rodar
+
+### Sistema completo
+
+```bash
+implantacao/gerar-segredos.sh          # só na primeira vez
+docker compose up -d --wait --build
+implantacao/smoke.sh                   # confere se está tudo de pé
+```
+
+Os endereços estão em [Acesso](#acesso). Portas, segredos, papéis do banco e publicação estão em
+[`implantacao/README.md`](implantacao/README.md).
+
+### Desenvolvimento
 
 ```bash
 # Python (uv ≥ 0.11, Python 3.12)
@@ -127,8 +154,24 @@ pnpm dev                                                            # http://loc
 pnpm lint && pnpm typecheck && pnpm build
 ```
 
-A partir do plano 01-02, os testes do banco precisam do Docker, que sobe o PostgreSQL 16 via
-testcontainers.
+Os testes do banco precisam do Docker, que sobe o PostgreSQL 16 via testcontainers.
+
+### Importar os dados da CGU
+
+Baixe o [arquivo único de emendas](https://portaldatransparencia.gov.br/download-de-dados/emendas-parlamentares/UNICO)
+e guarde fora do Git:
+
+```bash
+export RASTRO_DATABASE_URL=postgresql+psycopg://usuario@host/banco   # banco já migrado
+uv run python -m rastro_ingestao importar \
+  --arquivo EmendasParlamentares.zip --data-referencia AAAA-MM-DD    # dia do Last-Modified
+```
+
+O comando publica o lote inteiro ou recusa, com o motivo, e mantém o anterior no ar. O banco do
+Compose não abre porta para o host.
+
+No Compose, o serviço `carga` faz isso sozinho todo dia às 04:00. Veja como atualizar na hora e consultar
+as verificações em [`implantacao/README.md`](implantacao/README.md#carga-dos-dados).
 
 ## Artefatos de entrada do `/paul:init`
 
@@ -150,14 +193,15 @@ formato arc42 enxuto (C4, ADRs em MADR, requisitos em EARS, OpenAPI 3.1, cenári
 | João Rafael | [`joao-rafael/`](especificacoes/joao-rafael/) | 15 | 88 | 10 | mesclado |
 
 O PAUL da raiz (`.paul/`) junta as três especificações. Onde há consenso, ele já registra a decisão.
-Onde divergem (favorecido por CNPJ, canal de alerta, modelo de fases), a questão fica aberta até a
-fase em que precisa ser decidida.
+Onde divergem, vale a resposta do grupo às
+[perguntas das Fases 2 a 6](.paul/perguntas-para-alunos.md), dada nos comentários do PR #14.
 
 ## Como o trabalho é conduzido
 
 Cada módulo roda o ciclo **Plan → Audit → Apply → Unify**: o plano declara critérios de aceitação
 verificáveis, a auditoria revisa antes de qualquer código, a execução segue o plano aprovado e o
-fechamento compara planejado com entregue.
+fechamento compara planejado com entregue. Para agilizar o MVP, os planos depois do 02-01 dispensam a
+etapa de auditoria.
 
 A **Fase 1 (Fundação)** é a mesma para todos os projetos da turma: scaffold com CI que falha quando
 deve, banco com as restrições de dados no schema, e deploy que só publica com o CI verde. A
@@ -167,8 +211,9 @@ diferença entre os projetos começa na Fase 2.
 
 | Fase | Entrega | Situação |
 |---|---|---|
-| 1. Fundação | 01-01 scaffold + CI · 01-02 schema PostgreSQL com restrições · 01-03 Compose + deploy só com CI verde + proteção da `main` | 01-01 concluído (PR #7); 01-02 planejado |
-| 2. Ingestão PB | ZIP da CGU, validação, proveniência, publicação atômica | — |
+| 1. Fundação | 01-01 scaffold + CI · 01-02 schema PostgreSQL com restrições · 01-03 Compose + publicação só com CI verde + proteção da `main` | concluída (PRs #7, #11 e #12) |
+| 1.1 Hospedagem | Deploy automático do commit aprovado pelo CI, com HTTPS e URL pública | planejada, prioridade |
+| 2. Ingestão PB | 02-01 ZIP local → lote publicado · 02-02 favorecidos · 02-03 download e carga diária | 02-01 e 02-03 prontos, em revisão; 02-02 espera o grupo |
 | 3. Núcleo | Fase de execução derivada dos valores, tradução versionada, mudanças entre lotes | — |
 | 4. Consulta | API `/api/v1` e telas no Next | — |
 | 5. Saída | Assinaturas e alertas com entrega única | — |
