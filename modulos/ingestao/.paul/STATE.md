@@ -11,26 +11,25 @@ about: "rastro-ingestao"
 See: .paul/PROJECT.md (updated 2026-11-30)
 
 **Core value:** Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por CNPJ) e a linha de origem, e nada é descartado sem motivo.
-**Current focus:** Fase 4 — Medição e entrega
+**Current focus:** v0.1 Trabalho 2 completo; aguardando o grupo
 
 ## Current Position
 
-Milestone: v0.1 Trabalho 2
-Phase: 4 of 4 (Medição e entrega) — Complete
-Plan: 04-03 ✓ (04-01, 04-02, 04-03 unificados)
-Status: Milestone pronto para /paul:complete-milestone
-Last activity: 2026-12-15 — execução das 97 concluída, dados.jsonl (9969a0ac…), push a0d0340, PR #5/#9 comentados (62 testes OK)
+Milestone: Awaiting next milestone
+Phase: None active
+Plan: None
+Status: Milestone v0.1 Trabalho 2 complete — ready for next
+Last activity: 2026-12-15 — Milestone completed (tag local ingestao-v0.1.0)
 
 Progress:
-- Milestone: [██████████] 100%
-- Phase 4: [██████████] 100%
+- v0.1 Trabalho 2: [██████████] 100% ✓
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [Loop complete]
+  ○        ○        ○     [Milestone complete - ready for next]
 ```
 
 ## Accumulated Context
@@ -82,9 +81,9 @@ Feature branches merged: none (merge é do grupo)
 ## Session Continuity
 
 Last session: 2026-12-15
-Stopped at: UNIFY 04-02 e 04-03 feitos; push a0d0340; CI do PR #9 rodando.
-Next action: /paul:complete-milestone
-Resume file: .paul/phases/04-medicao-entrega/04-03-SUMMARY.md
+Stopped at: Milestone v0.1 Trabalho 2 complete
+Next action: /paul:discuss-milestone ou /paul:milestone (provável: ingestão definitiva, alinhada à Fase 2 da raiz)
+Resume file: .paul/MILESTONES.md
 Resume context:
 - Falta confirmação escrita de um colega do carregar.py (pedida no PR #9); quando vier, citar no RELATORIO §5.
 - Merge do PR #9 e decisão do §5/§6 (PR #5) são do grupo.

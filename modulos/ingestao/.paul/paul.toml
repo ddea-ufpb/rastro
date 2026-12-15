@@ -11,7 +11,7 @@ source = "https://chrisai.cv/skool"
 [milestone]
 name = "v0.1 Trabalho 2"
 version = "0.1.0"
-status = "in_progress"
+status = "complete"
 phases = 4
 
 [phase]
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 4
-last_activity = "2026-12-15T20:00:00-03:00"
+last_activity = "2026-12-15T20:30:00-03:00"

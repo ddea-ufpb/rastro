@@ -20,8 +20,8 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 |-----------|-------|
 | Type | Application (pipeline de dados + CLI) |
 | Version | 0.1.0 |
-| Status | Prototype — E1 enviada (PR #9); gabarito e enriquecedor da E2 no PR #10 (rascunho) |
-| Last Updated | 2026-12-02 |
+| Status | v0.1 Trabalho 2 completo — PR #9 aguarda merge do grupo |
+| Last Updated | 2026-12-15 |
 
 ## Requirements
 
@@ -37,17 +37,22 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 - ✓ Gabarito de 40 itens datado antes do modelo (pré-rótulo do Claude revisado pelo João, desvio declarado) — Phase 2 (PR #10)
 - ✓ Enriquecedor com laço próprio (teto, lista branca, aborto), 3 ferramentas, specs pobre/boa em arquivo, 32 testes sem rede, fumaça real 3/3 no contrato — Phase 3 (`e2d1ba7`)
 
+- [x] Duas medições (pobre e boa) nos 40 do gabarito, com baselines e resultado por categoria — v0.1 Trabalho 2 (04-01)
+- [x] Entrega sob a C4: `dados.jsonl` (2 353), `ESQUEMA.md`, `carregar.py` (SQLite), `RELATORIO.md` — v0.1 Trabalho 2 (04-02/04-03)
+
 ### Active (In Progress)
-- [ ] Duas medições (spec pobre e boa) nos 40 do gabarito, com baseline "sempre osc" e resultado por categoria (Phase 4).
+- [ ] Confirmação escrita de um colega de que o `carregar.py` funcionou; citar no RELATORIO §5.
 
 ### Planned (Next)
-- [ ] Entrega: `dados.jsonl`, `ESQUEMA.md`, `carregar.py`, relatório (prazo de 01/12 já passou).
+- [ ] Ingestão definitiva no PostgreSQL (schema `ingestao`), com `ClassificacaoFavorecido` e a regra C4 — Fase 2 do produto (`.paul/` da raiz).
+- [ ] Sugestões de mesma entidade revisáveis (`SugestaoMesmaEntidade`), pendente no §6 do `CONTRATOS.md`.
 
 ### Out of Scope
 - Fusão de CNPJs diferentes — nome parecido vira sugestão, nunca soma (ADR-0001 do T1).
 - Dado de pessoa física, inclusive empresário individual — descartado antes de persistir (ADR-0004 do T1).
 - API, interface e alertas — são dos módulos `consulta` e `saida`.
 - Framework de agentes — o tutorial do T2 proíbe; o laço é escrito à mão.
+- Modelo na v0.1 do produto — G-06: o T2 é só referência; a v0.1 usa só o parser. Descoberto durante v0.1 Trabalho 2.
 
 ## Target Users
 
@@ -86,20 +91,25 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Categorias de natureza: prefeitura, autarquia, hospital, osc, consorcio, empresa, orgao_estadual, outro | 1 518 fornecedores e órgãos estaduais não cabem nas 5 do enunciado | 2026-11-27 | Active |
 | Empresário individual descartado como pessoa | 17 de 190 com CPF no nome (ADR-0004 do T1) | 2026-11-22 | Active |
 | Plan → Audit → Apply → Unify | Fluxo do README do repo | 2026-11-24 | Active |
+| 137 ambíguas em duas execuções (40 + 97), mesmo código/spec/modelo; `montar.py` recusa metas diferentes | Prazo; economizou ~1 h 30 | 2026-12-15 | Done (04-02) |
+| Audit dispensado em 04-02/04-03 | Prazo (pedido do João) | 2026-12-15 | Done |
 | Gabarito pré-rotulado pelo Claude e revisado pelo João (QUALIFY) | Prazo; desvio declarado em ROTULAGEM.md, meta e PR | 2026-11-30 | Done (PR #10) |
 | `id` da saída do enriquecedor = CNPJ; junção com o gabarito pela `chave` | AC-5 do 03-01 | 2026-12-02 | Active |
 | Spec boa congelada depois da fumaça (sem ajuste por item) | Boundary do 03-01; a fumaça não é medição | 2026-12-02 | Active |
-| C4: o modelo só sugere (`revisar = true` em todo item do modelo; `mesma_entidade_que` nunca soma) | Modelo abaixo do baseline e confiança sem valor de filtro (MEDICAO.md §2, §4 e §10) | 2026-12-09 | Active (dados.jsonl, 04-02) |
+| C4: o modelo só sugere (`revisar = true` em todo item do modelo; `mesma_entidade_que` nunca soma) | Modelo abaixo do baseline e confiança sem valor de filtro (MEDICAO.md §2, §4 e §10) | 2026-12-09 | Done (dados.jsonl, 04-02) |
 
 ## Success Metrics
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Itens no corpus | ≥ 150 | 2 353 | On track |
+| Itens no corpus | ≥ 150 | 2 353 | Achieved |
 | Reexecução do coletor gera arquivo idêntico | sim | sim (sha256) | Achieved |
 | Campos com nomes do CONTRATOS.md / T1 | 100% | 100% | Achieved |
 | Gabarito em commit antes da 1ª execução | sim | sim (`f3bd471`/`73d33dc` antes de `e2d1ba7`) | Achieved |
 | Medições com as 5 medidas | 2 | 2 (pobre e boa) | Achieved |
+| `dados.jsonl` regerado idêntico | sim | sim (sha256 `9969a0ac…`) | Achieved |
+| Itens do modelo com `revisar = true` | 100% | 137/137 | Achieved |
+| Confirmação de colega do `carregar.py` | sim | pedida no PR #9 | Pending |
 
 ## Tech Stack / Tools
 
@@ -120,4 +130,4 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 
 ---
 *Created: 2026-11-24*
-*Last updated: 2026-12-02 after Phase 3*
+*Last updated: 2026-12-15 after v0.1 Trabalho 2*

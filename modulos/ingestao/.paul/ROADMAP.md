@@ -12,9 +12,27 @@ Módulo `ingestao` do Rastro, começando pelo Trabalho 2 do João Rafael: corpus
 
 ## Current Milestone
 **v0.1 Trabalho 2** (v0.1.0)
-Status: Complete (falta só confirmação de colega e merge do grupo)
-Phases: 4 of 4 complete (100%)
-Prazo final: 2026-12-01
+Status: ✅ Complete
+Completed: 2026-12-15
+
+## Next Milestone
+Run /paul:discuss-milestone or /paul:milestone to define. Candidata: ingestão definitiva no PostgreSQL (Fase 2 do produto, `.paul/` da raiz).
+
+## Completed Milestones
+
+<details>
+<summary>v0.1 Trabalho 2 - 2026-12-15 (4 phases)</summary>
+
+| Phase | Name | Plans | Completed |
+|-------|------|-------|-----------|
+| 1 | Etapa 1 no contrato e enviada | 1/1 | 2026-11-27 |
+| 2 | Gabarito de 40 itens | 1/1 | 2026-11-30 |
+| 3 | Enriquecedor (parser + agente) | 1/1 | 2026-12-02 |
+| 4 | Medição e entrega | 3/3 | 2026-12-15 |
+
+Arquivo: `milestones/v0.1.0-ROADMAP.md`
+
+</details>
 
 ## Phases
 
@@ -23,7 +41,7 @@ Prazo final: 2026-12-01
 | 1 | Etapa 1 no contrato e enviada | 1/1 | ✅ Complete (PR #9) | 2026-11-27 |
 | 2 | Gabarito de 40 itens | 1/1 | ✅ Complete (PR #10, draft) | 2026-11-30 |
 | 3 | Enriquecedor (parser + agente) | 1/1 | ✅ Complete (`e2d1ba7`) | 2026-12-02 |
-| 4 | Medição e entrega | 3/3 | Complete | 2026-12-15 |
+| 4 | Medição e entrega | 3/3 | ✅ Complete | 2026-12-15 |
 
 ## Phase Details
 
@@ -43,4 +61,4 @@ Duas execuções (spec pobre e boa) com as cinco medidas, matriz de confusão, t
 - 04-03: `RELATORIO.md`, seções 5 e 6 do `CONTRATOS.md` (PR #5) e fechamento do PR #9. ✓ 2026-12-15
 
 ---
-*Roadmap created: 2026-11-24 · phases defined: 2026-11-27*
+*Roadmap created: 2026-11-24 · phases defined: 2026-11-27 · last updated: 2026-12-15 (milestone v0.1 complete)*
