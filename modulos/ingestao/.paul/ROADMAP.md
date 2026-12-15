@@ -23,7 +23,7 @@ Prazo final: 2026-12-01
 | 1 | Etapa 1 no contrato e enviada | 1/1 | ✅ Complete (PR #9) | 2026-11-27 |
 | 2 | Gabarito de 40 itens | 1/1 | ✅ Complete (PR #10, draft) | 2026-11-30 |
 | 3 | Enriquecedor (parser + agente) | 1/1 | ✅ Complete (`e2d1ba7`) | 2026-12-02 |
-| 4 | Medição e entrega | 1/3 (04-01 ✓, 04-02 planejado, 04-03 depois) | In progress (medição em `5e59f95`) | - |
+| 4 | Medição e entrega | 1/3 (04-01 ✓, 04-02 em APPLY, 04-03 planejado) | In progress | - |
 
 ## Phase Details
 

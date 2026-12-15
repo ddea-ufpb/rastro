@@ -17,9 +17,10 @@ See: .paul/PROJECT.md (updated 2026-11-30)
 
 Milestone: v0.1 Trabalho 2
 Phase: 4 of 4 (Medição e entrega) — Planning (04-01 ✓; 04-02 planejado; 04-03 depois)
-Plan: 04-02 created, awaiting approval
-Status: PLAN created, ready for AUDIT/APPLY
-Last activity: 2026-12-09 — Created .paul/phases/04-medicao-entrega/04-02-PLAN.md
+Plan: 04-02 em APPLY (código pronto em 7e54167; execução das 97 rodando)
+04-03 planejado (2026-12-15): RELATORIO.md, CONTRATOS §5/§6 no PR #5, PR #9 pronto — audit dispensado; APPLY do 04-03 pode escrever o relatório antes de a execução fechar
+Status: APPLY em andamento — falta fechar a execução, regerar dados.jsonl e commitar
+Last activity: 2026-12-15 — montar.py, carregar.py, ESQUEMA.md, C4 no PROJECT.md (59 testes OK)
 
 Progress:
 - Milestone: [████████░░] 88%
@@ -30,7 +31,7 @@ Progress:
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [Plan created, awaiting approval]
+  ✓        ◐        ○     [APPLY em andamento]
 ```
 
 ## Accumulated Context
@@ -58,6 +59,7 @@ PLAN ──▶ APPLY ──▶ UNIFY
 
 - 2026-12-09 (UNIFY 04-01): Ollama 0.40.21 nas duas execuções (atualizado antes); RAM mínima 1,5 GB (decisão do João). Confiança `alta` da boa acerta 48,1% → C4 não pode confiar só na confiança do modelo.
 
+- 2026-12-15 (APPLY 04-02): audit dispensado por prazo (pedido do João). Desvio: em vez de rodar as 137, rodar_resto.py roda só as 97 fora do gabarito e reaproveita execucoes/gabarito-boa para as 40 (mesmo código/spec/Ollama 0.40.21); sem evidência de repetição dos 40. ClassificacaoFavorecido sem colunas modelo/spec (estão no dados.meta.json).
 - 2026-12-09: Fase 4 dividida em 04-02 (execução nas 137 + dados.jsonl + ESQUEMA + carregar) e 04-03 (relatório + CONTRATOS + PR). C4 escolhida pelo João: "o modelo só sugere" (revisar = true em todo item do modelo; mesma_entidade_que nunca soma). Execução única das 137 com a spec boa.
 
 ### Deferred Issues
@@ -78,15 +80,13 @@ Feature branches merged: none (merge é do grupo)
 
 ## Session Continuity
 
-Last session: 2026-12-08
-Stopped at: Plan 04-02 created (2026-12-09). Arquivos do UNIFY 04-01 + 04-02-PLAN sem commit: commit único depois do audit (pedido do João).
-Next action: /paul:audit .paul/phases/04-medicao-entrega/04-02-PLAN.md (audit habilitado), depois commit do plano + UNIFY 04-01, depois /paul:apply
+Last session: 2026-12-15
+Stopped at: APPLY 04-02 — execução das 97 (execucoes/ambiguas-resto-boa) rodando numa janela própria desde 14:24 (~62 s/item; fim ~16:05). Log: scratchpad rodar-04-02.log.
+Next action: quando terminar — conferir meta.status "concluida" e 97 linhas; commitar a pasta da execução; python montar.py (duas vezes, mesmo sha256); python -m unittest discover -s tests; commitar dados.jsonl + dados.meta.json; /paul:unify 04-02; depois /paul:apply .paul/phases/04-medicao-entrega/04-03-PLAN.md (já planejado).
 Resume file: .paul/phases/04-medicao-entrega/04-02-PLAN.md
 Resume context:
-- Merge da main (8c9318e) já no remoto (PR #9); checks compose/python/web verdes
-- medir.py + test_medir.py prontos (46 testes OK), sem commit
-- Rodar fora do Claude Code ou com CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1; nunca --sobrescrever
-- Ollama do Windows atualizado 0.40.18 → 0.40.21 em 2026-12-08 (antes das execuções): pobre e boa na mesma versão (AC ok); fumaca-repeticao × fumaca/ (0.40.18) e abortada-1 em versões diferentes → declarar no MEDICAO.md. qwen3:1.7b digest 8f68893c…; gabarito congelado d38f3a5d…60a2
+- Se a execução abortar: renomear para ambiguas-resto-boa-abortada-1 e rodar de novo (nunca --sobrescrever). Fallback: python montar.py --execucao execucoes/gabarito-boa (97 entram como "ausente").
+- Sarah e João Vitor responderam o PR #14 (já mergeado); João concorda com tudo — ainda não comentou lá.
 
 ---
 *STATE.md — Updated after every significant action*

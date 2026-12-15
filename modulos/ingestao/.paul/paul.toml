@@ -21,7 +21,7 @@ status = "in_progress"
 plans_completed = 1
 
 [loop]
-position = "PLAN"
+position = "APPLY"
 plan = "04-02"
 plan_path = "phases/04-medicao-entrega/04-02-PLAN.md"
 
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 4
-last_activity = "2026-12-09T09:00:00-03:00"
+last_activity = "2026-12-15T15:00:00-03:00"
