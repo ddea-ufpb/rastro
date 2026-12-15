@@ -145,10 +145,9 @@ Contagens do `dados.meta.json`:
 | Linhas no `dados.jsonl` | 2 353 |
 | Natureza pelo parser | 2 216 |
 | Natureza pelo modelo | 137 |
-| Resolvidos | 2 253 |
+| Resolvidos | 2 344 |
 | Com `revisar = true` | 137 |
-| Não resolvidos: `ausente` | 97 |
-| Não resolvidos: `teto_de_passos` | 3 |
+| Não resolvidos: `teto_de_passos` | 9 |
 
 Carga (`python carregar.py dados.jsonl --banco rastro.db`, duas vezes, mesmas contagens):
 
