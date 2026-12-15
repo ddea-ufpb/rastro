@@ -80,13 +80,15 @@ Feature branches merged: none (merge é do grupo)
 
 ## Session Continuity
 
-Last session: 2026-12-15
-Stopped at: Milestone v0.1 Trabalho 2 complete
-Next action: /paul:discuss-milestone ou /paul:milestone (provável: ingestão definitiva, alinhada à Fase 2 da raiz)
-Resume file: .paul/MILESTONES.md
+Last session: 2026-12-15 20:45
+Stopped at: Milestone v0.1 completo; PR #22 (dobidu) revisado com respostas I-04 e C-03
+Next action: quando um colega confirmar o carregar.py no PR #9, citar no RELATORIO §5; depois /paul:milestone (02-02 favorecidos)
+Resume file: .paul/handoffs/HANDOFF-2026-12-15.md
 Resume context:
-- Falta confirmação escrita de um colega do carregar.py (pedida no PR #9); quando vier, citar no RELATORIO §5.
-- Merge do PR #9 e decisão do §5/§6 (PR #5) são do grupo.
+- Esperando o grupo: confirmação do carregar.py (PR #9), merge do #9, §5/§6 (PR #5), I-04/C-03 (PR #22).
+- Depois do merge do #22: receber a main na trabalho2/joao-rafael.
+- 02-02: estorno negativo fica (R-NEG); PF/EI fora do limite de 5%; modelo fora da v0.1 (G-06).
+Git strategy: trabalho2/joao-rafael (PR #9)
 
 ---
 *STATE.md — Updated after every significant action*
