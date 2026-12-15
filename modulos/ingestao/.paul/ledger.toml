@@ -75,3 +75,15 @@ action = "plan"
 phase = 4
 plan = "04-01"
 at = "2026-12-02T11:05:00-03:00"
+
+[[entry]]
+action = "unify"
+phase = 4
+plan = "04-01"
+at = "2026-12-09T00:05:00-03:00"
+
+[[entry]]
+action = "plan"
+phase = 4
+plan = "04-02"
+at = "2026-12-09T09:00:00-03:00"

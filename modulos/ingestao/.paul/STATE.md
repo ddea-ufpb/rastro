@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-30)
 ## Current Position
 
 Milestone: v0.1 Trabalho 2
-Phase: 4 of 4 (Medição e entrega) — Applying
-Plan: 04-01 APPLY concluído, aguardando UNIFY (04-02 = entrega, depois)
-Status: APPLY concluído
-Last activity: 2026-12-08 — execuções pobre/boa/fumaca-repeticao + MEDICAO.md
+Phase: 4 of 4 (Medição e entrega) — Planning (04-01 ✓; 04-02 planejado; 04-03 depois)
+Plan: 04-02 created, awaiting approval
+Status: PLAN created, ready for AUDIT/APPLY
+Last activity: 2026-12-09 — Created .paul/phases/04-medicao-entrega/04-02-PLAN.md
 
 Progress:
-- Milestone: [███████░░░] 75%
-- Phase 4: [░░░░░░░░░░] 0%
+- Milestone: [████████░░] 88%
+- Phase 4: [███░░░░░░░] 33%
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ○     [APPLY concluído, pronto para UNIFY]
+  ✓        ○        ○     [Plan created, awaiting approval]
 ```
 
 ## Accumulated Context
@@ -56,7 +56,12 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 2026-12-02: tutorial do T2 lido do docx (OneDrive). Cinco medidas do §5.4 = formato válido, acurácia, tempo total, passos por item, itens não resolvidos. Fase 4 dividida em 04-01 (medição) e 04-02 (entrega + C4).
 - 2026-12-02: Enterprise audit em 04-01-PLAN.md. Aplicados 3 must-have (não resolvido conta erro em mesma entidade, sha256 do gabarito conferido no medir, abortada nunca sobrescrita), 6 strongly-recommended (timeout 300, escolha de erros por regra, fumaça repetida, acurácia por confiança, metas comparáveis, pct único). Adiados 4. Verdict: conditionally acceptable.
 
+- 2026-12-09 (UNIFY 04-01): Ollama 0.40.21 nas duas execuções (atualizado antes); RAM mínima 1,5 GB (decisão do João). Confiança `alta` da boa acerta 48,1% → C4 não pode confiar só na confiança do modelo.
+
+- 2026-12-09: Fase 4 dividida em 04-02 (execução nas 137 + dados.jsonl + ESQUEMA + carregar) e 04-03 (relatório + CONTRATOS + PR). C4 escolhida pelo João: "o modelo só sugere" (revisar = true em todo item do modelo; mesma_entidade_que nunca soma). Execução única das 137 com a spec boa.
+
 ### Deferred Issues
+- Contagens dos traços citadas no MEDICAO.md (vínculo falso, 1º candidato, CNPJ próprio, sem tool call) fora do medir.py e do teste de conferência (04-01; levar ao medir se a 04-02 usar).
 - `assert` de um nome por CNPJ some com `python -O` (audit 01-01; rever na ingestão definitiva).
 - `municipio_ibge` não produzido (ADR-0010; ingestão definitiva).
 
@@ -74,9 +79,9 @@ Feature branches merged: none (merge é do grupo)
 ## Session Continuity
 
 Last session: 2026-12-08
-Stopped at: APPLY 04-01 concluído 2026-12-08: execuções em 88a1111; MEDICAO.md (11 seções) + TestMedicaoConfere (47 testes OK); gates CPF e :latest limpos. Resultado: boa > pobre em tudo, ambas abaixo dos baselines (natureza 40,0% × 77,5%; mesma 47,5% × 85,0%).
-Next action: /paul:unify .paul/phases/04-medicao-entrega/04-01-PLAN.md; depois plan 04-02 (entrega + C4)
-Resume file: .paul/phases/04-medicao-entrega/04-01-PLAN.md
+Stopped at: Plan 04-02 created (2026-12-09). Arquivos do UNIFY 04-01 + 04-02-PLAN sem commit: commit único depois do audit (pedido do João).
+Next action: /paul:audit .paul/phases/04-medicao-entrega/04-02-PLAN.md (audit habilitado), depois commit do plano + UNIFY 04-01, depois /paul:apply
+Resume file: .paul/phases/04-medicao-entrega/04-02-PLAN.md
 Resume context:
 - Merge da main (8c9318e) já no remoto (PR #9); checks compose/python/web verdes
 - medir.py + test_medir.py prontos (46 testes OK), sem commit

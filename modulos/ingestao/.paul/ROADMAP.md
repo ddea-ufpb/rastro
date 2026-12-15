@@ -23,7 +23,7 @@ Prazo final: 2026-12-01
 | 1 | Etapa 1 no contrato e enviada | 1/1 | ✅ Complete (PR #9) | 2026-11-27 |
 | 2 | Gabarito de 40 itens | 1/1 | ✅ Complete (PR #10, draft) | 2026-11-30 |
 | 3 | Enriquecedor (parser + agente) | 1/1 | ✅ Complete (`e2d1ba7`) | 2026-12-02 |
-| 4 | Medição e entrega | 04-01 (+04-02) | Planning | - |
+| 4 | Medição e entrega | 1/3 (04-01 ✓, 04-02 planejado, 04-03 depois) | In progress (medição em `5e59f95`) | - |
 
 ## Phase Details
 
@@ -38,6 +38,9 @@ Parser decide a natureza quando a `natureza` da fonte é inequívoca (~2 200 ent
 
 ### Phase 4: Medição e entrega
 Duas execuções (spec pobre e boa) com as cinco medidas, matriz de confusão, três erros comentados e um que persistiu. `dados.jsonl`, `ESQUEMA.md`, `carregar.py`, relatório, linha da seção 5 do `CONTRATOS.md` e a decisão C4.
+- 04-01: medição (✓ 2026-12-09).
+- 04-02: execução nas 137 ambíguas, `dados.jsonl`, `ESQUEMA.md` e `carregar.py`, sob a C4 "o modelo só sugere" (decidida em 2026-12-09).
+- 04-03: `RELATORIO.md`, seções 5 e 6 do `CONTRATOS.md` (PR #5) e fechamento do PR #9.
 
 ---
 *Roadmap created: 2026-11-24 · phases defined: 2026-11-27*
