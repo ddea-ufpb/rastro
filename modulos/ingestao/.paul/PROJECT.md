@@ -29,7 +29,7 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 
 - Coletar e normalizar os pagamentos a favorecidos PJ das emendas ligadas à PB, com proveniência por linha e descartes com motivo (T2 Etapa 1).
 - Usar os nomes do `CONTRATOS.md` do grupo e, onde ele não fixa nome, os da spec do T1 (`especificacoes/joao-rafael/`).
-- Decidir com modelo local se dois nomes de CNPJs diferentes são a mesma entidade e classificar a natureza (T2 Etapa 2).
+- Modelo local **sugere** a natureza e se dois CNPJs são a mesma entidade; tudo o que ele decide leva `revisar = true` e passa por revisão humana, e `mesma_entidade_que` nunca soma (C4, T2 Etapa 2). Motivo medido: natureza 40,0% contra 77,5% do baseline "sempre osc"; mesma entidade 47,5% contra 85,0% de "nunca"; confiança `alta` acerta 48,1%; 15 de 17 vínculos falsos são o 1º candidato (MEDICAO.md).
 - Entregar `dados.jsonl`, `ESQUEMA.md` e `carregar.py` que um colega consiga usar sem perguntar.
 
 ### Validated (Shipped)
@@ -89,6 +89,7 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Gabarito pré-rotulado pelo Claude e revisado pelo João (QUALIFY) | Prazo; desvio declarado em ROTULAGEM.md, meta e PR | 2026-11-30 | Done (PR #10) |
 | `id` da saída do enriquecedor = CNPJ; junção com o gabarito pela `chave` | AC-5 do 03-01 | 2026-12-02 | Active |
 | Spec boa congelada depois da fumaça (sem ajuste por item) | Boundary do 03-01; a fumaça não é medição | 2026-12-02 | Active |
+| C4: o modelo só sugere (`revisar = true` em todo item do modelo; `mesma_entidade_que` nunca soma) | Modelo abaixo do baseline e confiança sem valor de filtro (MEDICAO.md §2, §4 e §10) | 2026-12-09 | Active (dados.jsonl, 04-02) |
 
 ## Success Metrics
 
@@ -98,16 +99,16 @@ Todo pagamento de emenda ligada à PB chega ao banco com a entidade certa (por C
 | Reexecução do coletor gera arquivo idêntico | sim | sim (sha256) | Achieved |
 | Campos com nomes do CONTRATOS.md / T1 | 100% | 100% | Achieved |
 | Gabarito em commit antes da 1ª execução | sim | sim (`f3bd471`/`73d33dc` antes de `e2d1ba7`) | Achieved |
-| Medições com as 5 medidas | 2 | 0 | Not started |
+| Medições com as 5 medidas | 2 | 2 (pobre e boa) | Achieved |
 
 ## Tech Stack / Tools
 
 | Layer | Technology | Notes |
 |-------|------------|-------|
 | Linguagem | Python 3.12 | `csv`, `zipfile`, `hashlib`, `json` da stdlib |
-| Modelo local | Ollama 0.40.18 (Windows) `qwen3:1.7b` | tag fixa, `temperature: 0`; i5-1135G7, 7,8 GB, sem GPU dedicada |
+| Modelo local | Ollama 0.40.21 (Windows) `qwen3:1.7b` | tag fixa, `temperature: 0`; i5-1135G7, 7,8 GB, sem GPU dedicada |
 | Testes | `unittest` / pytest | regra com a linha real que a motivou |
-| Destino | PostgreSQL (spec do T1) / SQLite no `carregar.py` | a decidir no plano da Etapa 2 |
+| Destino | SQLite no `carregar.py` (T2) | PostgreSQL do produto (schema `ingestao`) fica para a Fase 2 do Rastro |
 
 ## Links
 
