@@ -1,0 +1,10 @@
+{
+ "nome": "pobre",
+ "referencia": "referencias/naturezas_pobre.md",
+ "sistema": "Classifique a entidade e registre o resultado.",
+ "descricoes": {
+  "consultar_naturezas": "Devolve a lista de categorias de natureza.",
+  "buscar_semelhante": "Devolve favorecidos com nome parecido no mesmo município.",
+  "registrar": "Registra a classificação da entidade."
+ }
+}

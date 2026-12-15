@@ -1,0 +1,47 @@
+{
+ "regra": "40 entidades entre as que o parser não classifica (regras_natureza.py), em ordem de chave; random.Random(20261127).sample de até 15 do estrato com_candidato (melhor candidato com similaridade >= 0.25) e o resto do estrato sem_candidato.",
+ "semente": 20261127,
+ "limiar": 0.25,
+ "k_candidatos": 5,
+ "estratos": {
+  "populacao": {
+   "com_candidato": 39,
+   "sem_candidato": 98
+  },
+  "amostra": {
+   "com_candidato": 15,
+   "sem_candidato": 25
+  }
+ },
+ "corpus": {
+  "arquivo": "../coleta-favorecidos/corpus.jsonl",
+  "sha256": "ff021e6374a4b51b9ff4aa9420f3dc52804b1d1e85a1f929973adba1523d5b34",
+  "coletado_em": "2026-11-22",
+  "entidades": 2353
+ },
+ "categorias": [
+  "prefeitura",
+  "autarquia",
+  "hospital",
+  "osc",
+  "consorcio",
+  "empresa",
+  "orgao_estadual",
+  "outro"
+ ],
+ "rotulado_por": "pré-rótulo por Claude (Opus 5.5) em 2026-11-29, revisado linha a linha por João Rafael; ver ROTULAGEM.md",
+ "contagem": {
+  "por_categoria": {
+   "prefeitura": 2,
+   "autarquia": 0,
+   "hospital": 2,
+   "osc": 31,
+   "consorcio": 0,
+   "empresa": 0,
+   "orgao_estadual": 4,
+   "outro": 1
+  },
+  "mesma_entidade_positivos": 6
+ },
+ "gabarito_sha256": "d38f3a5dad09ddf940b3188e947ef3e4a5cf6fc87dcabe11197d32917e2c60a2"
+}
