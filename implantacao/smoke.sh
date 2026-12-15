@@ -27,7 +27,7 @@ curl -fsS http://127.0.0.1:${RASTRO_PORTA_WEB:-3000}/ | grep -q "Rastro" || falh
 
 echo "3. Migração aplicada e pelo migrador"
 versao=$(sql_admin "SELECT version_num FROM ingestao.alembic_version")
-[ "$versao" = "0001" ] || falha "versão = '$versao'"
+[ "$versao" = "0003" ] || falha "versão = '$versao'"
 dono=$(sql_admin "SELECT tableowner FROM pg_tables WHERE schemaname = 'ingestao' AND tablename = 'lote'")
 [ "$dono" = "rastro_migrador" ] || falha "ingestao.lote pertence a '$dono'"
 codigo=$(docker compose ps -a migrar --format '{{.ExitCode}}')
@@ -49,9 +49,23 @@ echo "6. rastro_carga_app conecta"
 sql rastro_carga_app senha_carga "SELECT 1" >/dev/null || falha "rastro_carga_app sem login"
 
 echo "7. Contêineres da aplicação sem root"
-for s in api web; do
+for s in api web carga; do
   uid=$(docker compose exec -T "$s" id -u)
   [ "$uid" != "0" ] || falha "$s roda como root"
 done
+
+echo "8. Carga de pé, sem porta e com o papel certo"
+[ "$(docker compose ps carga --format '{{.Health}}')" = "healthy" ] || falha "carga não está saudável"
+portas=$(docker compose ps carga --format '{{.Ports}}')
+[[ "$portas" != *"->"* ]] || falha "carga publica porta: $portas"
+# A URL está no ambiente do processo principal, não no do exec.
+papel=$(docker compose exec -T carga python -c "
+import psycopg
+linhas = open('/proc/1/environ').read().split(chr(0))
+url = dict(v.split('=', 1) for v in linhas if '=' in v)['RASTRO_DATABASE_URL']
+with psycopg.connect(url.replace('+psycopg', '', 1), connect_timeout=10) as c:
+    print(c.execute('SELECT current_user').fetchone()[0])
+") || falha "carga não conecta no banco"
+[ "$papel" = "rastro_carga_app" ] || falha "carga conecta como '$papel'"
 
 echo "smoke ok"

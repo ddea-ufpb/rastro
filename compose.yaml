@@ -68,6 +68,36 @@ services:
         condition: service_completed_successfully
     restart: unless-stopped
 
+  # Atualiza os dados da CGU todo dia às 04:00 de Recife. Não abre porta.
+  carga:
+    <<: *api
+    command:
+      - sh
+      - -c
+      - >-
+        export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_carga_app:$$(cat /run/secrets/senha_carga)@db:5432/rastro"
+        && exec python -m rastro_ingestao agendar
+    environment:
+      # "sim" recupera ao subir a execução perdida. Desligado por padrão para o CI e o
+      # ambiente local não baixarem da CGU a cada subida.
+      RASTRO_CARGA_AO_SUBIR: ${RASTRO_CARGA_AO_SUBIR:-nao}
+      RASTRO_CARGA_SINAL: /tmp/carga-viva
+    secrets: [senha_carga]
+    # O ZIP (~50 MB; limite de 500 MB) passa por aqui e é apagado no fim.
+    tmpfs: ["/tmp:size=600m"]
+    # O da imagem testa a porta 8000. O sinal é renovado a cada minuto, menos durante uma
+    # execução, que no pior caso passa de 30 min.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, sys, time; sys.exit(time.time() - os.stat('/tmp/carga-viva').st_mtime > 3600)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    depends_on:
+      migrar:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
   web:
     <<: *endurecido
     image: ${RASTRO_IMAGEM_WEB:-rastro-web:local}

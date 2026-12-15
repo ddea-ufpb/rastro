@@ -115,7 +115,7 @@ None yet.
 | Estado derivado dos valores/etapa mais avançada, traduzido por tabela versionada | JV ADR-0006/0008, SA ADR-0003 | 2026-11-24 | Active |
 | Previsto e recebido na cidade em blocos separados, sem somar | JV ADR-0010, SA ADR-0008 | 2026-11-24 | Active |
 | Nenhum ranking de parlamentares | Brief; JV REQ-71, SA ADR-0004 | 2026-11-24 | Active |
-| Enterprise plan audit habilitado | README define o ciclo Plan → Audit → Apply → Unify | 2026-11-24 | Active |
+| Enterprise plan audit habilitado | README define o ciclo Plan → Audit → Apply → Unify | 2026-11-24 | Suspenso após o 02-01 até o MVP (2026-12-15) |
 | Regras do lote publicado no PostgreSQL (CHECK, índice parcial, triggers com `FOR SHARE`), testadas por SQLSTATE | Atribuição protegida por estrutura, não por código | 2026-12-03 | Active |
 | Um login por serviço (`rastro_migrador`, `rastro_api`, `rastro_carga_app`), nenhum superusuário; segredos só por arquivo | Superusuário contornaria as regras do schema | 2026-12-03 | Active |
 | Deploy = imagem GHCR `sha-<commit>` só após CI verde na main; host depois | Hospedagem a definir com o professor | 2026-12-03 | Active |
