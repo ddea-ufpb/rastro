@@ -21,6 +21,7 @@ Depois do CI verde na `main`, o workflow *Publicar* gera as imagens
 Neon e implanta essas imagens no Render. O *Carga* atualiza os dados da CGU todo dia às 04:00 de
 Recife. Os endereços públicos passam a responder depois que as contas forem criadas, como descreve o
 [guia de hospedagem](implantacao/hospedagem-render-neon.md). Até lá, só o ambiente local funciona.
+A divisão desse trabalho no grupo está em [`.paul/tarefas-implantacao.md`](.paul/tarefas-implantacao.md).
 No plano gratuito, o primeiro acesso depois de 15 minutos parado leva cerca de 1 minuto. Para subir
 o ambiente local, veja [Como rodar](#como-rodar).
 

@@ -37,6 +37,8 @@ O banco ocupa ~9 MB por lote importado.
 
 ## Passo a passo (uma vez, feito por quem administra)
 
+Quem faz cada passo, e em que ordem, está em [`.paul/tarefas-implantacao.md`](../.paul/tarefas-implantacao.md).
+
 ### 1. Neon
 
 1. Crie a conta em neon.tech e um projeto **rastro**, Postgres 16, região **AWS US East 1
