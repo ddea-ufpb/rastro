@@ -21,12 +21,12 @@ Phases: 1 of 6 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3/3 | ✅ Complete | 2026-12-03 |
-| 1.1 | Hospedagem (INSERTED, prioridade) | 0/1 | Planning | - |
-| 2 | Ingestão PB | 2/3 | In progress | - |
-| 3 | Núcleo | TBD | Not started | - |
-| 4 | Consulta | TBD | Not started | - |
-| 5 | Saída | TBD | Not started | - |
-| 6 | Expansão Brasil 2025 + desempenho | TBD | Not started | - |
+| 1.1 | Hospedagem (INSERTED, prioridade) | 1/2 (01.1-01 substituído) | ✅ Complete (falta criar as contas) | 2026-12-20 |
+| 2 | Ingestão PB | 3/3 | ✅ Complete | 2026-12-20 |
+| 3 | Núcleo | 3/3 | ✅ Complete (suprido) | 2026-12-20 |
+| 4 | Consulta | 3/3 | ✅ Complete (suprido) | 2026-12-20 |
+| 5 | Saída | 1/1 | ✅ Complete (suprido) | 2026-12-20 |
+| 6 | Expansão Brasil 2025 + desempenho | — | Fora do MVP (decisão de 20/12) | - |
 
 ## Phase Details
 

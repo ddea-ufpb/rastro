@@ -11,19 +11,18 @@ about: "rastro"
 See: .paul/PROJECT.md (updated 2026-11-24)
 
 **Core value:** Moradores conseguem saber o que foi destinado à cidade deles por emendas parlamentares federais e em que pé está, em linguagem simples e com a fonte de cada dado.
-**Current focus:** v0.1 — Phase 2 Ingestão PB
+**Current focus:** v0.1 — MVP completo no branch; falta PR, merge e criar as contas do Render e do Neon
 
 ## Current Position
 
 Milestone: v0.1 Initial Release
-Phase: 2 of 6 (Ingestão PB) — In progress
-Plan: 02-01 e 02-03 complete (2 de 3); falta o 02-02
-Status: Loop closed, 02-02 espera respostas do grupo
-Last activity: 2026-12-15 — 02-03 aplicado (258 testes, ciclo real com a CGU); opções de hospedagem escritas para o grupo
+Phase: 1.1 a 5 completas; fase 6 fora do MVP
+Plan: todos os planos da v0.1 aplicados (02-02, 03-01..03, 04-01..03, 05-01 e 01.1-02 supridos em 2026-12-20)
+Status: Loop closed; falta o checkpoint humano do 01.1-02 (contas Neon/Render e segredos)
+Last activity: 2026-12-20 — lacunas supridas
 
 Progress:
-- Milestone: [██░░░░░░░░] 17% (1 de 6 fases)
-- Phase 2: [███████░░░] 67%
+- Milestone: [█████████░] 5 de 5 fases do MVP (fase 6 fora)
 
 ## Loop Position
 
@@ -55,6 +54,9 @@ PLAN ──▶ APPLY ──▶ UNIFY
 - 2026-12-15: Audit dispensado nos planos seguintes até o lançamento do MVP (v0.1), por decisão do usuário, para agilizar. O README (linha 158) ainda descreve o ciclo com Audit.
 - 2026-12-15: Hospedagem é prioridade: fase 1.1, logo após o UNIFY do 02-01. Deploy automático por SSH após CI verde na main; host gratuito agora, possível LAViD depois; domínio como variável. Os alunos escolhem o host em `.paul/hospedagem-para-alunos.md` (H-01 a H-07); o 01.1-01 espera a resposta.
 - 2026-12-15: 02-03 vem antes do 02-02, que depende de C-03 e I-04.
+- 2026-12-20: Professor decidiu "suprir tudo já": tudo que faltava conta como não entregue pelos alunos. C-03 = só "destinadas". Fase 6 fora do MVP. Hospedagem = Render + Neon gratuitos (01.1-02), sem VM.
+- 2026-12-20: Contrato entre módulos só por SQL (views e funções); estado e mudanças calculados na leitura. CONTRATOS.md e REQUISITOS.md supridos.
+- 2026-12-20: Favorecidos: só CNPJ e unidade gestora; PF e EI sem nome, só contagem; SI- repetida descarta as linhas em vez de recusar o lote.
 
 ### Deferred Issues
 | Issue | Origin | Effort | Revisit |
@@ -69,11 +71,8 @@ PLAN ──▶ APPLY ──▶ UNIFY
 Last merge: 7e00e95 (PR #12) na main; fechamento em branch fase1/fechamento (PR, ruleset ativo)
 
 ### Blockers/Concerns
-- Antes do 01.1-01: grupo responder H-01, H-02 e H-05 em `.paul/hospedagem-para-alunos.md`. O deploy precisa definir `RASTRO_CARGA_AO_SUBIR=sim`.
-- Antes do 02-02: C-03 diverge (Sarah: só "destinadas" na v0.1; João Vitor: os dois blocos). "Recebido" exige favorecidos da PB de emendas de fora, que o I-08 (só UF de destino) exclui.
-- Antes do 02-02: o limite de 5% de descartes (I-04) recusaria o primeiro lote se contasse PF e empresário individual (~8% dos pagamentos). Proposta: só descarte de qualidade conta no limite.
 - G-07 (datas de entrega) sem resposta. G-04: grupo a favor de 1 aprovação obrigatória; ruleset ainda não mudou.
-- `CONTRATOS.md` (FI-02) só como rascunho no PR #5 (draft; prazo prometido 11/12 vencido) — pré-requisito dos inits por módulo.
+- Checkpoint humano do 01.1-02: criar Neon, Render, credencial do GHCR e segredos (implantacao/hospedagem-render-neon.md).
 - PRs #3, #4 e #5 precisam receber a main (merge, não rebase, no #3 e #4: o relatório cita hashes). #9 e #18 estão com CI verde.
 - Dependabot: #15 falha em `compose`, #21 falha em `web`.
 

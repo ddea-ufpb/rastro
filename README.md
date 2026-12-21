@@ -3,9 +3,9 @@
 Acompanhamento das emendas parlamentares federais destinadas a um município, com o estado de
 execução traduzido para linguagem que o morador entende.
 
-> **Status:** Fase 1 (Fundação) concluída. Fase 2 (Ingestão PB) em andamento: a importação do arquivo
-> da CGU a partir de um ZIP local. Ainda não há API nem telas de consulta. Andamento detalhado em
-> [`.paul/STATE.md`](.paul/STATE.md) e [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
+> **Status:** MVP v0.1 completo: carga diária da CGU, API `/api/v1` e telas públicas para os 223
+> municípios da Paraíba. Falta criar as contas de hospedagem para os endereços públicos responderem.
+> Andamento detalhado em [`.paul/STATE.md`](.paul/STATE.md) e [`.paul/ROADMAP.md`](.paul/ROADMAP.md).
 >
 > **Disciplina:** DINF00071 — Desenvolvimento Dirigido por Especificação com Agentes · CI/UFPB · 2026.2
 
@@ -13,15 +13,53 @@ execução traduzido para linguagem que o morador entende.
 
 | Ambiente | Web | API |
 |---|---|---|
-| Local, com Docker Compose | <http://127.0.0.1:3000/> | <http://127.0.0.1:8000/health> |
-| Público | *ainda não existe* | *ainda não existe* |
+| Local, com Docker Compose | <http://127.0.0.1:3000/> | <http://127.0.0.1:8000/api/v1/saude> · Swagger em <http://127.0.0.1:8000/docs> |
+| Público (Render + Neon) | <https://rastro-web.onrender.com/> | <https://rastro-api.onrender.com/api/v1/saude> |
 
-O deploy atual publica as imagens `ghcr.io/ddea-ufpb/rastro-api` e `rastro-web` (por enquanto
-privadas) depois que o CI passa na `main`, mas nenhum servidor as executa. A hospedagem ainda vai ser
-escolhida pelo grupo, a partir das [opções de hospedagem](.paul/hospedagem-para-alunos.md), e a URL
-pública entra nesta tabela quando existir. Para subir o ambiente local, veja [Como rodar](#como-rodar).
+Depois do CI verde na `main`, o workflow *Publicar* gera as imagens
+`ghcr.io/ddea-ufpb/rastro-api` e `rastro-web` (por enquanto privadas). Em seguida migra o banco no
+Neon e implanta essas imagens no Render. O *Carga* atualiza os dados da CGU todo dia às 04:00 de
+Recife. Os endereços públicos passam a responder depois que as contas forem criadas, como descreve o
+[guia de hospedagem](implantacao/hospedagem-render-neon.md). Até lá, só o ambiente local funciona.
+No plano gratuito, o primeiro acesso depois de 15 minutos parado leva cerca de 1 minuto. Para subir
+o ambiente local, veja [Como rodar](#como-rodar).
 
 ---
+
+## Telas
+
+As telas são renderizadas no servidor e funcionam sem JavaScript e em celular. As imagens abaixo mostram
+os dados reais da CGU de 18/12/2026. Há mais telas em [`docs/telas/`](docs/telas/).
+
+| | |
+|---|---|
+| **Início:** busca por cidade ou por código de emenda.<br>![Início](docs/telas/01-inicio.png) | **Município:** quanto foi reservado e pago, a fase do dinheiro, as áreas e quem mais recebeu.<br>![Município](docs/telas/02-municipio.png) |
+| **Emendas do município:** lista com filtros por área, ano e fase.<br>![Lista de emendas](docs/telas/03-emendas.png) | **Emenda:** a frase que responde para onde foi o dinheiro, os valores, os favorecidos e a origem de cada dado.<br>![Detalhe da emenda](docs/telas/04-emenda.png) |
+| **Origem dos dados:** versão publicada e verificações diárias.<br>![Origem dos dados](docs/telas/06-dados.png) | **Termos:** o que cada fase quer dizer, com a fonte oficial.<br>![Termos](docs/telas/07-termos.png) |
+| **Avisos:** assinatura anônima por município.<br>![Avisos](docs/telas/08-avisos.png) | **No celular** (390 px).<br>![Emenda no celular](docs/telas/09-emenda-celular.png) |
+
+## API
+
+A API pública só lê, não pede cadastro e responde em JSON. Os valores em reais vêm como texto
+decimal. A referência completa, com exemplos reais, está em [`docs/API.md`](docs/API.md). O contrato
+OpenAPI 3.1 está em [`contratos/openapi.json`](contratos/openapi.json), e o CI barra qualquer
+divergência entre ele e o código.
+
+```bash
+curl -s "http://127.0.0.1:8000/api/v1/municipios?q=joao"
+curl -s "http://127.0.0.1:8000/api/v1/municipios/2507507" | jq .manchete
+# "Desde 2014, 263 emendas tiveram João Pessoa como destino: R$ 192.706.767,94 reservados, R$ 140.175.058,86 já pagos."
+curl -s "http://127.0.0.1:8000/api/v1/emendas/202641410005" | jq .resposta
+# "R$ 448.500,00 desta emenda já foram pagos a INSTITUTO SAO JOSE, em nov/2026. Faltam R$ 51.500,00."
+```
+
+| Rotas | O que devolvem |
+|---|---|
+| `/municipios`, `/municipios/{ibge}`, `/municipios/{ibge}/emendas` | Busca, resumo e lista filtrada por município |
+| `/emendas/{id}`, `/emendas/{id}/citacao`, `/emendas?codigo=`, `/emendas-sem-municipio` | Detalhe com favorecidos e origem, citação e emendas sem município único |
+| `/termos`, `/mudancas` | Glossário versionado e o que mudou no último lote |
+| `/dados/versao-ativa`, `/dados/verificacoes` | Frescor e origem dos dados |
+| `/assinaturas`, `/assinaturas/avisos` | Avisos anônimos por município |
 
 ## O problema
 
@@ -80,8 +118,8 @@ que ele executou. Por isso:
 - A tradução de fase é tabela versionada e auditável, nunca regra escondida no código.
 - O sistema não classifica, não pontua e não ranqueia parlamentares.
 
-**Fontes previstas:** Portal da Transparência / CGU (dados abertos, CSV com dicionário) e Siga Brasil
-(Senado), com atribuição obrigatória da fonte.
+**Fonte:** Portal da Transparência / CGU (arquivo único de emendas, com pagamentos por favorecido) e,
+para os nomes dos municípios, o IBGE. Toda tela cita a fonte. O Siga Brasil (Senado) ficou fora da v0.1.
 
 ## Stack
 
@@ -94,8 +132,8 @@ dos pontos ainda abertos está em [`.paul/PROJECT.md`](.paul/PROJECT.md).
 | Banco | PostgreSQL 16, um schema por módulo; os módulos leem o lote publicado só por views, com papel só-leitura |
 | Migrações | Alembic com SQL explícito, por módulo |
 | Front-end | Next.js + TypeScript (strict) + shadcn/ui, pnpm, Node 24 |
-| Implantação | Docker Compose; publica só com o CI verde |
-| CI | GitHub Actions: ruff, import-linter, pytest isolado por módulo (cobertura ≥ 80%), lint/tipos/build do web |
+| Implantação | Docker Compose localmente; Render (API e web) + Neon (PostgreSQL) em produção, implantado só depois do CI verde na `main` |
+| CI | GitHub Actions: ruff, import-linter, pytest isolado por módulo (cobertura ≥ 80%), contrato OpenAPI + Schemathesis, lint/tipos/build do web, smoke e axe no Compose |
 
 Recorte do MVP: emendas federais da Paraíba, todos os anos. A expansão para Brasil 2025 fica na Fase 6.
 
@@ -111,13 +149,17 @@ rastro/
 │   ├── consulta/           # pacote rastro_consulta
 │   └── saida/              # pacote rastro_saida
 ├── app/                    # rastro_app: compõe as rotas dos módulos num único FastAPI
-├── web/                    # painel Next.js
+├── web/                    # telas em Next.js
+├── contratos/openapi.json  # contrato da API, gerado e conferido no CI
+├── docs/                   # API.md e prints das telas
+├── qualidade/              # teste de carga (Locust) e baseline
 ├── especificacoes/         # Trabalho 1: telas e arquitetura de cada integrante
 ├── .paul/                  # PAUL do sistema: PROJECT, ROADMAP, STATE, planos por fase
 ├── compose.yaml            # banco, migração, API e web
 ├── implantacao/            # segredos, papéis do banco, teste de fumaça e guia de operação
-├── .github/workflows/      # ci.yml e publicar.yml (imagens no GHCR)
-└── CONTRATOS.md            # FI-02 (rascunho no PR #5)
+├── .github/workflows/      # ci.yml, publicar.yml (imagens + deploy) e carga.yml (diária)
+├── CONTRATOS.md            # contratos entre módulos e os duplos de teste
+└── REQUISITOS.md           # os 82 requisitos e a situação de cada um na v0.1
 ```
 
 Os módulos não importam uns aos outros: o import-linter quebra o CI se isso acontecer, e cada módulo
@@ -144,7 +186,7 @@ uv sync --all-packages
 uv run ruff check . && uv run ruff format --check . && uv run lint-imports
 uv run --exact --package rastro-ingestao pytest modulos/ingestao/tests  # um módulo, isolado
 uv run pytest app
-uv run uvicorn rastro_app.main:app --reload                         # GET /health
+uv run uvicorn rastro_app.main:app --reload                         # /docs (precisa de RASTRO_DATABASE_URL)
 
 # Web (Node 24, pnpm)
 cd web
@@ -178,7 +220,7 @@ as verificações em [`implantacao/README.md`](implantacao/README.md#carga-dos-d
 O init de cada módulo só roda depois que isto estiver no repositório:
 
 - [ ] **FI-01 de cada integrante**, com as seções 7 e 8 escritas no nível do módulo
-- [ ] **CONTRATOS.md** do grupo: os quatro módulos, os contratos entre pares que se tocam e o duplo de cada contrato. Há um rascunho no PR #5 (draft).
+- [x] **CONTRATOS.md** do grupo: os quatro módulos, os contratos entre pares que se tocam e o duplo de cada contrato. O rascunho do PR #5 foi completado pelo professor.
 - [ ] **Teste de independência** respondido por cada integrante
 - [x] **Telas do sistema** (Trabalho 1)
 - [x] **Artefatos de arquitetura** (Trabalho 1)
@@ -212,12 +254,16 @@ diferença entre os projetos começa na Fase 2.
 | Fase | Entrega | Situação |
 |---|---|---|
 | 1. Fundação | 01-01 scaffold + CI · 01-02 schema PostgreSQL com restrições · 01-03 Compose + publicação só com CI verde + proteção da `main` | concluída (PRs #7, #11 e #12) |
-| 1.1 Hospedagem | Deploy automático do commit aprovado pelo CI, com HTTPS e URL pública | planejada, prioridade |
-| 2. Ingestão PB | 02-01 ZIP local → lote publicado · 02-02 favorecidos · 02-03 download e carga diária | 02-01 e 02-03 prontos, em revisão; 02-02 espera o grupo |
-| 3. Núcleo | Fase de execução derivada dos valores, tradução versionada, mudanças entre lotes | — |
-| 4. Consulta | API `/api/v1` e telas no Next | — |
-| 5. Saída | Assinaturas e alertas com entrega única | — |
-| 6. Brasil 2025 + desempenho | Recorte nacional e metas de desempenho medidas | — |
+| 1.1 Hospedagem | 01.1-02 Render + Neon: deploy do commit aprovado pelo CI e carga diária agendada | pronta; falta criar as contas |
+| 2. Ingestão PB | 02-01 ZIP local → lote publicado · 02-02 favorecidos · 02-03 download e carga diária | concluída |
+| 3. Núcleo | 03-01 estado de execução · 03-02 tradução versionada com fonte · 03-03 mudanças entre lotes | concluída |
+| 4. Consulta | 04-01 API `/api/v1` e OpenAPI · 04-02 telas · 04-03 qualidade (Schemathesis, axe, Locust) | concluída |
+| 5. Saída | 05-01 assinatura anônima e avisos com entrega única | concluída |
+| 6. Brasil 2025 + desempenho | Recorte nacional e metas de desempenho medidas | fora do MVP |
+
+Os planos das fases 2 (02-02) a 5 foram supridos pelo professor com agente em 20/12/2026. Cada
+PLAN e SUMMARY desses planos registra o responsável previsto.
+Os contratos entre módulos estão em [`CONTRATOS.md`](CONTRATOS.md).
 
 ## Licença
 
