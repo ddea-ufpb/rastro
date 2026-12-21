@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
@@ -52,11 +53,8 @@ def cenario(dados: Dados) -> Cenario:
     return Cenario(F=f, P=p, V=v, X=x, Z=z, Q=q)
 
 
-EMENDA = (
-    "INSERT INTO ingestao.emenda"
-    " (lote_id, codigo, ano, municipio_codigo_ibge, fonte_id, arquivo, linha, extraido_em)"
-)
-
+# "EMENDA:" e "MUNICIPAL:" viram um INSERT completo (fixture sql_emenda): o caso só escreve
+# as colunas da 0001 e as da 0002 vão com valores válidos, para a falha ser a do caso.
 VIOLACOES = [
     # --- AC-2: ciclo de vida do lote ---
     (
@@ -186,67 +184,67 @@ VIOLACOES = [
     # --- AC-4: proveniência e imutabilidade ---
     (
         "emenda sem fonte_id",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, NULL, 'a.csv', 1, now())",
+        "EMENDA:{X}, 'N1', 2025, NULL, NULL, 'a.csv', 1, now()",
         "23502",
     ),
     (
         "emenda sem arquivo",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, {F}, NULL, 1, now())",
+        "EMENDA:{X}, 'N1', 2025, NULL, {F}, NULL, 1, now()",
         "23502",
     ),
     (
         "emenda com arquivo vazio",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, {F}, '', 1, now())",
+        "EMENDA:{X}, 'N1', 2025, NULL, {F}, '', 1, now()",
         "23514",
     ),
     (
         "emenda sem linha",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, {F}, 'a.csv', NULL, now())",
+        "EMENDA:{X}, 'N1', 2025, NULL, {F}, 'a.csv', NULL, now()",
         "23502",
     ),
     (
         "emenda com linha 0",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, {F}, 'a.csv', 0, now())",
+        "EMENDA:{X}, 'N1', 2025, NULL, {F}, 'a.csv', 0, now()",
         "23514",
     ),
     (
         "emenda sem extraido_em",
-        EMENDA + " VALUES ({X}, 'N1', 2025, NULL, {F}, 'a.csv', 1, NULL)",
+        "EMENDA:{X}, 'N1', 2025, NULL, {F}, 'a.csv', 1, NULL",
         "23502",
     ),
     (
         "emenda com código longo",
-        EMENDA + " VALUES ({X}, '" + "9" * 33 + "', 2025, NULL, {F}, 'a.csv', 1, now())",
+        "EMENDA:{X}, '" + "9" * 33 + "', 2025, NULL, {F}, 'a.csv', 1, now()",
         "23514",
     ),
     (
         "emenda com ano fora da faixa",
-        EMENDA + " VALUES ({X}, 'N1', 2013, NULL, {F}, 'a.csv', 1, now())",
+        "EMENDA:{X}, 'N1', 2013, NULL, {F}, 'a.csv', 1, now()",
         "23514",
     ),
     (
         "emenda com código IBGE inválido",
-        EMENDA + " VALUES ({X}, 'N1', 2025, '25075A7', {F}, 'a.csv', 1, now())",
+        "MUNICIPAL:{X}, 'N1', 2025, '25075A7', {F}, 'a.csv', 1, now()",
         "23514",
     ),
     (
         "emenda repetida no lote",
-        EMENDA + " VALUES ({X}, 'X0001', 2025, NULL, {F}, 'a.csv', 2, now())",
+        "EMENDA:{X}, 'X0001', 2025, NULL, {F}, 'a.csv', 2, now()",
         "23505",
     ),
     (
         "INSERT em lote publicado",
-        EMENDA + " VALUES ({P}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now())",
+        "EMENDA:{P}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now()",
         "P0001",
     ),
     (
         "INSERT em lote validado",
-        EMENDA + " VALUES ({V}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now())",
+        "EMENDA:{V}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now()",
         "P0001",
     ),
     (
         "INSERT em lote falhou",
-        EMENDA + " VALUES ({Z}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now())",
+        "EMENDA:{Z}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now()",
         "P0001",
     ),
     (
@@ -271,10 +269,175 @@ VIOLACOES = [
     ("sql", "sqlstate"),
     [pytest.param(sql, estado, id=caso) for caso, sql, estado in VIOLACOES],
 )
-def test_banco_recusa(cenario: Cenario, conectar: Conectar, sql: str, sqlstate: str) -> None:
+def test_banco_recusa(
+    cenario: Cenario,
+    conectar: Conectar,
+    sql_emenda: Callable[..., str],
+    request: pytest.FixtureRequest,
+    sql: str,
+    sqlstate: str,
+) -> None:
+    if sql.startswith("EMENDA:"):
+        sql = sql_emenda(sql.removeprefix("EMENDA:"))
+    elif sql.startswith("MUNICIPAL:"):
+        sql = sql_emenda(sql.removeprefix("MUNICIPAL:"), "municipal")
     with pytest.raises(psycopg.Error) as erro:
         conectar().execute(cenario.sql(sql))
     assert erro.value.sqlstate == sqlstate, erro.value
+    regra = REGRA_VIOLADA.get(request.node.callspec.id)
+    if regra:
+        diag = erro.value.diag
+        assert regra in (diag.constraint_name, diag.column_name), erro.value
+
+
+# O SQLSTATE não distingue um CHECK ou NOT NULL de outro: aqui vai qual regra recusou.
+REGRA_VIOLADA = {
+    "publicado sem publicado_em": "lote_publicado_tem_data",
+    "falhou sem motivo_falha": "lote_falhou_tem_motivo",
+    "validado sem sha256": "lote_validado_tem_arquivo",
+    "validado sem arquivo_nome": "lote_validado_tem_arquivo",
+    "validado sem data_referencia": "lote_validado_tem_arquivo",
+    "emenda sem fonte_id": "fonte_id",
+    "emenda sem arquivo": "arquivo",
+    "emenda com arquivo vazio": "emenda_arquivo_preenchido",
+    "emenda sem linha": "linha",
+    "emenda com linha 0": "emenda_linha_positiva",
+    "emenda sem extraido_em": "extraido_em",
+    "emenda com código longo": "emenda_codigo_tamanho",
+    "emenda com ano fora da faixa": "emenda_ano_valido",
+    "emenda com código IBGE inválido": "emenda_municipio_ibge",
+}
+
+
+# --- 0002: valores, autor, abrangência, contagens e descartes ---
+
+BASE = "{X}, 'N1', 2025, NULL, {F}, 'a.csv', 1, now()"
+COM_MUNICIPIO = "{X}, 'N1', 2025, '2507507', {F}, 'a.csv', 1, now()"
+
+EMENDA_0002 = [
+    ("emenda_codigo_oficial_formato", BASE, {"codigo_oficial": "true"}),
+    ("emenda_tipo_valido", BASE, {"tipo": "outro"}),
+    ("emenda_autor_nao_informado", BASE, {"autor_tipo": "bancada"}),
+    ("emenda_abrangencia_valida", BASE, {"abrangencia": "nacional"}),
+    ("emenda_municipal_tem_municipio", BASE, {"abrangencia": "municipal"}),
+    ("emenda_municipal_tem_municipio", COM_MUNICIPIO, {"abrangencia": "multiplo"}),
+    ("emenda_empenhado_nao_negativo", BASE, {"empenhado": "-1"}),
+]
+
+
+@pytest.mark.parametrize(("regra", "valores", "extras"), EMENDA_0002)
+def test_emenda_0002_recusada(
+    cenario: Cenario,
+    conectar: Conectar,
+    sql_emenda: Callable[..., str],
+    regra: str,
+    valores: str,
+    extras: dict[str, str],
+) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute(cenario.sql(sql_emenda(valores, **extras)))
+    assert erro.value.diag.constraint_name == regra
+
+
+def test_autor_tipo_fora_do_dominio(cenario: Cenario, conectar: Conectar) -> None:
+    # Com código preenchido, para a única regra violada ser a do domínio.
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute(
+            cenario.sql(
+                "UPDATE ingestao.emenda SET autor_tipo = 'outro', autor_codigo = '1'"
+                " WHERE lote_id = {X}"
+            )
+        )
+    assert erro.value.diag.constraint_name == "emenda_autor_tipo_valido"
+
+
+@pytest.mark.parametrize(
+    "valor", ["empenhado", "liquidado", "pago", "rap_inscrito", "rap_cancelado", "rap_pago"]
+)
+def test_nenhum_valor_negativo(cenario: Cenario, conectar: Conectar, valor: str) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute(
+            cenario.sql(f"UPDATE ingestao.emenda SET {valor}_centavos = -1 WHERE lote_id = {{X}}")
+        )
+    assert erro.value.diag.constraint_name == f"emenda_{valor}_nao_negativo"
+
+
+@pytest.mark.parametrize(
+    ("sql", "regra"),
+    [
+        ("linhas_lidas = NULL, status = 'validado'", "lote_validado_tem_contagens"),
+        ("linhas_recorte = NULL, status = 'validado'", "lote_validado_tem_contagens"),
+        ("linhas_descartadas = NULL, status = 'validado'", "lote_validado_tem_contagens"),
+        ("linhas_descartadas = 11", "lote_contagens_coerentes"),
+        ("linhas_descartadas = -1", "lote_contagens_coerentes"),
+        ("linhas_recorte = 11", "lote_contagens_coerentes"),
+    ],
+)
+def test_contagens_do_lote(cenario: Cenario, conectar: Conectar, sql: str, regra: str) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute(cenario.sql(f"UPDATE ingestao.lote SET {sql} WHERE id = {{X}}"))
+    assert erro.value.diag.constraint_name == regra
+
+
+DESCARTE = (
+    "INSERT INTO ingestao.emenda_descartada"
+    " (lote_id, linha, arquivo, motivo, codigo, municipio_codigo_ibge, empenhado_centavos)"
+)
+
+
+@pytest.mark.parametrize(
+    ("sql", "sqlstate"),
+    [
+        (DESCARTE + " VALUES ({P}, 9, 'a.csv', 'valor_negativo', NULL, NULL, -5)", "P0001"),
+        (DESCARTE + " VALUES ({V}, 9, 'a.csv', 'valor_negativo', NULL, NULL, -5)", "P0001"),
+        (DESCARTE + " VALUES ({X}, 9, 'a.csv', 'nao_gostei', NULL, NULL, 0)", "23514"),
+        (DESCARTE + " VALUES ({X}, 0, 'a.csv', 'valor_negativo', NULL, NULL, 0)", "23514"),
+        (DESCARTE + " VALUES ({X}, 9, '', 'valor_negativo', NULL, NULL, 0)", "23514"),
+        (DESCARTE + " VALUES ({X}, 9, 'a.csv', 'valor_negativo', NULL, 'PB', 0)", "23514"),
+        ("TRUNCATE ingestao.emenda_descartada", "P0001"),
+    ],
+)
+def test_descarte_recusado(cenario: Cenario, conectar: Conectar, sql: str, sqlstate: str) -> None:
+    with pytest.raises(psycopg.Error) as erro:
+        conectar().execute(cenario.sql(sql))
+    assert erro.value.sqlstate == sqlstate, erro.value
+
+
+def test_descarte_de_lote_publicado_nao_muda(dados: Dados, conectar: Conectar) -> None:
+    f = dados.fonte()
+    lote = dados.lote(f, SHA_A)
+    dados.c.execute(DESCARTE + " VALUES (%s, 9, 'a', 'ano_invalido', 'K', NULL, 1)", (lote,))
+    dados.validar(lote)
+    dados.publicar(lote)
+    for sql in ("UPDATE ingestao.emenda_descartada SET linha = 8", "DELETE FROM"):
+        completo = sql if sql.startswith("UPDATE") else sql + " ingestao.emenda_descartada"
+        with pytest.raises(psycopg.Error) as erro:
+            conectar().execute(completo)
+        assert erro.value.sqlstate == "P0001"
+
+
+def test_views_por_lote_so_mostram_publicados(
+    cenario: Cenario, dados: Dados, conectar: Conectar
+) -> None:
+    dados.c.execute(
+        cenario.sql(DESCARTE + " VALUES ({X}, 9, 'a.csv', 'valor_negativo', 'K9', NULL, -5)")
+    )
+    leitor = conectar("rastro_leitura")
+    por_lote = leitor.execute(
+        "SELECT lote_id, count(*) FROM ingestao.emenda_por_lote GROUP BY 1 ORDER BY 1"
+    ).fetchall()
+    assert por_lote == [(cenario.P, 2), (cenario.Q, 3)]
+    assert leitor.execute("SELECT * FROM ingestao.emenda_descartada_por_lote").fetchall() == []
+    assert leitor.execute("SELECT * FROM ingestao.descarte_por_lote").fetchall() == []
+
+    dados.validar(cenario.X)
+    dados.publicar(cenario.X)
+    assert leitor.execute(
+        "SELECT codigo, motivo, linha FROM ingestao.emenda_descartada_por_lote"
+    ).fetchall() == [("K9", "valor_negativo", 9)]
+    assert leitor.execute(
+        "SELECT lote_id, motivo, linhas, empenhado_centavos FROM ingestao.descarte_por_lote"
+    ).fetchall() == [(cenario.X, "valor_negativo", 1, -5)]
 
 
 # --- Casos que o banco precisa aceitar ---
@@ -345,6 +508,7 @@ def test_leitura_ve_so_o_vigente(cenario: Cenario, conectar: Conectar) -> None:
 
 LEITURA_PROIBIDA = [
     "SELECT * FROM ingestao.emenda",
+    "SELECT * FROM ingestao.emenda_descartada",
     "SELECT * FROM ingestao.lote",
     "SELECT * FROM ingestao.lote_vigente",
     "SELECT * FROM ingestao.fonte",
@@ -363,9 +527,11 @@ def test_leitura_sem_acesso_as_tabelas(cenario: Cenario, conectar: Conectar, sql
     assert erro.value.sqlstate == "42501", erro.value
 
 
-def test_carga_insere_em_lote_em_andamento(cenario: Cenario, conectar: Conectar) -> None:
+def test_carga_insere_em_lote_em_andamento(
+    cenario: Cenario, conectar: Conectar, sql_emenda: Callable[..., str]
+) -> None:
     c = conectar("rastro_carga")
-    c.execute(cenario.sql(EMENDA + " VALUES ({X}, 'C1', 2025, NULL, {F}, 'a.csv', 9, now())"))
+    c.execute(cenario.sql(sql_emenda("{X}, 'C1', 2025, NULL, {F}, 'a.csv', 9, now()")))
     novo = c.execute(
         "INSERT INTO ingestao.lote (fonte_id, status) VALUES (%s, 'em_andamento') RETURNING id",
         (cenario.F,),
@@ -391,3 +557,70 @@ def test_carga_nao_contorna_regras(
     with pytest.raises(psycopg.Error) as erro:
         conectar("rastro_carga").execute(sql)
     assert erro.value.sqlstate in estados, erro.value
+
+
+# --- 0003: registro das verificações ---
+
+VERIFICACAO = (
+    "INSERT INTO ingestao.verificacao_fonte"
+    " (fonte_id, iniciada_em, resultado, motivo, lote_id, etag) VALUES "
+)
+
+
+@pytest.mark.parametrize(
+    ("valores", "regra"),
+    [
+        ("({F}, now(), 'talvez', NULL, NULL, NULL)", "verificacao_resultado_valido"),
+        ("({F}, now(), 'falhou', 'azar', NULL, NULL)", "verificacao_motivo_valido"),
+        ("({F}, now(), 'falhou', NULL, NULL, NULL)", "verificacao_falhou_tem_motivo"),
+        ("({F}, now(), 'ocupado', 'erro_interno', NULL, NULL)", "verificacao_falhou_tem_motivo"),
+        ("({F}, now(), 'nova_versao', NULL, NULL, NULL)", "verificacao_sucesso_tem_lote"),
+        ("({F}, now(), 'sem_mudanca', NULL, NULL, NULL)", "verificacao_sucesso_tem_lote"),
+        ("({F}, now(), 'ocupado', NULL, NULL, '')", "verificacao_etag_tamanho"),
+        ("({F}, now() + interval '1 day', 'ocupado', NULL, NULL, 'x')", "verificacao_termina"),
+    ],
+)
+def test_verificacao_recusada(
+    cenario: Cenario, conectar: Conectar, valores: str, regra: str
+) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar("rastro_carga").execute(cenario.sql(VERIFICACAO + valores))
+    assert (erro.value.diag.constraint_name or "").startswith(regra)
+
+
+@pytest.mark.parametrize(
+    "sql",
+    ["UPDATE ingestao.verificacao_fonte SET etag = 'y'", "DELETE FROM ingestao.verificacao_fonte"],
+)
+def test_verificacao_so_cresce(cenario: Cenario, conectar: Conectar, sql: str) -> None:
+    c = conectar("rastro_carga")
+    c.execute(cenario.sql(VERIFICACAO + "({F}, now(), 'ocupado', NULL, NULL, 'x')"))
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        c.execute(sql)
+    leitor = conectar("rastro_leitura")
+    assert leitor.execute("SELECT fonte, resultado FROM ingestao.verificacao").fetchall() == [
+        ("portal", "ocupado")
+    ]
+    with pytest.raises(psycopg.errors.InsufficientPrivilege):
+        leitor.execute("SELECT * FROM ingestao.verificacao_fonte")
+
+
+# --- 0004: municípios do IBGE ---
+
+
+def test_municipios_da_pb(conectar: Conectar) -> None:
+    leitor = conectar("rastro_leitura")
+    assert leitor.execute("SELECT count(*) FROM ingestao.municipio").fetchone() == (223,)
+    assert leitor.execute(
+        "SELECT nome FROM ingestao.municipio WHERE codigo_ibge = '2507507'"
+    ).fetchone() == ("João Pessoa",)
+
+
+@pytest.mark.parametrize(
+    ("valores", "regra"),
+    [("('3550308', 'São Paulo')", "municipio_da_pb"), ("('2599999', '')", "municipio_nome")],
+)
+def test_municipio_recusado(conectar: Conectar, valores: str, regra: str) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute("INSERT INTO ingestao.municipio VALUES " + valores)
+    assert (erro.value.diag.constraint_name or "").startswith(regra)

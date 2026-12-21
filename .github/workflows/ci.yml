@@ -17,7 +17,7 @@ jobs:
   python:
     name: python
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       # Ryuk (limpeza do testcontainers) fixado por digest: testcontainers/ryuk:0.8.1
       TESTCONTAINERS_RYUK_CONTAINER_IMAGE: testcontainers/ryuk@sha256:bf3f74a47dee0acda89aba4b2fc9c7fdcf994a084db02a2d06566f07baae022e
@@ -100,7 +100,7 @@ jobs:
   compose:
     name: compose
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -119,6 +119,31 @@ jobs:
 
       - name: Subir de novo (migração idempotente)
         run: docker compose up -d --wait && implantacao/smoke.sh
+
+      # Dados fictícios pequenos, para o axe ver as páginas com conteúdo (C-07).
+      - name: Importar dados de exemplo
+        run: |
+          docker compose run --rm -T --entrypoint python carga - \
+            < implantacao/exemplo/zip_de_exemplo.py > "$RUNNER_TEMP/exemplo.zip"
+          docker compose run --rm -T -v "$RUNNER_TEMP/exemplo.zip:/dados/exemplo.zip:ro" \
+            --entrypoint sh carga -c 'export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_carga_app:$(cat /run/secrets/senha_carga)@db:5432/rastro"; exec python -m rastro_ingestao importar --arquivo /dados/exemplo.zip --data-referencia 2026-12-14'
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Acessibilidade (axe, 1280 e 320 px)
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+          BASE_URL=http://127.0.0.1:3000 pnpm test:a11y
 
       - name: Derrubar
         if: always()

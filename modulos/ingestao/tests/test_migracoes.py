@@ -43,7 +43,7 @@ def _versoes(dsn: str) -> list[str]:
 
 def test_head_base_head(url_bd: str, dsn: str) -> None:
     migrar(url_bd)
-    assert _versoes(dsn) == ["0001"]
+    assert _versoes(dsn) == ["0005"]
     with psycopg.connect(dsn) as c:
         em_public = c.execute("SELECT to_regclass('public.alembic_version')").fetchone()[0]
     assert em_public is None
@@ -55,8 +55,45 @@ def test_head_base_head(url_bd: str, dsn: str) -> None:
     assert _papeis(dsn) == {"rastro_carga", "rastro_leitura"}
 
     migrar(url_bd)
-    assert _versoes(dsn) == ["0001"]
+    assert _versoes(dsn) == ["0005"]
     rebaixar(url_bd)
+
+
+def _retrato(dsn: str) -> list[tuple]:
+    """Colunas, constraints, triggers, views e privilégios do schema ingestao."""
+    with psycopg.connect(dsn) as c:
+        return c.execute(
+            """
+            SELECT 'coluna', table_name || '.' || column_name, data_type || is_nullable
+              FROM information_schema.columns WHERE table_schema = 'ingestao'
+            UNION ALL
+            SELECT 'constraint', conrelid::regclass || '.' || conname, pg_get_constraintdef(oid)
+              FROM pg_constraint WHERE connamespace = 'ingestao'::regnamespace
+            UNION ALL
+            SELECT 'trigger', tgrelid::regclass || '.' || tgname, pg_get_triggerdef(t.oid)
+              FROM pg_trigger t JOIN pg_class k ON k.oid = t.tgrelid
+             WHERE k.relnamespace = 'ingestao'::regnamespace AND NOT tgisinternal
+            UNION ALL
+            SELECT 'relacao', relname, concat_ws('|', relkind, reloptions::text,
+                   (SELECT string_agg(a::text, ',' ORDER BY a::text) FROM unnest(relacl) a),
+                   CASE relkind WHEN 'v' THEN pg_get_viewdef(oid) END)
+              FROM pg_class WHERE relnamespace = 'ingestao'::regnamespace
+            ORDER BY 1, 2, 3
+            """
+        ).fetchall()
+
+
+def test_0002_volta_exatamente_para_0001(url_bd: str, dsn: str) -> None:
+    try:
+        migrar(url_bd, "0001")
+        antes = _retrato(dsn)
+        migrar(url_bd, "0002")
+        assert _retrato(dsn) != antes
+        rebaixar(url_bd, "0001")
+        assert _versoes(dsn) == ["0001"]
+        assert _retrato(dsn) == antes
+    finally:
+        rebaixar(url_bd)
 
 
 def test_migracoes_concorrentes(url_bd: str, dsn: str) -> None:
@@ -69,7 +106,7 @@ def test_migracoes_concorrentes(url_bd: str, dsn: str) -> None:
     try:
         saidas = [p.communicate(timeout=60) for p in processos]
         assert [p.returncode for p in processos] == [0, 0], saidas
-        assert _versoes(dsn) == ["0001"]
+        assert _versoes(dsn) == ["0005"]
     finally:
         rebaixar(url_bd)
 
@@ -94,7 +131,7 @@ def test_cli_upgrade_current_downgrade(
 ) -> None:
     monkeypatch.setenv("RASTRO_DATABASE_URL", url_bd)
     assert main(["upgrade"]) == 0
-    assert _versoes(dsn) == ["0001"]
+    assert _versoes(dsn) == ["0005"]
     assert main(["current"]) == 0
     assert main(["downgrade", "--sim-apagar-dados"]) == 0
     assert _versoes(dsn) == []

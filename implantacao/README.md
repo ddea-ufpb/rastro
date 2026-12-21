@@ -1,6 +1,6 @@
 # Implantação
 
-O Rastro sobe com Docker Compose: banco (PostgreSQL 16), migração, API (FastAPI) e web (Next.js).
+O Rastro sobe com Docker Compose: banco (PostgreSQL 16), migração, API (FastAPI), carga diária dos dados e web (Next.js).
 
 ## Subir localmente
 
@@ -30,7 +30,7 @@ docker compose down -v                  # derruba e APAGA o volume do banco
 |---------|----------------|------|
 | `migrar` | `rastro_migrador` | Criar os schemas dos módulos e ser dono deles. Não é superusuário e não cria papéis |
 | `api` | `rastro_api` (herda `rastro_leitura`) | Ler só as views de leitura (ex.: `ingestao.emenda_vigente`) |
-| carga (Fase 2) | `rastro_carga_app` (herda `rastro_carga`) | INSERT/UPDATE/DELETE nas tabelas. Não pode TRUNCATE, desligar trigger nem DROP |
+| `carga` | `rastro_carga_app` (herda `rastro_carga`) | INSERT/UPDATE/DELETE nas tabelas. Não pode TRUNCATE, desligar trigger nem DROP |
 
 O superusuário `postgres` só existe para administrar. Nenhum serviço da aplicação usa esse papel, e o `smoke.sh` falha se algum deles usar.
 
@@ -40,6 +40,43 @@ Os papéis são criados por `postgres/01-papeis.sh`. **Esse script só roda quan
 docker compose exec db psql -U postgres -d rastro -c "\password rastro_api"
 # e grave a mesma senha em implantacao/segredos/senha_api
 ```
+
+## Carga dos dados
+
+O serviço `carga` verifica a fonte da CGU todo dia às 04:00 (America/Recife) e só baixa o arquivo se ele mudou. Um arquivo ruim é recusado, e os dados anteriores continuam no ar.
+
+**Ao subir:** por padrão, o serviço espera as 04:00. Com `RASTRO_CARGA_AO_SUBIR=sim`, ele roda logo se não houve verificação bem-sucedida desde a última 04:00. Use `sim` em produção.
+
+**Atualizar agora:**
+
+```bash
+docker compose exec carga sh -c 'RASTRO_DATABASE_URL="postgresql://rastro_carga_app:$(cat /run/secrets/senha_carga)@db:5432/rastro" python -m rastro_ingestao atualizar'
+```
+
+O comando mostra o relatório. Saída 0: publicou ou nada mudou. Saída 1: falhou ou recusou o arquivo. Saída 3: outra importação está em andamento. Rodar de novo não duplica dados.
+
+**Ver as últimas verificações:**
+
+```bash
+docker compose exec db psql -U postgres -d rastro -c \
+  "SELECT iniciada_em, resultado, motivo, lote_id FROM ingestao.verificacao ORDER BY id DESC LIMIT 10"
+```
+
+| Resultado | Significa |
+|---|---|
+| `nova_versao` | Lote novo publicado |
+| `sem_mudanca` | A fonte não mudou |
+| `falhou` | Veja `motivo`. Duas falhas seguidas geram uma linha `ERROR` no log do serviço |
+| `ocupado` | Outra importação estava em andamento |
+
+**Voltar para um lote anterior**, trocando `<id>` por um lote publicado:
+
+```bash
+docker compose exec db psql -U postgres -d rastro -c \
+  "SET ROLE rastro_carga; UPDATE ingestao.lote_vigente SET lote_id = <id>, trocado_em = now() WHERE id = 1"
+```
+
+A troca dura até a fonte publicar um arquivo novo.
 
 ## Segredos
 
@@ -54,7 +91,7 @@ O workflow `.github/workflows/publicar.yml` publica as imagens no GHCR **só dep
 - `ghcr.io/ddea-ufpb/rastro-api:sha-<commit>` e `:main`
 - `ghcr.io/ddea-ufpb/rastro-web:sha-<commit>` e `:main`
 
-As imagens são construídas a partir do mesmo commit que o CI testou. PRs, CI vermelho e forks não publicam nada. A hospedagem ainda vai ser definida com o professor. Quando for, o passo de deploy no host entra nesse mesmo job, protegido pela mesma condição.
+As imagens são construídas a partir do mesmo commit que o CI testou. PRs, CI vermelho e forks não publicam nada. O grupo vai escolher a hospedagem entre as [opções levantadas](../.paul/hospedagem-para-alunos.md). Depois da escolha, o passo de deploy no host entra nesse mesmo job, protegido pela mesma condição.
 
 Para usar uma imagem publicada em vez de construir localmente, defina `RASTRO_IMAGEM_API` e `RASTRO_IMAGEM_WEB` (veja `.env.example`).
 

@@ -21,11 +21,12 @@ Phases: 1 of 6 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 1 | Fundação | 3/3 | ✅ Complete | 2026-12-03 |
-| 2 | Ingestão PB | TBD | Not started | - |
-| 3 | Núcleo | TBD | Not started | - |
-| 4 | Consulta | TBD | Not started | - |
-| 5 | Saída | TBD | Not started | - |
-| 6 | Expansão Brasil 2025 + desempenho | TBD | Not started | - |
+| 1.1 | Hospedagem (INSERTED, prioridade) | 1/2 (01.1-01 substituído) | ✅ Complete (falta criar as contas) | 2026-12-20 |
+| 2 | Ingestão PB | 3/3 | ✅ Complete | 2026-12-20 |
+| 3 | Núcleo | 3/3 | ✅ Complete (suprido) | 2026-12-20 |
+| 4 | Consulta | 3/3 | ✅ Complete (suprido) | 2026-12-20 |
+| 5 | Saída | 1/1 | ✅ Complete (suprido) | 2026-12-20 |
+| 6 | Expansão Brasil 2025 + desempenho | — | Fora do MVP (decisão de 20/12) | - |
 
 ## Phase Details
 
@@ -45,12 +46,25 @@ Phases: 1 of 6 complete
 - [x] 01-02: Schema PostgreSQL com restrições + migrações + testes de restrição (PR #11)
 - [x] 01-03: Docker Compose + deploy gated por CI + proteção da `main` (PR #12)
 
+### Phase 1.1: Hospedagem (INSERTED)
+
+**Goal:** Cada merge na `main` com CI verde vai ao ar sozinho numa URL HTTPS pública, com volta automática se falhar.
+**Depends on:** Phase 1 (01-03)
+
+**Plans:**
+- [ ] 01.1-01: Compose de produção, deploy por SSH e URL pública
+
 ### Phase 2: Ingestão PB
 
 **Goal:** Baixar o ZIP da CGU por GET condicional (ETag), validar, filtrar PB, normalizar com proveniência por registro e publicar a versão com troca atômica.
 **Depends on:** Phase 1 (schema e CI)
 **Research:** Likely (formato real — `fonte-portal.md` da Sarah e do João Rafael)
 **Research topics:** favorecido só por CNPJ e descarte de PF/empresário individual (JR ADR-0001/0004); descartes por município (JR ADR-0009); ETag × download diário
+
+**Plans:**
+- [x] 02-01: ZIP local → emendas da PB → lote publicado
+- [ ] 02-02: Favorecidos por CNPJ, agregado de PF, descartes por política, municípios do IBGE
+- [x] 02-03: Download com GET condicional, serviço `carga` diário, 20 falhas injetadas (QA-01)
 
 ### Phase 3: Núcleo
 
@@ -75,4 +89,4 @@ Phases: 1 of 6 complete
 
 ---
 *Roadmap created: 2026-11-24*
-*Last updated: 2026-12-03*
+*Last updated: 2026-12-15*

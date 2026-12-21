@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 import time
+from collections.abc import Callable
 from typing import TYPE_CHECKING
 
 import psycopg
@@ -12,11 +13,7 @@ import pytest
 if TYPE_CHECKING:  # conftest não é importável em --import-mode=importlib
     from conftest import Conectar, Dados
 
-EMENDA = (
-    "INSERT INTO ingestao.emenda"
-    " (lote_id, codigo, ano, municipio_codigo_ibge, fonte_id, arquivo, linha, extraido_em)"
-    " VALUES (%s, %s, 2025, NULL, %s, 'a.csv', 1, now())"
-)
+EMENDA = "%s, %s, 2025, NULL, %s, 'a.csv', 1, now()"
 
 # --- AC-4b: nenhuma emenda entra num lote que está deixando de ser em_andamento ---
 #
@@ -31,7 +28,9 @@ def _contar(c: psycopg.Connection, lote_id: int) -> int:
     ).fetchone()[0]
 
 
-def test_insert_espera_validacao_e_e_recusado(dados: Dados, conectar: Conectar) -> None:
+def test_insert_espera_validacao_e_e_recusado(
+    dados: Dados, conectar: Conectar, sql_emenda: Callable[..., str]
+) -> None:
     f = dados.fonte()
     lote = dados.lote(f, "a" * 64)
     dados.emenda(lote, f, "E0001")
@@ -45,7 +44,7 @@ def test_insert_espera_validacao_e_e_recusado(dados: Dados, conectar: Conectar) 
         carga = conectar()
         carga.execute("SET lock_timeout = '10s'")
         try:
-            carga.execute(EMENDA, (lote, "E0002", f))
+            carga.execute(sql_emenda(EMENDA), (lote, "E0002", f))
         except psycopg.Error as e:
             erros.append(e)
 
@@ -61,12 +60,14 @@ def test_insert_espera_validacao_e_e_recusado(dados: Dados, conectar: Conectar) 
     assert _contar(dados.c, lote) == 1
 
 
-def test_validacao_espera_insert_em_curso(dados: Dados, conectar: Conectar) -> None:
+def test_validacao_espera_insert_em_curso(
+    dados: Dados, conectar: Conectar, sql_emenda: Callable[..., str]
+) -> None:
     f = dados.fonte()
     lote = dados.lote(f, "a" * 64)
 
     carga = conectar(autocommit=False)
-    carga.execute(EMENDA, (lote, "E0001", f))
+    carga.execute(sql_emenda(EMENDA), (lote, "E0001", f))
 
     validador = conectar()
     validador.execute("SET lock_timeout = '300ms'")
