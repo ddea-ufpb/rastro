@@ -1,8 +1,11 @@
 name: Publicar
 
 # Publica as imagens só depois do CI verde num push na main, usando o mesmo commit
-# que o CI testou (head_sha). Hospedagem ainda a definir: o passo de deploy no host
-# entra neste job, depois do push das imagens, atrás do mesmo `if`.
+# que o CI testou (head_sha), e depois implanta essas imagens no Render, com o banco
+# no Neon (implantacao/hospedagem-render-neon.md).
+#
+# O deploy só roda com a variável de repositório RASTRO_DEPLOY = "sim", depois que as
+# contas e os segredos do ambiente "producao" existirem.
 
 on:
   workflow_run:
@@ -58,6 +61,7 @@ jobs:
           context: .
           file: app/Dockerfile
           push: true
+          build-args: RASTRO_VERSAO=${{ env.COMMIT }}
           tags: |
             ${{ steps.nomes.outputs.api }}:sha-${{ env.COMMIT }}
             ${{ steps.nomes.outputs.api }}:main
@@ -76,3 +80,64 @@ jobs:
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ env.COMMIT }}
+
+  implantar:
+    name: implantar
+    needs: imagens
+    if: vars.RASTRO_DEPLOY == 'sim'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: producao
+      url: ${{ vars.RASTRO_URL_WEB }}
+    permissions:
+      packages: read
+    env:
+      COMMIT: ${{ github.event.workflow_run.head_sha }}
+      IMAGEM_API: ghcr.io/${{ github.repository_owner }}/rastro-api:sha-${{ github.event.workflow_run.head_sha }}
+      IMAGEM_WEB: ghcr.io/${{ github.repository_owner }}/rastro-web:sha-${{ github.event.workflow_run.head_sha }}
+      URL_API: ${{ vars.RASTRO_URL_API }}
+      URL_WEB: ${{ vars.RASTRO_URL_WEB }}
+    steps:
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Antes da API nova: a migração precisa ser compatível com a versão no ar
+      # (só acrescenta; remoção de coluna ou view vem num deploy seguinte).
+      - name: Migrar o banco (Neon)
+        env:
+          RASTRO_DATABASE_URL: ${{ secrets.RASTRO_URL_MIGRADOR }}
+        run: docker run --rm -e RASTRO_DATABASE_URL "$IMAGEM_API" python -m rastro_app.migrar
+
+      - name: Implantar a API (Render)
+        env:
+          GANCHO: ${{ secrets.RENDER_GANCHO_API }}
+        run: |
+          curl -fsS -o /dev/null -X POST --get "$GANCHO" --data-urlencode "imgURL=$IMAGEM_API"
+
+      - name: Esperar a API nova responder
+        run: |
+          for i in $(seq 1 60); do
+            versao=$(curl -fsS -m 30 "$URL_API/api/v1/saude" | jq -r .versao || true)
+            if [ "$versao" = "$COMMIT" ]; then echo "API no ar: $versao"; exit 0; fi
+            echo "ainda '$versao'"; sleep 15
+          done
+          echo "::error::A API não chegou ao commit $COMMIT em 15 minutos"; exit 1
+
+      - name: Implantar a web (Render)
+        env:
+          GANCHO: ${{ secrets.RENDER_GANCHO_WEB }}
+        run: |
+          curl -fsS -o /dev/null -X POST --get "$GANCHO" --data-urlencode "imgURL=$IMAGEM_WEB"
+
+      - name: Conferir a web
+        run: |
+          sleep 60
+          for i in $(seq 1 40); do
+            if curl -fsS -m 30 "$URL_WEB/" | grep -q Rastro; then echo "web no ar"; exit 0; fi
+            sleep 15
+          done
+          echo "::error::A web não respondeu em 10 minutos"; exit 1

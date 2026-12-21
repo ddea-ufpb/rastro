@@ -18,16 +18,23 @@ sql() {
 }
 sql_admin() { sql postgres senha_postgres "$1"; }
 
-echo "1. API /health"
-corpo=$(curl -fsS http://127.0.0.1:${RASTRO_PORTA_API:-8000}/health) || falha "API não respondeu"
+API=http://127.0.0.1:${RASTRO_PORTA_API:-8000}
+echo "1. API /health, /api/v1/saude e rotas que leem o banco"
+corpo=$(curl -fsS $API/health) || falha "API não respondeu"
 [ "$corpo" = '{"status":"ok"}' ] || falha "/health devolveu $corpo"
+curl -fsS $API/api/v1/saude | grep -q '"status":"ok"' || falha "/api/v1/saude"
+curl -fsS "$API/api/v1/municipios?q=joao" | grep -q '"2507507"' || falha "busca de município"
+curl -fsS $API/api/v1/termos | grep -q '"versao":1' || falha "tabela de tradução"
 
 echo "2. Web /"
 curl -fsS http://127.0.0.1:${RASTRO_PORTA_WEB:-3000}/ | grep -q "Rastro" || falha "web sem 'Rastro'"
 
 echo "3. Migração aplicada e pelo migrador"
-versao=$(sql_admin "SELECT version_num FROM ingestao.alembic_version")
-[ "$versao" = "0003" ] || falha "versão = '$versao'"
+for esperado in ingestao:0005 nucleo:0001 saida:0001; do
+  schema=${esperado%%:*}
+  versao=$(sql_admin "SELECT version_num FROM $schema.alembic_version")
+  [ "$versao" = "${esperado#*:}" ] || falha "$schema na versão '$versao'"
+done
 dono=$(sql_admin "SELECT tableowner FROM pg_tables WHERE schemaname = 'ingestao' AND tablename = 'lote'")
 [ "$dono" = "rastro_migrador" ] || falha "ingestao.lote pertence a '$dono'"
 codigo=$(docker compose ps -a migrar --format '{{.ExitCode}}')
@@ -44,6 +51,11 @@ fi
 echo "$saida" | grep -q "42501" || falha "erro inesperado: $saida"
 sql rastro_api senha_api "SELECT count(*) FROM ingestao.emenda_vigente" >/dev/null \
   || falha "rastro_api não lê a view"
+
+if saida=$(sql rastro_api senha_api "DELETE FROM saida.aviso" 2>&1); then
+  falha "rastro_api apagou avisos"
+fi
+echo "$saida" | grep -q "42501" || falha "erro inesperado: $saida"
 
 echo "6. rastro_carga_app conecta"
 sql rastro_carga_app senha_carga "SELECT 1" >/dev/null || falha "rastro_carga_app sem login"

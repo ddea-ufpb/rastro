@@ -46,7 +46,7 @@ services:
       - -c
       - >-
         export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_migrador:$$(cat /run/secrets/senha_migrador)@db:5432/rastro"
-        && exec python -m rastro_ingestao.bd upgrade
+        && exec python -m rastro_app.migrar
     secrets: [senha_migrador]
     depends_on:
       db:
@@ -61,6 +61,9 @@ services:
       - >-
         export RASTRO_DATABASE_URL="postgresql+psycopg://rastro_api:$$(cat /run/secrets/senha_api)@db:5432/rastro"
         && exec uvicorn rastro_app.main:app --host 0.0.0.0 --port 8000
+    environment:
+      # Endereço da web: a citação de uma emenda aponta para a página dela.
+      RASTRO_URL_PUBLICA: http://127.0.0.1:${RASTRO_PORTA_WEB:-3000}
     secrets: [senha_api]
     ports: ["127.0.0.1:${RASTRO_PORTA_API:-8000}:8000"]
     depends_on:
@@ -104,6 +107,8 @@ services:
     build:
       context: web
     tmpfs: ["/tmp", "/app/.next/cache:uid=1000,gid=1000"]
+    environment:
+      RASTRO_API_URL: http://api:8000
     ports: ["127.0.0.1:${RASTRO_PORTA_WEB:-3000}:3000"]
     depends_on:
       api:
