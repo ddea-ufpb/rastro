@@ -1,4 +1,4 @@
-# Imagem da API (FastAPI) e da CLI de migração (rastro_ingestao.bd).
+# Imagem da API (FastAPI), da migração (rastro_app.migrar) e da carga (rastro_ingestao).
 # Contexto de build: raiz do repositório (docker build -f app/Dockerfile .).
 
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS build
@@ -27,6 +27,9 @@ COPY modulos/saida/src modulos/saida/src
 RUN uv sync --locked --no-dev --package rastro-app --no-editable
 
 FROM python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+# Commit da imagem; aparece em /api/v1/saude para o deploy conferir o que está no ar.
+ARG RASTRO_VERSAO=local
+ENV RASTRO_VERSAO=$RASTRO_VERSAO
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin rastro
 COPY --from=build /app/.venv /app/.venv
 ENV PATH=/app/.venv/bin:$PATH \

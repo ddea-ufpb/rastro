@@ -1,0 +1,2471 @@
+{
+  "components": {
+    "schemas": {
+      "Area": {
+        "properties": {
+          "funcao": {
+            "title": "Funcao",
+            "type": "string"
+          },
+          "quantidade": {
+            "title": "Quantidade",
+            "type": "integer"
+          },
+          "valor_final": {
+            "title": "Valor Final",
+            "type": "string"
+          }
+        },
+        "required": [
+          "funcao",
+          "quantidade",
+          "valor_final"
+        ],
+        "title": "Area",
+        "type": "object"
+      },
+      "AssinaturaCriada": {
+        "properties": {
+          "chave": {
+            "title": "Chave",
+            "type": "string"
+          },
+          "limiar_reais": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limiar Reais"
+          },
+          "municipio_codigo_ibge": {
+            "title": "Municipio Codigo Ibge",
+            "type": "string"
+          }
+        },
+        "required": [
+          "chave",
+          "municipio_codigo_ibge",
+          "limiar_reais"
+        ],
+        "title": "AssinaturaCriada",
+        "type": "object"
+      },
+      "Aviso": {
+        "properties": {
+          "antes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Antes"
+          },
+          "campo": {
+            "title": "Campo",
+            "type": "string"
+          },
+          "depois": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depois"
+          },
+          "gerado_em": {
+            "format": "date-time",
+            "title": "Gerado Em",
+            "type": "string"
+          },
+          "id_emenda": {
+            "title": "Id Emenda",
+            "type": "string"
+          },
+          "lote_id": {
+            "title": "Lote Id",
+            "type": "integer"
+          },
+          "novo": {
+            "title": "Novo",
+            "type": "boolean"
+          },
+          "tipo": {
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lote_id",
+          "id_emenda",
+          "campo",
+          "tipo",
+          "antes",
+          "depois",
+          "gerado_em",
+          "novo"
+        ],
+        "title": "Aviso",
+        "type": "object"
+      },
+      "Citacao": {
+        "properties": {
+          "dados_de": {
+            "title": "Dados De",
+            "type": "string"
+          },
+          "id_emenda": {
+            "title": "Id Emenda",
+            "type": "string"
+          },
+          "texto": {
+            "title": "Texto",
+            "type": "string"
+          },
+          "url_fonte": {
+            "title": "Url Fonte",
+            "type": "string"
+          },
+          "url_permanente": {
+            "title": "Url Permanente",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_emenda",
+          "texto",
+          "url_permanente",
+          "url_fonte",
+          "dados_de"
+        ],
+        "title": "Citacao",
+        "type": "object"
+      },
+      "EmendaDetalhe": {
+        "properties": {
+          "abrangencia": {
+            "enum": [
+              "municipal",
+              "estadual",
+              "multiplo"
+            ],
+            "title": "Abrangencia",
+            "type": "string"
+          },
+          "acao": {
+            "title": "Acao",
+            "type": "string"
+          },
+          "ano": {
+            "title": "Ano",
+            "type": "integer"
+          },
+          "autor_codigo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Autor Codigo"
+          },
+          "autor_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Autor Nome"
+          },
+          "autor_tipo": {
+            "title": "Autor Tipo",
+            "type": "string"
+          },
+          "aviso": {
+            "title": "Aviso",
+            "type": "string"
+          },
+          "codigo_oficial": {
+            "title": "Codigo Oficial",
+            "type": "boolean"
+          },
+          "estado": {
+            "enum": [
+              "paga",
+              "paga_em_parte",
+              "cancelada",
+              "liquidada",
+              "empenhada",
+              "sem_execucao"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "fase": {
+            "$ref": "#/components/schemas/Fase"
+          },
+          "favorecidos": {
+            "items": {
+              "$ref": "#/components/schemas/FavorecidoPago"
+            },
+            "title": "Favorecidos",
+            "type": "array"
+          },
+          "funcao": {
+            "title": "Funcao",
+            "type": "string"
+          },
+          "id_emenda": {
+            "title": "Id Emenda",
+            "type": "string"
+          },
+          "localidade": {
+            "title": "Localidade",
+            "type": "string"
+          },
+          "municipio_codigo_ibge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio Codigo Ibge"
+          },
+          "municipio_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio Nome"
+          },
+          "nao_identificados": {
+            "items": {
+              "$ref": "#/components/schemas/NaoIdentificado"
+            },
+            "title": "Nao Identificados",
+            "type": "array"
+          },
+          "origem": {
+            "$ref": "#/components/schemas/Origem"
+          },
+          "resposta": {
+            "title": "Resposta",
+            "type": "string"
+          },
+          "subfuncao": {
+            "title": "Subfuncao",
+            "type": "string"
+          },
+          "tipo_emenda": {
+            "title": "Tipo Emenda",
+            "type": "string"
+          },
+          "valor_final": {
+            "title": "Valor Final",
+            "type": "string"
+          },
+          "valor_pago_total": {
+            "title": "Valor Pago Total",
+            "type": "string"
+          },
+          "valores": {
+            "$ref": "#/components/schemas/Valores"
+          }
+        },
+        "required": [
+          "id_emenda",
+          "codigo_oficial",
+          "ano",
+          "autor_nome",
+          "autor_tipo",
+          "funcao",
+          "abrangencia",
+          "municipio_codigo_ibge",
+          "localidade",
+          "estado",
+          "valor_final",
+          "valor_pago_total",
+          "tipo_emenda",
+          "autor_codigo",
+          "subfuncao",
+          "acao",
+          "municipio_nome",
+          "resposta",
+          "fase",
+          "valores",
+          "favorecidos",
+          "nao_identificados",
+          "origem",
+          "aviso"
+        ],
+        "title": "EmendaDetalhe",
+        "type": "object"
+      },
+      "EmendaResumo": {
+        "properties": {
+          "abrangencia": {
+            "enum": [
+              "municipal",
+              "estadual",
+              "multiplo"
+            ],
+            "title": "Abrangencia",
+            "type": "string"
+          },
+          "ano": {
+            "title": "Ano",
+            "type": "integer"
+          },
+          "autor_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Autor Nome"
+          },
+          "autor_tipo": {
+            "title": "Autor Tipo",
+            "type": "string"
+          },
+          "codigo_oficial": {
+            "title": "Codigo Oficial",
+            "type": "boolean"
+          },
+          "estado": {
+            "enum": [
+              "paga",
+              "paga_em_parte",
+              "cancelada",
+              "liquidada",
+              "empenhada",
+              "sem_execucao"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "funcao": {
+            "title": "Funcao",
+            "type": "string"
+          },
+          "id_emenda": {
+            "title": "Id Emenda",
+            "type": "string"
+          },
+          "localidade": {
+            "title": "Localidade",
+            "type": "string"
+          },
+          "municipio_codigo_ibge": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio Codigo Ibge"
+          },
+          "valor_final": {
+            "title": "Valor Final",
+            "type": "string"
+          },
+          "valor_pago_total": {
+            "title": "Valor Pago Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_emenda",
+          "codigo_oficial",
+          "ano",
+          "autor_nome",
+          "autor_tipo",
+          "funcao",
+          "abrangencia",
+          "municipio_codigo_ibge",
+          "localidade",
+          "estado",
+          "valor_final",
+          "valor_pago_total"
+        ],
+        "title": "EmendaResumo",
+        "type": "object"
+      },
+      "Erro": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          }
+        },
+        "required": [
+          "detail"
+        ],
+        "title": "Erro",
+        "type": "object"
+      },
+      "Fase": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "paga",
+              "paga_em_parte",
+              "cancelada",
+              "liquidada",
+              "empenhada",
+              "sem_execucao"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "explicacao": {
+            "title": "Explicacao",
+            "type": "string"
+          },
+          "termo_slug": {
+            "title": "Termo Slug",
+            "type": "string"
+          },
+          "traducao": {
+            "title": "Traducao",
+            "type": "string"
+          }
+        },
+        "required": [
+          "estado",
+          "traducao",
+          "explicacao",
+          "termo_slug"
+        ],
+        "title": "Fase",
+        "type": "object"
+      },
+      "FavorecidoPago": {
+        "properties": {
+          "categoria": {
+            "enum": [
+              "prefeitura_ou_fundo_municipal",
+              "governo_estadual",
+              "orgao_federal",
+              "intermediario_financeiro",
+              "entidade_sem_fins_lucrativos",
+              "empresa",
+              "outro",
+              "pessoa_fisica",
+              "empresario_individual"
+            ],
+            "title": "Categoria",
+            "type": "string"
+          },
+          "favorecido_codigo": {
+            "title": "Favorecido Codigo",
+            "type": "string"
+          },
+          "municipio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          },
+          "pagamentos": {
+            "title": "Pagamentos",
+            "type": "integer"
+          },
+          "primeiro_mes": {
+            "title": "Primeiro Mes",
+            "type": "string"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uf"
+          },
+          "ultimo_mes": {
+            "title": "Ultimo Mes",
+            "type": "string"
+          },
+          "valor_recebido": {
+            "title": "Valor Recebido",
+            "type": "string"
+          }
+        },
+        "required": [
+          "favorecido_codigo",
+          "nome",
+          "categoria",
+          "uf",
+          "municipio",
+          "valor_recebido",
+          "pagamentos",
+          "primeiro_mes",
+          "ultimo_mes"
+        ],
+        "title": "FavorecidoPago",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "ListaEmendas": {
+        "properties": {
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/EmendaResumo"
+            },
+            "title": "Itens",
+            "type": "array"
+          }
+        },
+        "required": [
+          "itens"
+        ],
+        "title": "ListaEmendas",
+        "type": "object"
+      },
+      "ListaMunicipios": {
+        "properties": {
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/Municipio"
+            },
+            "title": "Itens",
+            "type": "array"
+          }
+        },
+        "required": [
+          "itens"
+        ],
+        "title": "ListaMunicipios",
+        "type": "object"
+      },
+      "ListaVerificacoes": {
+        "properties": {
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/Verificacao"
+            },
+            "title": "Itens",
+            "type": "array"
+          }
+        },
+        "required": [
+          "itens"
+        ],
+        "title": "ListaVerificacoes",
+        "type": "object"
+      },
+      "Mudanca": {
+        "properties": {
+          "ano": {
+            "title": "Ano",
+            "type": "integer"
+          },
+          "antes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Antes"
+          },
+          "campo": {
+            "title": "Campo",
+            "type": "string"
+          },
+          "depois": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depois"
+          },
+          "id_emenda": {
+            "title": "Id Emenda",
+            "type": "string"
+          },
+          "municipio_antes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio Antes"
+          },
+          "municipio_depois": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Municipio Depois"
+          },
+          "tipo": {
+            "title": "Tipo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_emenda",
+          "ano",
+          "municipio_antes",
+          "municipio_depois",
+          "tipo",
+          "campo",
+          "antes",
+          "depois"
+        ],
+        "title": "Mudanca",
+        "type": "object"
+      },
+      "Mudancas": {
+        "properties": {
+          "data_referencia": {
+            "title": "Data Referencia",
+            "type": "string"
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/Mudanca"
+            },
+            "title": "Itens",
+            "type": "array"
+          },
+          "lote_anterior_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lote Anterior Id"
+          },
+          "lote_id": {
+            "title": "Lote Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lote_id",
+          "lote_anterior_id",
+          "data_referencia",
+          "itens"
+        ],
+        "title": "Mudancas",
+        "type": "object"
+      },
+      "Municipio": {
+        "properties": {
+          "codigo_ibge": {
+            "title": "Codigo Ibge",
+            "type": "string"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          },
+          "uf": {
+            "const": "PB",
+            "default": "PB",
+            "title": "Uf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "codigo_ibge",
+          "nome"
+        ],
+        "title": "Municipio",
+        "type": "object"
+      },
+      "NaoIdentificado": {
+        "properties": {
+          "categoria": {
+            "enum": [
+              "pessoa_fisica",
+              "empresario_individual"
+            ],
+            "title": "Categoria",
+            "type": "string"
+          },
+          "pagamentos": {
+            "title": "Pagamentos",
+            "type": "integer"
+          },
+          "valor_recebido": {
+            "title": "Valor Recebido",
+            "type": "string"
+          }
+        },
+        "required": [
+          "categoria",
+          "pagamentos",
+          "valor_recebido"
+        ],
+        "title": "NaoIdentificado",
+        "type": "object"
+      },
+      "NovaAssinatura": {
+        "properties": {
+          "limiar_reais": {
+            "anyOf": [
+              {
+                "maximum": 1000000000.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limiar Reais"
+          },
+          "municipio_codigo_ibge": {
+            "pattern": "^25[0-9]{5}$",
+            "title": "Municipio Codigo Ibge",
+            "type": "string"
+          }
+        },
+        "required": [
+          "municipio_codigo_ibge"
+        ],
+        "title": "NovaAssinatura",
+        "type": "object"
+      },
+      "Origem": {
+        "properties": {
+          "arquivo": {
+            "title": "Arquivo",
+            "type": "string"
+          },
+          "data_referencia": {
+            "title": "Data Referencia",
+            "type": "string"
+          },
+          "extraido_em": {
+            "format": "date-time",
+            "title": "Extraido Em",
+            "type": "string"
+          },
+          "fonte": {
+            "title": "Fonte",
+            "type": "string"
+          },
+          "linha": {
+            "title": "Linha",
+            "type": "integer"
+          },
+          "lote": {
+            "title": "Lote",
+            "type": "integer"
+          },
+          "url_fonte": {
+            "title": "Url Fonte",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fonte",
+          "arquivo",
+          "linha",
+          "lote",
+          "data_referencia",
+          "extraido_em",
+          "url_fonte"
+        ],
+        "title": "Origem",
+        "type": "object"
+      },
+      "PaginaEmendas": {
+        "properties": {
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/EmendaResumo"
+            },
+            "title": "Itens",
+            "type": "array"
+          },
+          "pagina": {
+            "title": "Pagina",
+            "type": "integer"
+          },
+          "por_pagina": {
+            "title": "Por Pagina",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "versao": {
+            "title": "Versao",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "versao",
+          "pagina",
+          "por_pagina",
+          "total",
+          "itens"
+        ],
+        "title": "PaginaEmendas",
+        "type": "object"
+      },
+      "Painel": {
+        "properties": {
+          "avisos": {
+            "items": {
+              "$ref": "#/components/schemas/Aviso"
+            },
+            "title": "Avisos",
+            "type": "array"
+          },
+          "criada_em": {
+            "format": "date-time",
+            "title": "Criada Em",
+            "type": "string"
+          },
+          "limiar_reais": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limiar Reais"
+          },
+          "municipio_codigo_ibge": {
+            "title": "Municipio Codigo Ibge",
+            "type": "string"
+          }
+        },
+        "required": [
+          "municipio_codigo_ibge",
+          "limiar_reais",
+          "criada_em",
+          "avisos"
+        ],
+        "title": "Painel",
+        "type": "object"
+      },
+      "PorEstado": {
+        "properties": {
+          "estado": {
+            "enum": [
+              "paga",
+              "paga_em_parte",
+              "cancelada",
+              "liquidada",
+              "empenhada",
+              "sem_execucao"
+            ],
+            "title": "Estado",
+            "type": "string"
+          },
+          "quantidade": {
+            "title": "Quantidade",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "estado",
+          "quantidade"
+        ],
+        "title": "PorEstado",
+        "type": "object"
+      },
+      "PrincipalFavorecido": {
+        "properties": {
+          "categoria": {
+            "enum": [
+              "prefeitura_ou_fundo_municipal",
+              "governo_estadual",
+              "orgao_federal",
+              "intermediario_financeiro",
+              "entidade_sem_fins_lucrativos",
+              "empresa",
+              "outro",
+              "pessoa_fisica",
+              "empresario_individual"
+            ],
+            "title": "Categoria",
+            "type": "string"
+          },
+          "favorecido_codigo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Favorecido Codigo"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          },
+          "pagamentos": {
+            "title": "Pagamentos",
+            "type": "integer"
+          },
+          "valor_recebido": {
+            "title": "Valor Recebido",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "categoria",
+          "favorecido_codigo",
+          "valor_recebido",
+          "pagamentos"
+        ],
+        "title": "PrincipalFavorecido",
+        "type": "object"
+      },
+      "ResumoMunicipio": {
+        "properties": {
+          "ano": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ano"
+          },
+          "anos_disponiveis": {
+            "items": {
+              "type": "integer"
+            },
+            "title": "Anos Disponiveis",
+            "type": "array"
+          },
+          "areas": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "title": "Areas",
+            "type": "array"
+          },
+          "codigo_ibge": {
+            "title": "Codigo Ibge",
+            "type": "string"
+          },
+          "destinadas": {
+            "$ref": "#/components/schemas/Totais"
+          },
+          "funcoes_disponiveis": {
+            "items": {
+              "$ref": "#/components/schemas/Area"
+            },
+            "title": "Funcoes Disponiveis",
+            "type": "array"
+          },
+          "manchete": {
+            "title": "Manchete",
+            "type": "string"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          },
+          "por_estado": {
+            "items": {
+              "$ref": "#/components/schemas/PorEstado"
+            },
+            "title": "Por Estado",
+            "type": "array"
+          },
+          "principais_favorecidos": {
+            "items": {
+              "$ref": "#/components/schemas/PrincipalFavorecido"
+            },
+            "title": "Principais Favorecidos",
+            "type": "array"
+          },
+          "sem_municipio_unico": {
+            "title": "Sem Municipio Unico",
+            "type": "integer"
+          },
+          "uf": {
+            "const": "PB",
+            "default": "PB",
+            "title": "Uf",
+            "type": "string"
+          },
+          "versao": {
+            "title": "Versao",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "codigo_ibge",
+          "nome",
+          "versao",
+          "ano",
+          "anos_disponiveis",
+          "manchete",
+          "destinadas",
+          "por_estado",
+          "areas",
+          "funcoes_disponiveis",
+          "principais_favorecidos",
+          "sem_municipio_unico"
+        ],
+        "title": "ResumoMunicipio",
+        "type": "object"
+      },
+      "Termo": {
+        "properties": {
+          "estado": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estado"
+          },
+          "explicacao": {
+            "title": "Explicacao",
+            "type": "string"
+          },
+          "fonte_titulo": {
+            "title": "Fonte Titulo",
+            "type": "string"
+          },
+          "fonte_url": {
+            "title": "Fonte Url",
+            "type": "string"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "termo_oficial": {
+            "title": "Termo Oficial",
+            "type": "string"
+          },
+          "traducao": {
+            "title": "Traducao",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "estado",
+          "termo_oficial",
+          "traducao",
+          "explicacao",
+          "fonte_titulo",
+          "fonte_url"
+        ],
+        "title": "Termo",
+        "type": "object"
+      },
+      "Totais": {
+        "properties": {
+          "quantidade": {
+            "title": "Quantidade",
+            "type": "integer"
+          },
+          "valor_final": {
+            "title": "Valor Final",
+            "type": "string"
+          },
+          "valor_pago_total": {
+            "title": "Valor Pago Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "quantidade",
+          "valor_final",
+          "valor_pago_total"
+        ],
+        "title": "Totais",
+        "type": "object"
+      },
+      "Traducao": {
+        "properties": {
+          "aprovada_por": {
+            "title": "Aprovada Por",
+            "type": "string"
+          },
+          "itens": {
+            "items": {
+              "$ref": "#/components/schemas/Termo"
+            },
+            "title": "Itens",
+            "type": "array"
+          },
+          "nota": {
+            "title": "Nota",
+            "type": "string"
+          },
+          "publicada_em": {
+            "format": "date-time",
+            "title": "Publicada Em",
+            "type": "string"
+          },
+          "responsavel": {
+            "title": "Responsavel",
+            "type": "string"
+          },
+          "versao": {
+            "title": "Versao",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "versao",
+          "publicada_em",
+          "responsavel",
+          "aprovada_por",
+          "nota",
+          "itens"
+        ],
+        "title": "Traducao",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "Valores": {
+        "properties": {
+          "empenhado": {
+            "title": "Empenhado",
+            "type": "string"
+          },
+          "liquidado": {
+            "title": "Liquidado",
+            "type": "string"
+          },
+          "pago": {
+            "title": "Pago",
+            "type": "string"
+          },
+          "rap_cancelado": {
+            "title": "Rap Cancelado",
+            "type": "string"
+          },
+          "rap_inscrito": {
+            "title": "Rap Inscrito",
+            "type": "string"
+          },
+          "rap_pago": {
+            "title": "Rap Pago",
+            "type": "string"
+          },
+          "valor_final": {
+            "title": "Valor Final",
+            "type": "string"
+          },
+          "valor_pago_total": {
+            "title": "Valor Pago Total",
+            "type": "string"
+          }
+        },
+        "required": [
+          "empenhado",
+          "liquidado",
+          "pago",
+          "rap_inscrito",
+          "rap_cancelado",
+          "rap_pago",
+          "valor_final",
+          "valor_pago_total"
+        ],
+        "title": "Valores",
+        "type": "object"
+      },
+      "Verificacao": {
+        "properties": {
+          "iniciada_em": {
+            "format": "date-time",
+            "title": "Iniciada Em",
+            "type": "string"
+          },
+          "lote_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lote Id"
+          },
+          "motivo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Motivo"
+          },
+          "resultado": {
+            "title": "Resultado",
+            "type": "string"
+          }
+        },
+        "required": [
+          "iniciada_em",
+          "resultado",
+          "motivo",
+          "lote_id"
+        ],
+        "title": "Verificacao",
+        "type": "object"
+      },
+      "VersaoAtiva": {
+        "properties": {
+          "data_referencia": {
+            "title": "Data Referencia",
+            "type": "string"
+          },
+          "emendas": {
+            "title": "Emendas",
+            "type": "integer"
+          },
+          "lote": {
+            "title": "Lote",
+            "type": "integer"
+          },
+          "publicado_em": {
+            "format": "date-time",
+            "title": "Publicado Em",
+            "type": "string"
+          },
+          "ultima_verificacao": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ultima Verificacao"
+          },
+          "ultimo_resultado": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ultimo Resultado"
+          }
+        },
+        "required": [
+          "lote",
+          "data_referencia",
+          "publicado_em",
+          "emendas",
+          "ultima_verificacao",
+          "ultimo_resultado"
+        ],
+        "title": "VersaoAtiva",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Emendas parlamentares federais destinadas aos municípios da Paraíba, com o estado de execução em linguagem simples. Fonte: Portal da Transparência (CGU). Acesso público, sem cadastro.",
+    "title": "Rastro",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/assinaturas": {
+      "delete": {
+        "description": "Cancela a assinatura. A chave deixa de valer.",
+        "operationId": "cancelar_assinatura_api_v1_assinaturas_delete",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Chave-Assinatura",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 16,
+              "title": "Chave-Assinatura",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Chave inexistente ou cancelada"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Cancelar Assinatura",
+        "tags": [
+          "assinaturas"
+        ]
+      },
+      "post": {
+        "description": "Cria a assinatura. A chave aparece só nesta resposta: guarde-a.",
+        "operationId": "criar_api_v1_assinaturas_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NovaAssinatura"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssinaturaCriada"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Corpo que não é JSON"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Município inexistente na PB"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Criar",
+        "tags": [
+          "assinaturas"
+        ]
+      }
+    },
+    "/api/v1/assinaturas/avisos": {
+      "get": {
+        "description": "Os avisos da assinatura. Os que surgiram nesta leitura vêm com `novo`.",
+        "operationId": "ver_avisos_api_v1_assinaturas_avisos_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Chave-Assinatura",
+            "required": true,
+            "schema": {
+              "maxLength": 64,
+              "minLength": 16,
+              "title": "Chave-Assinatura",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Painel"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Chave inexistente ou cancelada"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Ver Avisos",
+        "tags": [
+          "assinaturas"
+        ]
+      }
+    },
+    "/api/v1/dados/verificacoes": {
+      "get": {
+        "operationId": "listar_verificacoes_api_v1_dados_verificacoes_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limite",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 50,
+              "minimum": 1,
+              "title": "Limite",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaVerificacoes"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Listar Verificacoes",
+        "tags": [
+          "dados"
+        ]
+      }
+    },
+    "/api/v1/dados/versao-ativa": {
+      "get": {
+        "operationId": "obter_versao_ativa_api_v1_dados_versao_ativa_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersaoAtiva"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Obter Versao Ativa",
+        "tags": [
+          "dados"
+        ]
+      }
+    },
+    "/api/v1/emendas": {
+      "get": {
+        "operationId": "buscar_emendas_por_codigo_api_v1_emendas_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "codigo",
+            "required": true,
+            "schema": {
+              "pattern": "^([0-9]{12}|SI-[0-9]{4}-[0-9a-f]{8})$",
+              "title": "Codigo",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaEmendas"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Buscar Emendas Por Codigo",
+        "tags": [
+          "emendas"
+        ]
+      }
+    },
+    "/api/v1/emendas-sem-municipio": {
+      "get": {
+        "operationId": "listar_emendas_sem_municipio_api_v1_emendas_sem_municipio_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "abrangencia",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "estadual",
+                    "multiplo"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Abrangencia"
+            }
+          },
+          {
+            "in": "query",
+            "name": "funcao",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Funcao"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ano",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2100,
+                  "minimum": 2014,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ano"
+            }
+          },
+          {
+            "in": "query",
+            "name": "estado",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "paga",
+                    "paga_em_parte",
+                    "cancelada",
+                    "liquidada",
+                    "empenhada",
+                    "sem_execucao"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Estado"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pagina",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 10000,
+              "minimum": 1,
+              "title": "Pagina",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "versao",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Versao"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaEmendas"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "303": {
+            "description": "Versão indisponível: volta à ativa"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Listar Emendas Sem Municipio",
+        "tags": [
+          "emendas"
+        ]
+      }
+    },
+    "/api/v1/emendas/{id_emenda}": {
+      "get": {
+        "operationId": "obter_emenda_api_v1_emendas__id_emenda__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_emenda",
+            "required": true,
+            "schema": {
+              "pattern": "^([0-9]{12}|SI-[0-9]{4}-[0-9a-f]{8})$",
+              "title": "Id Emenda",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmendaDetalhe"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Não encontrado na versão ativa"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Obter Emenda",
+        "tags": [
+          "emendas"
+        ]
+      }
+    },
+    "/api/v1/emendas/{id_emenda}/citacao": {
+      "get": {
+        "operationId": "obter_citacao_emenda_api_v1_emendas__id_emenda__citacao_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id_emenda",
+            "required": true,
+            "schema": {
+              "pattern": "^([0-9]{12}|SI-[0-9]{4}-[0-9a-f]{8})$",
+              "title": "Id Emenda",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Citacao"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Não encontrado na versão ativa"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Obter Citacao Emenda",
+        "tags": [
+          "emendas"
+        ]
+      }
+    },
+    "/api/v1/mudancas": {
+      "get": {
+        "description": "O que mudou no lote (padrão: o vigente) em relação ao publicado antes dele.",
+        "operationId": "listar_mudancas_api_v1_mudancas_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "lote",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Lote"
+            }
+          },
+          {
+            "in": "query",
+            "name": "municipio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^25[0-9]{5}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Municipio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Mudancas"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Lote não publicado"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Listar Mudancas",
+        "tags": [
+          "mudancas"
+        ]
+      }
+    },
+    "/api/v1/municipios": {
+      "get": {
+        "operationId": "listar_municipios_api_v1_municipios_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 60,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limite",
+            "required": false,
+            "schema": {
+              "default": 223,
+              "maximum": 223,
+              "minimum": 1,
+              "title": "Limite",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListaMunicipios"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Listar Municipios",
+        "tags": [
+          "municipios"
+        ]
+      }
+    },
+    "/api/v1/municipios/{codigo_ibge}": {
+      "get": {
+        "operationId": "obter_municipio_api_v1_municipios__codigo_ibge__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "codigo_ibge",
+            "required": true,
+            "schema": {
+              "pattern": "^25[0-9]{5}$",
+              "title": "Codigo Ibge",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ano",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2100,
+                  "minimum": 2014,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ano"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumoMunicipio"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Não encontrado na versão ativa"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Obter Municipio",
+        "tags": [
+          "municipios"
+        ]
+      }
+    },
+    "/api/v1/municipios/{codigo_ibge}/emendas": {
+      "get": {
+        "operationId": "listar_emendas_municipio_api_v1_municipios__codigo_ibge__emendas_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "codigo_ibge",
+            "required": true,
+            "schema": {
+              "pattern": "^25[0-9]{5}$",
+              "title": "Codigo Ibge",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "funcao",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Funcao"
+            }
+          },
+          {
+            "in": "query",
+            "name": "ano",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maximum": 2100,
+                  "minimum": 2014,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ano"
+            }
+          },
+          {
+            "in": "query",
+            "name": "estado",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "paga",
+                    "paga_em_parte",
+                    "cancelada",
+                    "liquidada",
+                    "empenhada",
+                    "sem_execucao"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Estado"
+            }
+          },
+          {
+            "in": "query",
+            "name": "pagina",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 10000,
+              "minimum": 1,
+              "title": "Pagina",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "versao",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Versao"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginaEmendas"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "303": {
+            "description": "Versão indisponível: volta à ativa"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Não encontrado na versão ativa"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Ainda não há dados publicados"
+          }
+        },
+        "summary": "Listar Emendas Municipio",
+        "tags": [
+          "emendas"
+        ]
+      }
+    },
+    "/api/v1/saude": {
+      "get": {
+        "description": "Vida do processo, sem tocar no banco (o Neon dorme quando ninguém consulta).",
+        "operationId": "saude_api_v1_saude_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Saude Api V1 Saude Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Saude",
+        "tags": [
+          "dados"
+        ]
+      }
+    },
+    "/api/v1/termos": {
+      "get": {
+        "description": "A tabela de tradução vigente, com a fonte de cada termo (N-03).",
+        "operationId": "listar_termos_api_v1_termos_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Traducao"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Listar Termos",
+        "tags": [
+          "termos"
+        ]
+      }
+    },
+    "/api/v1/termos/{slug}": {
+      "get": {
+        "operationId": "obter_termo_api_v1_termos__slug__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "maxLength": 60,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Termo"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Erro"
+                }
+              }
+            },
+            "description": "Termo inexistente"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Obter Termo",
+        "tags": [
+          "termos"
+        ]
+      }
+    }
+  }
+}
