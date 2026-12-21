@@ -182,15 +182,46 @@ LINHA_CGU = {
 }
 
 
+PAGAMENTO_CGU = {
+    "Código da Emenda": "202512340001",
+    "Código do Autor da Emenda": "1234",
+    "Nome do Autor da Emenda": "PARLAMENTAR FICTÍCIO",
+    "Número da emenda": "0001",
+    "Tipo de Emenda": "Emenda Individual - Transferências com Finalidade Definida",
+    "Ano/Mês": "202605",
+    "Código do Favorecido": "08778326000156",
+    "Favorecido": "FUNDO MUNICIPAL DE SAUDE DE TESTE",
+    "Natureza Jurídica": "Fundo Público da Administração Direta Municipal",
+    "Tipo Favorecido": "Pessoa Jurídica",
+    "UF Favorecido": "PB",
+    "Município Favorecido": "JOÃO PESSOA",
+    "Valor Recebido": "500,00",
+}
+
+
+def csv_cgu(nomes: list[str], linhas: list[dict]) -> bytes:
+    texto = io.StringIO(newline="")
+    escritor = csv.writer(texto, delimiter=";", quoting=csv.QUOTE_ALL, lineterminator="\r\n")
+    escritor.writerow(nomes)
+    for linha in linhas:
+        escritor.writerow([linha.get(nome, "Não se aplica") for nome in nomes])
+    return texto.getvalue().encode("cp1252")
+
+
 @pytest.fixture(scope="session")
 def montar_zip() -> Callable[..., bytes]:
-    """ZIP como o da CGU. Cada linha só diz o que muda; `codigo: n` dá um código único."""
+    """ZIP como o da CGU. Cada linha só diz o que muda; `codigo: n` dá um código único.
+
+    `pagamentos` vão para o CSV de favorecidos, sobre PAGAMENTO_CGU. Com
+    `pagamentos=None` o ZIP vem sem esse arquivo.
+    """
 
     def _montar(
         linhas: list[dict],
         colunas: list[str] | None = None,
         troca: tuple[bytes, bytes] | None = None,
         dia_zip: date = date(2026, 12, 14),
+        pagamentos: list[dict] | None = [],  # noqa: B006 (só lido)
     ) -> bytes:
         nomes = colunas or list(fonte_cgu.COLUNAS_EXIGIDAS)
         texto = io.StringIO(newline="")
@@ -211,6 +242,14 @@ def montar_zip() -> Callable[..., bytes]:
             )
             membro.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(membro, conteudo)
+            if pagamentos is not None:
+                z.writestr(
+                    fonte_cgu.CSV_FAVORECIDOS,
+                    csv_cgu(
+                        list(PAGAMENTO_CGU),
+                        [{**PAGAMENTO_CGU, **p} for p in pagamentos],
+                    ),
+                )
         return saida.getvalue()
 
     return _montar

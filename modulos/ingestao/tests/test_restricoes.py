@@ -603,3 +603,24 @@ def test_verificacao_so_cresce(cenario: Cenario, conectar: Conectar, sql: str) -
     ]
     with pytest.raises(psycopg.errors.InsufficientPrivilege):
         leitor.execute("SELECT * FROM ingestao.verificacao_fonte")
+
+
+# --- 0004: municípios do IBGE ---
+
+
+def test_municipios_da_pb(conectar: Conectar) -> None:
+    leitor = conectar("rastro_leitura")
+    assert leitor.execute("SELECT count(*) FROM ingestao.municipio").fetchone() == (223,)
+    assert leitor.execute(
+        "SELECT nome FROM ingestao.municipio WHERE codigo_ibge = '2507507'"
+    ).fetchone() == ("João Pessoa",)
+
+
+@pytest.mark.parametrize(
+    ("valores", "regra"),
+    [("('3550308', 'São Paulo')", "municipio_da_pb"), ("('2599999', '')", "municipio_nome")],
+)
+def test_municipio_recusado(conectar: Conectar, valores: str, regra: str) -> None:
+    with pytest.raises(psycopg.errors.CheckViolation) as erro:
+        conectar().execute("INSERT INTO ingestao.municipio VALUES " + valores)
+    assert (erro.value.diag.constraint_name or "").startswith(regra)

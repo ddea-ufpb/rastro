@@ -23,12 +23,17 @@ from psycopg.rows import dict_row
 
 from rastro_ingestao.fonte_cgu import (
     CSV_EMENDAS,
+    CSV_FAVORECIDOS,
     Descartada,
     Emenda,
+    Favorecido,
+    FavorecidoDescartado,
     FormatoInesperado,
     Leitura,
+    LeituraFavorecidos,
     data_interna,
     ler_emendas,
+    ler_favorecidos,
 )
 
 FONTE_NOME = "Portal da Transparência (CGU) — emendas parlamentares"
@@ -40,11 +45,16 @@ CONNECT_TIMEOUT = 10  # segundos; sem isto, um banco inacessível prende o proce
 LOCK_TIMEOUT = "10s"
 STATEMENT_TIMEOUT = "5min"
 
-# Limites de qualidade da fonte, decididos pelo grupo (I-04). Descartes por política
-# (pessoa física, empresário individual) não entram nesta conta.
+# Limites de qualidade da fonte, decididos pelo grupo (I-04).
+# - Emendas: queda de mais de 1% do recorte recusa o lote; descartes até 5% no primeiro
+#   lote e, depois, até 2 pontos acima da taxa do primeiro.
+# - Favorecidos: só descarte de qualidade conta, até 5% dos pagamentos do recorte.
+#   Pessoa física e empresário individual saem por política e não entram na conta
+#   (resposta de João Rafael no PR #22).
 QUEDA_MAXIMA_PCT = 1
 DESCARTE_MAXIMO_PRIMEIRO_LOTE_PCT = 5
 DESCARTE_FOLGA_PCT = 2
+DESCARTE_MAXIMO_FAVORECIDOS_PCT = 5
 
 FUSO = ZoneInfo("America/Recife")
 
@@ -186,6 +196,7 @@ def _carregar(
 ) -> None:
     extraido_em = datetime.now(UTC)
     leitura = ler_emendas(zip_cgu)
+    pagamentos = ler_favorecidos(zip_cgu, {e.codigo for e in leitura.emendas if e.codigo_oficial})
     somas = {v: sum(getattr(e, v) for e in leitura.emendas) for v in VALORES}
     abrangencias = Counter(e.abrangencia for e in leitura.emendas)
     relatorio.update(
@@ -197,13 +208,20 @@ def _carregar(
         descartes=dict(sorted(Counter(d.motivo for d in leitura.descartadas).items())),
         somas=somas,
         somas_vigente_anterior={v: vigente[v] for v in VALORES} if vigente else None,
+        favorecidos={
+            "linhas_recorte": pagamentos.linhas_recorte,
+            "gravados": len(pagamentos.favorecidos),
+            "descartes": dict(sorted(Counter(d.motivo for d in pagamentos.descartados).items())),
+        },
     )
     _conferir_limites(leitura, somas, vigente, _primeiro_publicado(c))
+    _conferir_favorecidos(pagamentos)
 
     with c.transaction():
         c.execute("SELECT set_config('lock_timeout', %s, true)", (LOCK_TIMEOUT,))
         c.execute("SELECT set_config('statement_timeout', %s, true)", (STATEMENT_TIMEOUT,))
         _gravar(c, lote_id, fonte_id, extraido_em, leitura)
+        _gravar_favorecidos(c, lote_id, pagamentos)
         _validar(c, lote_id, leitura)
         _publicar(c, lote_id)
         _tornar_vigente(c, lote_id)
@@ -245,6 +263,33 @@ def _conferir_limites(
     zeradas = [v for v in VALORES if vigente and vigente[v] > 0 and somas[v] == 0]
     if zeradas:
         raise LoteRecusado("formato_inesperado", f"soma caiu a zero em {', '.join(zeradas)}")
+
+
+def _conferir_favorecidos(pagamentos: LeituraFavorecidos) -> None:
+    ruins, recorte = pagamentos.descartes_de_qualidade, pagamentos.linhas_recorte
+    if ruins * 100 > recorte * DESCARTE_MAXIMO_FAVORECIDOS_PCT:
+        raise LoteRecusado(
+            "descartes_acima_do_limite",
+            f"favorecidos: {ruins} de {recorte} pagamentos sem dado utilizável",
+        )
+
+
+def _gravar_favorecidos(
+    c: psycopg.Connection, lote_id: int, pagamentos: LeituraFavorecidos
+) -> None:
+    for tabela, tipo, itens in (
+        ("favorecido", Favorecido, pagamentos.favorecidos),
+        ("favorecido_descartado", FavorecidoDescartado, pagamentos.descartados),
+    ):
+        colunas = ", ".join(f.name for f in fields(tipo))
+        with (
+            c.cursor() as cursor,
+            cursor.copy(
+                f"COPY ingestao.{tabela} (lote_id, arquivo, {colunas}) FROM STDIN"
+            ) as copia,
+        ):
+            for item in itens:
+                copia.write_row((lote_id, CSV_FAVORECIDOS, *astuple(item)))
 
 
 def _gravar(

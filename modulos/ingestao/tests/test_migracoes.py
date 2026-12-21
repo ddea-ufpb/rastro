@@ -43,7 +43,7 @@ def _versoes(dsn: str) -> list[str]:
 
 def test_head_base_head(url_bd: str, dsn: str) -> None:
     migrar(url_bd)
-    assert _versoes(dsn) == ["0003"]
+    assert _versoes(dsn) == ["0005"]
     with psycopg.connect(dsn) as c:
         em_public = c.execute("SELECT to_regclass('public.alembic_version')").fetchone()[0]
     assert em_public is None
@@ -55,7 +55,7 @@ def test_head_base_head(url_bd: str, dsn: str) -> None:
     assert _papeis(dsn) == {"rastro_carga", "rastro_leitura"}
 
     migrar(url_bd)
-    assert _versoes(dsn) == ["0003"]
+    assert _versoes(dsn) == ["0005"]
     rebaixar(url_bd)
 
 
@@ -106,7 +106,7 @@ def test_migracoes_concorrentes(url_bd: str, dsn: str) -> None:
     try:
         saidas = [p.communicate(timeout=60) for p in processos]
         assert [p.returncode for p in processos] == [0, 0], saidas
-        assert _versoes(dsn) == ["0003"]
+        assert _versoes(dsn) == ["0005"]
     finally:
         rebaixar(url_bd)
 
@@ -131,7 +131,7 @@ def test_cli_upgrade_current_downgrade(
 ) -> None:
     monkeypatch.setenv("RASTRO_DATABASE_URL", url_bd)
     assert main(["upgrade"]) == 0
-    assert _versoes(dsn) == ["0003"]
+    assert _versoes(dsn) == ["0005"]
     assert main(["current"]) == 0
     assert main(["downgrade", "--sim-apagar-dados"]) == 0
     assert _versoes(dsn) == []
