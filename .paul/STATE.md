@@ -72,7 +72,7 @@ Last merge: 7e00e95 (PR #12) na main; fechamento em branch fase1/fechamento (PR,
 
 ### Blockers/Concerns
 - G-07 (datas de entrega) sem resposta. G-04: grupo a favor de 1 aprovação obrigatória; ruleset ainda não mudou.
-- Checkpoint humano do 01.1-02: criar Neon, Render, credencial do GHCR e segredos (implantacao/hospedagem-render-neon.md).
+- Checkpoint humano do 01.1-02 delegado ao grupo em 2026-12-20: T1 Neon (João Rafael), T2 Render (Sarah), T3 environment e ligar o deploy (João Vitor). Ver .paul/tarefas-implantacao.md.
 - PRs #3, #4 e #5 precisam receber a main (merge, não rebase, no #3 e #4: o relatório cita hashes). #9 e #18 estão com CI verde.
 - Dependabot: #15 falha em `compose`, #21 falha em `web`.
 
