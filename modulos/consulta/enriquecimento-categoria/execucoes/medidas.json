@@ -1,0 +1,756 @@
+{
+  "exec1-pobre.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:1.7b",
+      "spec": "pobre-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 15,
+    "acuracia": 0.375,
+    "acuracia_entre_resolvidos": 0.375,
+    "tempo_total_s": 659.5,
+    "passos_medio": 3.0,
+    "passos_max": 3,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "outra",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "n": 8
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "outra",
+        "n": 2
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "educacao",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 10
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "n": 6
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 5
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": false,
+        "n": 25
+      },
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 15
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-2d79a58c9990",
+        "texto": "Pavimentação de ruas, dentro do perímetro urbano.",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Pavimentação de ruas, dentro do perímetro urbano.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-2ffcf551c25b",
+        "texto": "organização e realização do Festival da Lagosta 2025, no município de Pitimbu, oficialmente reconhecido como Capital Paraibana da Lagosta a partir da Lei Estadual nº?4.174/2022, sancionada em setembro de 2023. O festival visa promover o turismo gastronômico e cultural, valorizar a pesca da lagosta como vocação econômica local e regional, gerar renda para pescadores e empreendedores locais e fortalecer a identidade de Pitimbu. Os recursos cobrirão infraestrutura (estruturas, estandes, palco, som, iluminação), atrações culturais e musicais, equipe de apoio (segurança, limpeza, banheiros químicos), além de logística e serviços gerais para realização do evento com qualidade e segurança.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "A emenda refere-se a uma organização e realização de um evento cultural e gastronômico, com foco na valorização da pesca da lagosta e na promoção do turismo, o que se alinha com a categoria 'outra'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-35a2013ee318",
+        "texto": "Pavimentação de 02 (duas) ruas em paralelepípedos totalizando 2.220 m², em área urbana, conhecidas como Avenida Antonio Tavares e Rua Projetada 07, como também construção de canaletas para dispersão de águas pluviais, construção de sarjetas e meio-fio para direcionando a água para sistemas de drenagem pluvial.",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Pavimentação de ruas e construção de canaletas para drenagem pluvial são obras de infraestrutura pública que beneficiam a área urbana.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-15644a7767fd",
+        "texto": "Pavimentação De Estradas Vicinais no Sítio Jacaré conforme coordenadas iniciais: Latitude: 6°55'57.97S / Longitude: 35°30'10.79W e Latitude: 6°55'57.97S Longitude: 35°30'10.79W",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Pavimentação de estradas vicinais é uma ação de infraestrutura e gestão de custos, relacionada a transferências especiais.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-19cb1cff5045",
+        "texto": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-2cb55295881a",
+        "texto": "Abastecimento de água rural no municipio",
+        "gabarito": "agua_e_saneamento",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Abastecimento de água rural no municipio",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-6c51ce411dbf",
+        "texto": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação Cer do município de Duas Estradas-Pb.",
+        "gabarito": "assistencia_social",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-0b45cc13f47e",
+        "texto": "Pavimentação em Paralelepípedo na Área Urbana do Município de Mamanguape/PB. O presente objeto refere-se à execução de obras de pavimentação em paralelepípedo com drenagem superficial em vias públicas localizadas na zona urbana do município de Mamanguape, estado da Paraíba. O objetivo principal é promover a melhoria da infraestrutura urbana, garantindo mobilidade, segurança viária e qualidade de vida para os moradores das localidades atendidas.",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Pavimentação em Paralelepípedo na Área Urbana do Município de Mamanguape/PB. O presente objeto refere-se à execução de obras de pavimentação em paralelepípedo com drenagem superficial em vias públicas localizadas na zona urbana do município de Mamanguape, estado da Paraíba. O objetivo principal é promover a melhoria da infraestrutura urbana, garantindo mobilidade, segurança viária e qualidade de vida para os moradores das localidades atendidas.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "confianca": "alta",
+        "justificativa": "A emenda com código 201937740001 pertence à categoria Agricultura e tem a ação orçamentária FOMENTO AO SETOR AGROPECUARIO.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-356b219e1ee2",
+        "texto": "REFORMA NO ESTÁDIO MUNICIPAL SÍLVIO PORTO, ZONA URBANA, SERVIÇOS PREVISTOS: INATALAÇÃO DE GRAMADO, PINTURAS, REFORMA DO VESTIÁRIO E BANHEIRO, ARQUIBANCADAS (AINDA EM FASE DE PROJETO) CUSTEAR AS AÇÕES DESENVOLVIDAS NO CASTRAMÓVEL, MATERIAIS DE CONSUMO: GASE, SERINGAS, AGULHAS, ALGODÃO ENTRE OUTROS",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Reforma no estádio municipal e serviços previstos incluem inatação de gramado, pinturas, reforma do vestiário e banheiro, arquibancadas (em fase de projeto) e custeio das ações no castramóvel.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-b8375052e651",
+        "texto": "REVITALIZACAO DAS IGREJAS DO CENTRO HISTORICO DE JOAO PESSOA - PB.",
+        "gabarito": "infraestrutura",
+        "modelo": "educacao",
+        "confianca": "alta",
+        "justificativa": "A emenda refere-se à revitalização das igrejas do centro histórico de João Pessoa, o que está relacionado à educação e ao patrimônio cultural.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dc4685b1b2c0",
+        "texto": "Construção de Portal Turístico no Município de Taperoá - PB Local da obra: 7º13'18.814S 36º 50'07.459W",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Construção de Portal Turístico no Município de Taperoá - PB Local da obra: 7º13'18.814S 36º 50'07.459W",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-6fb50f841118",
+        "texto": "Perfuração de 05 poços para o abastecimento de água na zona urbana do municipio de São José da Lagoa Tapada-PB.",
+        "gabarito": "agua_e_saneamento",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Emenda relacionada a perfuração de poços de abastecimento de água em uma região urbana.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-cbb32fa533b8",
+        "texto": "Reforma de Ginásio Poliesportivo",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Reforma de Ginásio Poliesportivo",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-bc7b0883cd72",
+        "texto": "Construção da Secretaria Municipal de Educação",
+        "gabarito": "educacao",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Construção da Secretaria Municipal de Educação",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-5523e58c1fd9",
+        "texto": "Construção de teatro",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Construção de teatro",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-d20ed47d4176",
+        "texto": "Elaboracao de Plano Diretor para o Municipio de Olivedos-PB.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "A emenda refere-se ao elaboração de um plano diretor para o município de Olivedos-PB, que é um projeto de planejamento urbano e gestão municipal, portanto pertence à categoria 'outra'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-c7e4eac0817d",
+        "texto": "Reforma da praca de eventos no municipio de Agua Branca-PB.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "A emenda refere-se a uma reforma da praça de eventos no município de Agua Branca-PB, que pode não estar diretamente relacionada a categorias comuns como saude, educacao, infraestrutura, etc.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-20df9c79885c",
+        "texto": "Pavimentação em vias urbanas",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Pavimentação em vias urbanas",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "alta",
+        "justificativa": "A emenda com código '202535300010' pertence à categoria 'saude' e é destinada à 'assistência hospitalar e ambulatorial'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-7a921446165e",
+        "texto": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Restauração de prédio no centro histórico - reconstrução do palacete Francisco Costa",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-95ea74cf867e",
+        "texto": "Aquisição de medicamentos destinados à Farmácia Básica, contemplando o Componente REMUME, o Componente RENAME, bem como medicamentos oriundos de doações e outros não constantes na RENAME, além de insumos médico-hospitalares, para atendimento das demandas da unidade executora CNES 5410282 - Secretaria Municipal de Saúde de Serra Branca/PB. justifica-se pela necessidade de garantir o acesso contínuo da população aos serviços de assistência farmacêutica no âmbito do SUS. Destaca-se que tais aquisições possuem caráter complementar, não substituindo o financiamento regular da Assistência Farmacêutica na Atenção Primária à Saúde, devendo os recursos, quando exclusivos para medicamentos, ser aplicados estritamente nessa finalidade.",
+        "gabarito": "saude",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "A emenda refere-se à aquisição de medicamentos destinados à Farmácia Básica, contemplando o Componente REMUME, o Componente RENAME, bem como medicamentos oriundos de doações e outros não constantes na RENAME, além de insumos médico-hospitalares, para atendimento das demandas da unidade executora CNES 5410282 - Secretaria Municipal de Saúde de Serra Branca/PB. Justifica-se pela necessidade de garantir o acesso contínuo da população aos serviços de assistência farmacêutica no âmbito do SUS. Destac",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-0816395a3601",
+        "texto": "Implantação de Pavimentação Urbana",
+        "gabarito": "infraestrutura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Implantação de Pavimentação Urbana",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-f506949ceccc",
+        "texto": "Contrapartida Maquinário Agrícola e Creche",
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "confianca": "alta",
+        "justificativa": "Contrapartida Maquinário Agrícola e Creche",
+        "motivo": "",
+        "chamadas": [
+          "consultar_funcao_oficial",
+          "(texto)",
+          "registrar"
+        ]
+      }
+    ]
+  },
+  "exec2-boa.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:1.7b",
+      "spec": "boa-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 26,
+    "acuracia": 0.65,
+    "acuracia_entre_resolvidos": 0.65,
+    "tempo_total_s": 1677.8,
+    "passos_medio": 4.08,
+    "passos_max": 5,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "n": 7
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "gestao_e_custeio",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "n": 2
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 17
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 5
+      },
+      {
+        "confianca": "media",
+        "acertou": false,
+        "n": 14
+      },
+      {
+        "confianca": "media",
+        "acertou": true,
+        "n": 21
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-2ffcf551c25b",
+        "texto": "organização e realização do Festival da Lagosta 2025, no município de Pitimbu, oficialmente reconhecido como Capital Paraibana da Lagosta a partir da Lei Estadual nº?4.174/2022, sancionada em setembro de 2023. O festival visa promover o turismo gastronômico e cultural, valorizar a pesca da lagosta como vocação econômica local e regional, gerar renda para pescadores e empreendedores locais e fortalecer a identidade de Pitimbu. Os recursos cobrirão infraestrutura (estruturas, estandes, palco, som, iluminação), atrações culturais e musicais, equipe de apoio (segurança, limpeza, banheiros químicos), além de logística e serviços gerais para realização do evento com qualidade e segurança.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "O texto menciona a organização e realização de um festival, que inclui infraestrutura, atrações culturais e equipamentos para o evento. A categoria 'saude' é a mais adequada, já que o dinheiro será utilizado para ações de saúde pública e serviços de apoio, mesmo que o texto não seja diretamente sobre saúde.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-19cb1cff5045",
+        "texto": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-6c51ce411dbf",
+        "texto": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação Cer do município de Duas Estradas-Pb.",
+        "gabarito": "assistencia_social",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Texto refere-se a construção de uma instalação de uso geral, com pavimentação e drenagem, que se enquadra na categoria de infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "confianca": "media",
+        "justificativa": "Aquisição de patrulha mecanizada para o municipio de Taperoa PB é claramente relacionada à área de agricultura, conforme a função oficial e o texto do objeto.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-356b219e1ee2",
+        "texto": "REFORMA NO ESTÁDIO MUNICIPAL SÍLVIO PORTO, ZONA URBANA, SERVIÇOS PREVISTOS: INATALAÇÃO DE GRAMADO, PINTURAS, REFORMA DO VESTIÁRIO E BANHEIRO, ARQUIBANCADAS (AINDA EM FASE DE PROJETO) CUSTEAR AS AÇÕES DESENVOLVIDAS NO CASTRAMÓVEL, MATERIAIS DE CONSUMO: GASE, SERINGAS, AGULHAS, ALGODÃO ENTRE OUTROS",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "O texto refere-se à reforma de um estádio municipal, incluindo a inatação de gramado, pinturas, reforma de vestiário e banheiros, bem como a instalação de arquibancadas. Essas ações são consideradas obras de infraestrutura urbana, mesmo que sejam de natureza cultural ou de uso geral.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dc4685b1b2c0",
+        "texto": "Construção de Portal Turístico no Município de Taperoá - PB Local da obra: 7º13'18.814S 36º 50'07.459W",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Texto refere-se à construção de uma obra física, com referência geográfica e local da obra, indicando que se trata de uma obra de infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-cbb32fa533b8",
+        "texto": "Reforma de Ginásio Poliesportivo",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Reforma de Ginásio Poliesportivo pertence à categoria 'infraestrutura' conforme as regras de desempate, pois se trata de uma obra física de uso geral, como uma quadra ou ginásio, que é classificada como infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-bc7b0883cd72",
+        "texto": "Construção da Secretaria Municipal de Educação",
+        "gabarito": "educacao",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Construção da Secretaria Municipal de Educação é uma obra física de uso geral, classificada como infraestrutura, conforme as regras de desempate e descrição da categoria.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-5523e58c1fd9",
+        "texto": "Construção de teatro",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Construção de teatro é uma obra física de uso geral, conforme as regras de desempate e descrição da categoria 'infraestrutura'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-c7e4eac0817d",
+        "texto": "Reforma da praca de eventos no municipio de Agua Branca-PB.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Reforma da praca de eventos no municipio de Agua Branca-PB é uma obra física de uso geral, classificada como infraestrutura de acordo com as regras de desempate.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "Aquisição de equipamento e material permanente para atendimento especializado em saúde, conforme o texto e as regras de desempate.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-7a921446165e",
+        "texto": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-f506949ceccc",
+        "texto": "Contrapartida Maquinário Agrícola e Creche",
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "confianca": "media",
+        "justificativa": "Texto não diz para que é o dinheiro, apenas menciona 'Contrapartida Maquinário Agrícola e Creche'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "(texto)",
+          "registrar"
+        ]
+      }
+    ]
+  }
+}

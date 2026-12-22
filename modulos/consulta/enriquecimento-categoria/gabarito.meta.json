@@ -1,0 +1,9 @@
+{
+  "rotulado_por": "Sarah (rotulagem humana, coluna categoria de rotular.csv)",
+  "guia": "ROTULAGEM.md + referencia/categorias_boa.json",
+  "semente": 20261201,
+  "tamanho": 40,
+  "corpus_sha256": "d008aad2bdae7ca625dadae690d2ebdc07fbd82f1c2a6fb6407f596f3efedef0",
+  "gabarito_sha256": "5ffbdcf5bacf26709b26954d83977ef8c9b9cf8e829288cd48dcd7d468ef0bb0",
+  "fechado_em": "2026-12-07T01:37:16+00:00"
+}

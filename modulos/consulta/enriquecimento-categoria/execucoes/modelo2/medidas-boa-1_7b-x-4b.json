@@ -1,0 +1,732 @@
+{
+  "exec2-boa.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:1.7b",
+      "spec": "boa-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 26,
+    "acuracia": 0.65,
+    "acuracia_entre_resolvidos": 0.65,
+    "tempo_total_s": 1677.8,
+    "passos_medio": 4.08,
+    "passos_max": 5,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "n": 7
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "gestao_e_custeio",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "n": 2
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 17
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 5
+      },
+      {
+        "confianca": "media",
+        "acertou": false,
+        "n": 14
+      },
+      {
+        "confianca": "media",
+        "acertou": true,
+        "n": 21
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-2ffcf551c25b",
+        "texto": "organização e realização do Festival da Lagosta 2025, no município de Pitimbu, oficialmente reconhecido como Capital Paraibana da Lagosta a partir da Lei Estadual nº?4.174/2022, sancionada em setembro de 2023. O festival visa promover o turismo gastronômico e cultural, valorizar a pesca da lagosta como vocação econômica local e regional, gerar renda para pescadores e empreendedores locais e fortalecer a identidade de Pitimbu. Os recursos cobrirão infraestrutura (estruturas, estandes, palco, som, iluminação), atrações culturais e musicais, equipe de apoio (segurança, limpeza, banheiros químicos), além de logística e serviços gerais para realização do evento com qualidade e segurança.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "O texto menciona a organização e realização de um festival, que inclui infraestrutura, atrações culturais e equipamentos para o evento. A categoria 'saude' é a mais adequada, já que o dinheiro será utilizado para ações de saúde pública e serviços de apoio, mesmo que o texto não seja diretamente sobre saúde.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-19cb1cff5045",
+        "texto": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-6c51ce411dbf",
+        "texto": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação Cer do município de Duas Estradas-Pb.",
+        "gabarito": "assistencia_social",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Texto refere-se a construção de uma instalação de uso geral, com pavimentação e drenagem, que se enquadra na categoria de infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "confianca": "media",
+        "justificativa": "Aquisição de patrulha mecanizada para o municipio de Taperoa PB é claramente relacionada à área de agricultura, conforme a função oficial e o texto do objeto.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-356b219e1ee2",
+        "texto": "REFORMA NO ESTÁDIO MUNICIPAL SÍLVIO PORTO, ZONA URBANA, SERVIÇOS PREVISTOS: INATALAÇÃO DE GRAMADO, PINTURAS, REFORMA DO VESTIÁRIO E BANHEIRO, ARQUIBANCADAS (AINDA EM FASE DE PROJETO) CUSTEAR AS AÇÕES DESENVOLVIDAS NO CASTRAMÓVEL, MATERIAIS DE CONSUMO: GASE, SERINGAS, AGULHAS, ALGODÃO ENTRE OUTROS",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "O texto refere-se à reforma de um estádio municipal, incluindo a inatação de gramado, pinturas, reforma de vestiário e banheiros, bem como a instalação de arquibancadas. Essas ações são consideradas obras de infraestrutura urbana, mesmo que sejam de natureza cultural ou de uso geral.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dc4685b1b2c0",
+        "texto": "Construção de Portal Turístico no Município de Taperoá - PB Local da obra: 7º13'18.814S 36º 50'07.459W",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Texto refere-se à construção de uma obra física, com referência geográfica e local da obra, indicando que se trata de uma obra de infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-cbb32fa533b8",
+        "texto": "Reforma de Ginásio Poliesportivo",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Reforma de Ginásio Poliesportivo pertence à categoria 'infraestrutura' conforme as regras de desempate, pois se trata de uma obra física de uso geral, como uma quadra ou ginásio, que é classificada como infraestrutura.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-bc7b0883cd72",
+        "texto": "Construção da Secretaria Municipal de Educação",
+        "gabarito": "educacao",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Construção da Secretaria Municipal de Educação é uma obra física de uso geral, classificada como infraestrutura, conforme as regras de desempate e descrição da categoria.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-5523e58c1fd9",
+        "texto": "Construção de teatro",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Construção de teatro é uma obra física de uso geral, conforme as regras de desempate e descrição da categoria 'infraestrutura'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-c7e4eac0817d",
+        "texto": "Reforma da praca de eventos no municipio de Agua Branca-PB.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Reforma da praca de eventos no municipio de Agua Branca-PB é uma obra física de uso geral, classificada como infraestrutura de acordo com as regras de desempate.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "media",
+        "justificativa": "Aquisição de equipamento e material permanente para atendimento especializado em saúde, conforme o texto e as regras de desempate.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-7a921446165e",
+        "texto": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-f506949ceccc",
+        "texto": "Contrapartida Maquinário Agrícola e Creche",
+        "gabarito": "agricultura",
+        "modelo": "outra",
+        "confianca": "media",
+        "justificativa": "Texto não diz para que é o dinheiro, apenas menciona 'Contrapartida Maquinário Agrícola e Creche'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "buscar_semelhante",
+          "(texto)",
+          "registrar"
+        ]
+      }
+    ]
+  },
+  "exec2-boa-qwen3-4b-instruct.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:4b-instruct-2507-q4_K_M",
+      "spec": "boa-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 35,
+    "acuracia": 0.875,
+    "acuracia_entre_resolvidos": 0.875,
+    "tempo_total_s": 168.2,
+    "passos_medio": 3.0,
+    "passos_max": 3,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "educacao",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "esporte_cultura_lazer",
+        "n": 7
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 17
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": false,
+        "n": 4
+      },
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 33
+      },
+      {
+        "confianca": "media",
+        "acertou": false,
+        "n": 1
+      },
+      {
+        "confianca": "media",
+        "acertou": true,
+        "n": 2
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "confianca": "alta",
+        "justificativa": "O texto menciona 'Patrulha Mecanizada', que é um equipamento agrícola conforme a regra R5. A aquisição de máquinas como tratores ou patrulhas mecanizadas é classificada como agricultura, mesmo que o município seja de Taperoa (PB), pois o equipamento é usado na produção rural.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "confianca": "alta",
+        "justificativa": "O objeto diz respeito à aquisição de ar-condicionados para unidades socioassistenciais do SUAS (Sistema Único de Assistência Social), que são estabelecimentos voltados para apoio a idosos, pessoas em vulnerabilidade e outros grupos sociais. De acordo com a regra R2, equipamentos para unidades de assistência social são classificados como assistencia_social, mesmo que sejam eletrodomésticos.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-d20ed47d4176",
+        "texto": "Elaboracao de Plano Diretor para o Municipio de Olivedos-PB.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "O texto 'Elaboracao de Plano Diretor para o Municipio de Olivedos-PB' refere-se a um plano que define a estrutura e o desenvolvimento do município, incluindo áreas e serviços. Embora não mencione obras físicas diretas, um Plano Diretor geralmente inclui decisões sobre infraestrutura urbana, como pavimentação, drenagem, praças e acessos. De acordo com a regra R3, obras de uso geral como essas são classificadas como infraestrutura. A semelhança com outros textos classificados como infraestrutura r",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "alta",
+        "justificativa": "O texto 'AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE' refere-se a equipamentos permanentes, que são comumente usados em unidades de saúde. A função oficial indica 'Saúde' e 'Assistência hospitalar e ambulatorial', reforçando a classificação. De acordo com a regra R1, o dinheiro compra equipamentos para uso em saúde, portanto, a categoria correta é 'saude'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-7a921446165e",
+        "texto": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "O objeto refere-se a uma restauração de um prédio histórico no Centro Histórico, que se enquadra como uma obra física de uso geral. De acordo com a regra R2, obras em prédios públicos, mesmo que históricos, são classificadas como infraestrutura. A semelhança com outros casos de revitalização de igrejas no centro histórico reforça essa classificação.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      }
+    ]
+  },
+  "exec2-boa-qwen3-4b.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:4b",
+      "spec": "boa-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 31,
+    "acuracia": 0.775,
+    "acuracia_entre_resolvidos": 0.816,
+    "tempo_total_s": 2411.3,
+    "passos_medio": 2.5,
+    "passos_max": 6,
+    "nao_resolvidos": 2,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "educacao",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "(nao_resolvido)",
+        "n": 2
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "esporte_cultura_lazer",
+        "n": 4
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "n": 2
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "gestao_e_custeio",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "esporte_cultura_lazer",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 16
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "sem_informacao",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": false,
+        "n": 6
+      },
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 31
+      },
+      {
+        "confianca": "baixa",
+        "acertou": false,
+        "n": 1
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-19cb1cff5045",
+        "texto": "CONSTRUÇÃO DE CAMPO DE FUTEBOL SOCIETY, NO LOTEAMENTO LARA CAROLINA, NO MUNICÍPIO DE PIRPIRITUBA.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "",
+        "confianca": "",
+        "justificativa": "",
+        "motivo": "teto de 6 passos sem chamar registrar",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_categorias",
+          "consultar_categorias",
+          "(texto)",
+          "(texto)",
+          "(texto)",
+          "(texto)",
+          "(texto)"
+        ]
+      },
+      {
+        "id": "rastro-sarah-6c51ce411dbf",
+        "texto": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação Cer do município de Duas Estradas-Pb.",
+        "gabarito": "assistencia_social",
+        "modelo": "saude",
+        "confianca": "alta",
+        "justificativa": "O texto descreve a construção de um centro de reabilitação, que é serviço de saúde. De acordo com as regras R2 e R7, pertence à categoria 'saude'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "consultar_categorias",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "sem_informacao",
+        "confianca": "baixa",
+        "justificativa": "Texto do objeto não fornecido",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "(texto)",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-b8375052e651",
+        "texto": "REVITALIZACAO DAS IGREJAS DO CENTRO HISTORICO DE JOAO PESSOA - PB.",
+        "gabarito": "infraestrutura",
+        "modelo": "esporte_cultura_lazer",
+        "confianca": "alta",
+        "justificativa": "Revitalização de igrejas históricas no centro de João Pessoa é considerada preservação cultural, cabendo à categoria esporte_cultura_lazer conforme descrição das categorias e regras R2 e R6.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dc4685b1b2c0",
+        "texto": "Construção de Portal Turístico no Município de Taperoá - PB Local da obra: 7º13'18.814S 36º 50'07.459W",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "O texto menciona obras de infraestrutura como estrada vicinal, drenagem, praça e mercado público, que são classificadas como infraestrutura conforme as regras R3 e descrição da categoria.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_categorias",
+          "(texto)",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-cbb32fa533b8",
+        "texto": "Reforma de Ginásio Poliesportivo",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "",
+        "confianca": "",
+        "justificativa": "",
+        "motivo": "teto de 6 passos sem chamar registrar",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_categorias",
+          "consultar_categorias",
+          "(texto)",
+          "(texto)",
+          "(texto)",
+          "(texto)",
+          "(texto)"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "confianca": "alta",
+        "justificativa": "Aquisição de ar-condicionados para unidades socioassistenciais do SUAS (Sistema Único de Assistência Social) pertence à área de assistência social, conforme descrição da categoria e regra R2 que classifica equipamentos utilizados por unidades de assistência social.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-c7e4eac0817d",
+        "texto": "Reforma da praca de eventos no municipio de Agua Branca-PB.",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "O texto menciona 'reforma da praça de eventos', que é obra física de uso geral (praça) e está descrito na categoria infraestrutura (regra R2).",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "registrar",
+          "registrar",
+          "registrar",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "Equipamento permanente para uso em infraestrutura municipal, como prédios e obras físicas de uso geral.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "(texto)",
+          "registrar"
+        ]
+      }
+    ]
+  }
+}

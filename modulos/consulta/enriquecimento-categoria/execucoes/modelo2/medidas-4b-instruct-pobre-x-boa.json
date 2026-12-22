@@ -1,0 +1,359 @@
+{
+  "exec1-pobre-qwen3-4b-instruct.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:4b-instruct-2507-q4_K_M",
+      "spec": "pobre-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 34,
+    "acuracia": 0.85,
+    "acuracia_entre_resolvidos": 0.85,
+    "tempo_total_s": 200.3,
+    "passos_medio": 3.38,
+    "passos_max": 5,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "educacao",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "esporte_cultura_lazer",
+        "n": 8
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "n": 2
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "esporte_cultura_lazer",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 16
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": false,
+        "n": 4
+      },
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 33
+      },
+      {
+        "confianca": "media",
+        "acertou": false,
+        "n": 2
+      },
+      {
+        "confianca": "media",
+        "acertou": true,
+        "n": 1
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-6c51ce411dbf",
+        "texto": "Construção do centro de Acolhimento e Desenvolvimento integrado ao centro de Especialidades em Reabilitação Cer do município de Duas Estradas-Pb.",
+        "gabarito": "assistencia_social",
+        "modelo": "saude",
+        "confianca": "alta",
+        "justificativa": "O texto menciona 'centro de Especialidades em Reabilitação', o que está diretamente ligado ao setor de saúde, especialmente em áreas de reabilitação. Embora a construção envolva um centro de acolhimento, o foco principal é a reabilitação, o que classifica a emenda como pertencente à área de saúde.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "A emenda trata sobre a aquisição de uma patrulha mecanizada, que é um equipamento de segurança e defesa, pertencente ao domínio de infraestrutura de um município, especialmente em áreas rurais ou periféricas.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-b8375052e651",
+        "texto": "REVITALIZACAO DAS IGREJAS DO CENTRO HISTORICO DE JOAO PESSOA - PB.",
+        "gabarito": "infraestrutura",
+        "modelo": "esporte_cultura_lazer",
+        "confianca": "media",
+        "justificativa": "A emenda trata da revitalização de igrejas no centro histórico de João Pessoa - PB, o que está ligado à preservação de patrimônio cultural, sendo uma atividade que se encaixa na área de esporte, cultura e lazer.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "confianca": "alta",
+        "justificativa": "A emenda trata sobre a aquisição de ar-condicionados para unidades socioassistenciais do SUAS, que são instituições voltadas para o atendimento de pessoas em situação de vulnerabilidade, o que está diretamente ligado à assistência social.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-d20ed47d4176",
+        "texto": "Elaboracao de Plano Diretor para o Municipio de Olivedos-PB.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "A elaboração de um Plano Diretor para um município envolve a definição de estratégias e projetos para o desenvolvimento urbano, o que está diretamente ligado à infraestrutura municipal.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "O texto 'AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE' é semelhante a outros relacionados à saúde, mas a ausência de detalhes específicos sobre uso ou localização sugere que a emenda se encaixa mais na categoria de infraestrutura do que em saúde. A confiança é média devido à ambiguidade no contexto.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      }
+    ]
+  },
+  "exec2-boa-qwen3-4b-instruct.jsonl": {
+    "execucao": {
+      "modelo": "qwen3:4b-instruct-2507-q4_K_M",
+      "spec": "boa-1",
+      "max_passos": 6,
+      "pensar": false
+    },
+    "itens": 40,
+    "faltando_na_saida": [],
+    "formato_valido": 40,
+    "acertos": 35,
+    "acuracia": 0.875,
+    "acuracia_entre_resolvidos": 0.875,
+    "tempo_total_s": 168.2,
+    "passos_medio": 3.0,
+    "passos_max": 3,
+    "nao_resolvidos": 0,
+    "confusao": [
+      {
+        "gabarito": "agricultura",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "agua_e_saneamento",
+        "modelo": "agua_e_saneamento",
+        "n": 2
+      },
+      {
+        "gabarito": "assistencia_social",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "educacao",
+        "modelo": "educacao",
+        "n": 1
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "esporte_cultura_lazer",
+        "n": 7
+      },
+      {
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "n": 1
+      },
+      {
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "n": 1
+      },
+      {
+        "gabarito": "infraestrutura",
+        "modelo": "infraestrutura",
+        "n": 17
+      },
+      {
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "n": 1
+      },
+      {
+        "gabarito": "saude",
+        "modelo": "saude",
+        "n": 6
+      }
+    ],
+    "confianca_x_acerto": [
+      {
+        "confianca": "alta",
+        "acertou": false,
+        "n": 4
+      },
+      {
+        "confianca": "alta",
+        "acertou": true,
+        "n": 33
+      },
+      {
+        "confianca": "media",
+        "acertou": false,
+        "n": 1
+      },
+      {
+        "confianca": "media",
+        "acertou": true,
+        "n": 2
+      }
+    ],
+    "erros": [
+      {
+        "id": "rastro-sarah-dfeb45e621d7",
+        "texto": "Aquisicao de Patrulha Mecanizada para o municipio de Taperoa PB.",
+        "gabarito": "outra",
+        "modelo": "agricultura",
+        "confianca": "alta",
+        "justificativa": "O texto menciona 'Patrulha Mecanizada', que é um equipamento agrícola conforme a regra R5. A aquisição de máquinas como tratores ou patrulhas mecanizadas é classificada como agricultura, mesmo que o município seja de Taperoa (PB), pois o equipamento é usado na produção rural.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-84e1e024e6a4",
+        "texto": "Aquisição de eletrodomésticos (ar-condicionados) para as unidades socioassistenciais do SUAS.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "assistencia_social",
+        "confianca": "alta",
+        "justificativa": "O objeto diz respeito à aquisição de ar-condicionados para unidades socioassistenciais do SUAS (Sistema Único de Assistência Social), que são estabelecimentos voltados para apoio a idosos, pessoas em vulnerabilidade e outros grupos sociais. De acordo com a regra R2, equipamentos para unidades de assistência social são classificados como assistencia_social, mesmo que sejam eletrodomésticos.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-d20ed47d4176",
+        "texto": "Elaboracao de Plano Diretor para o Municipio de Olivedos-PB.",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "infraestrutura",
+        "confianca": "media",
+        "justificativa": "O texto 'Elaboracao de Plano Diretor para o Municipio de Olivedos-PB' refere-se a um plano que define a estrutura e o desenvolvimento do município, incluindo áreas e serviços. Embora não mencione obras físicas diretas, um Plano Diretor geralmente inclui decisões sobre infraestrutura urbana, como pavimentação, drenagem, praças e acessos. De acordo com a regra R3, obras de uso geral como essas são classificadas como infraestrutura. A semelhança com outros textos classificados como infraestrutura r",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-ae96ff040ac8",
+        "texto": "AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE",
+        "gabarito": "gestao_e_custeio",
+        "modelo": "saude",
+        "confianca": "alta",
+        "justificativa": "O texto 'AQUISICAO DE EQUIPAMENTO E MATERIAL PERMANENTE' refere-se a equipamentos permanentes, que são comumente usados em unidades de saúde. A função oficial indica 'Saúde' e 'Assistência hospitalar e ambulatorial', reforçando a classificação. De acordo com a regra R1, o dinheiro compra equipamentos para uso em saúde, portanto, a categoria correta é 'saude'.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "consultar_funcao_oficial",
+          "registrar"
+        ]
+      },
+      {
+        "id": "rastro-sarah-7a921446165e",
+        "texto": "Restauração de Prédio no Centro Histórico - Reconstrução do Palacete Francisco Costa",
+        "gabarito": "esporte_cultura_lazer",
+        "modelo": "infraestrutura",
+        "confianca": "alta",
+        "justificativa": "O objeto refere-se a uma restauração de um prédio histórico no Centro Histórico, que se enquadra como uma obra física de uso geral. De acordo com a regra R2, obras em prédios públicos, mesmo que históricos, são classificadas como infraestrutura. A semelhança com outros casos de revitalização de igrejas no centro histórico reforça essa classificação.",
+        "motivo": "",
+        "chamadas": [
+          "consultar_categorias",
+          "buscar_semelhante",
+          "registrar"
+        ]
+      }
+    ]
+  }
+}

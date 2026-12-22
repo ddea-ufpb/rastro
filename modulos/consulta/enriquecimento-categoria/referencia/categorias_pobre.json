@@ -1,0 +1,16 @@
+{
+  "versao": "pobre-1",
+  "categorias": [
+    {"categoria": "saude", "descricao": "Saúde."},
+    {"categoria": "educacao", "descricao": "Educação."},
+    {"categoria": "infraestrutura", "descricao": "Infraestrutura."},
+    {"categoria": "agua_e_saneamento", "descricao": "Água e saneamento."},
+    {"categoria": "agricultura", "descricao": "Agricultura."},
+    {"categoria": "assistencia_social", "descricao": "Assistência social."},
+    {"categoria": "esporte_cultura_lazer", "descricao": "Esporte, cultura e lazer."},
+    {"categoria": "gestao_e_custeio", "descricao": "Gestão e custeio."},
+    {"categoria": "outra", "descricao": "Outra."},
+    {"categoria": "sem_informacao", "descricao": "Sem informação."}
+  ],
+  "regras_de_desempate": []
+}
