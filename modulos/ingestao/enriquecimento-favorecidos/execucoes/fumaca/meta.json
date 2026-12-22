@@ -1,0 +1,33 @@
+{
+ "modelo": "qwen3:1.7b",
+ "ollama_versao": "0.40.18",
+ "url": "http://localhost:11434",
+ "think": false,
+ "temperature": 0,
+ "seed": 42,
+ "num_ctx": 8192,
+ "nota_temperature": "temperature 0 e seed fixa reduzem a variação, mas não garantem o mesmo resultado em outra máquina ou outra versão do Ollama.",
+ "max_passos": 6,
+ "timeout_s": 120,
+ "spec": "boa",
+ "itens": "fumaca",
+ "quantidade": 3,
+ "sha256": {
+  "spec": "3886c22c9fa2d438e1fad73fa803f2666354fde4a7804e5b4270a983a75b141c",
+  "referencia": "8519fed9b96e78e384a17a4b1fdbd3341cbcdbf849f320f7764abe5fe6eab3a6",
+  "corpus": "ff021e6374a4b51b9ff4aa9420f3dc52804b1d1e85a1f929973adba1523d5b34",
+  "enriquecer.py": "7d881774de694bf553270aeed8cf3107c6f2c31c2625b4961ab632064b9aea7d",
+  "ferramentas.py": "a2e89239b5bfbc7661c33972cb38b81ae58f7d02391af355fdcf41e5ca9e8823"
+ },
+ "maquina": {
+  "processador": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "sistema": "Windows-11-10.0.26200-SP0",
+  "ram_gb": 7.8,
+  "gpu": "nenhuma"
+ },
+ "inicio": "2026-12-02T10:14:00-03:00",
+ "fim": "2026-12-02T10:20:03-03:00",
+ "status": "concluida",
+ "itens_feitos": 3,
+ "resolvidos": 3
+}

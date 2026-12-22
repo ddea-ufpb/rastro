@@ -1,0 +1,65 @@
+{
+ "gerado_por": {
+  "script": "montar.py",
+  "sha256": "b2aa8ff5ed9bf2021c225c90a1e9ee29c741b4ed8416dcd0a8001902142e58c7"
+ },
+ "modelo": {
+  "modelo": "qwen3:1.7b",
+  "ollama_versao": "0.40.21",
+  "think": false,
+  "temperature": 0,
+  "seed": 42,
+  "num_ctx": 8192,
+  "max_passos": 6,
+  "timeout_s": 300.0,
+  "spec": "boa"
+ },
+ "execucoes": [
+  {
+   "pasta": "execucoes/gabarito-boa",
+   "itens": "gabarito",
+   "quantidade": 40,
+   "sha256_saida": "13735be5a68edd1e234f5a9d672c438227bff7f83d5ecc413c485ad19a72d566",
+   "sha256_meta": "88d15042c87d90e26721ac7b05d997f8d1058806e6886b7f14b976270c6d9f4d"
+  },
+  {
+   "pasta": "execucoes/ambiguas-resto-boa",
+   "itens": "ambiguas_sem_gabarito",
+   "quantidade": 97,
+   "sha256_saida": "7430be437a55b0d1b9cbddfd9caa5cbe63c3a486ed5a0e046677bebd8593cda8",
+   "sha256_meta": "a74746a12dbca76f1318ae8eb298c95164a98e42783f8342abda24d6da73d54c"
+  }
+ ],
+ "sha256": {
+  "corpus": "ff021e6374a4b51b9ff4aa9420f3dc52804b1d1e85a1f929973adba1523d5b34",
+  "dados.jsonl": "9969a0ac0e00c67657029ce796137938835b67056bad9020caa53c1258fa76bf",
+  "spec": "3886c22c9fa2d438e1fad73fa803f2666354fde4a7804e5b4270a983a75b141c",
+  "referencia": "29cbf74f510c1f6f2bfbd4c59296e2fa16b57b2f81f3b738f555db67d40a7c66",
+  "enriquecer.py": "de2969d02f7ecd66c5c08918db75d286abc381c45b5c1248466b3411e46cdda2",
+  "ferramentas.py": "1cc9de3f649dec80c6120d41db9ba5f5084b1d7fdbec7e0615a7ad2d2d4a1103"
+ },
+ "contagens": {
+  "total": 2353,
+  "por_origem": {
+   "modelo": 137,
+   "parser": 2216
+  },
+  "por_natureza": {
+   "autarquia": 7,
+   "consorcio": 2,
+   "empresa": 1589,
+   "hospital": 1,
+   "null": 9,
+   "orgao_estadual": 16,
+   "osc": 18,
+   "outro": 53,
+   "prefeitura": 658
+  },
+  "resolvidos": 2344,
+  "nao_resolvidos_por_motivo": {
+   "teto_de_passos": 9
+  },
+  "revisar": 137
+ },
+ "regra_c4": "O modelo só sugere: todo item decidido pelo modelo tem revisar = true e não vai para a tela sem revisão humana; a confiança do modelo não é filtro e mesma_entidade_que nunca soma nem remove CNPJ."
+}
